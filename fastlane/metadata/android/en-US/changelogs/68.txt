@@ -1,0 +1,1 @@
+- On Android, the back gesture closes the player instead of the page under it
