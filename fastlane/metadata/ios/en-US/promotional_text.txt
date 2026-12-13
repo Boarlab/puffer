@@ -1,0 +1,1 @@
+Play the music on your Subsonic or Navidrome server, download it for offline listening, and send it to your speakers through Music Assistant.

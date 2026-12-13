@@ -1,0 +1,28 @@
+Puffer plays the music on your own server. It works with any Subsonic or OpenSubsonic server, such as Navidrome, Gonic or Airsonic-Advanced.
+
+LIBRARY AND PLAYBACK
+- Home shows recently played, recently added and most played albums, your playlists, favourites and random albums. You choose the shelves and their order.
+- Browse playlists, artists, albums, genres and songs, each with a search.
+- The now-playing screen fills with the album artwork, and the colours of the app follow it.
+- Below the player: the queue, the rest of the album, the artist's other albums, the biography and similar artists.
+- Instant mix starts a queue of songs similar to the one you pick.
+- Rate songs, add them to your library and edit playlists.
+- Crossfade, except between songs of the same album, and volume levelled with ReplayGain.
+- Plays are reported to your server, so recently played and most played stay current.
+- Playback continues in the background, with controls on the lock screen.
+
+DOWNLOADS
+- Download songs, albums, playlists or artists. A song stays on the phone while any download holds it, so removing an album keeps the songs a downloaded playlist still needs.
+- Downloaded playlists stay in sync with the server.
+- Optionally download everything you add to your library.
+- Offline, the app shows and plays your downloaded music.
+- Choose the download quality, original or transcoded, and whether to download over cellular.
+
+SPEAKERS
+- Play your queue on any speaker that Music Assistant manages, with synchronized multi-room playback.
+- The phone can join Music Assistant as a speaker itself and play in sync with the others.
+
+PRIVACY
+Puffer connects only to the servers you set up. It has no advertising, no analytics and no tracking.
+
+Puffer needs a Subsonic or OpenSubsonic server. Multi-room playback needs a Music Assistant server.

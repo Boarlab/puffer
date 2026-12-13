@@ -1,0 +1,11 @@
+Puffer is a client for Subsonic and OpenSubsonic music servers, which people run themselves at home or on a rented server. The app has no content of its own and no account system: a person enters the address of their server and signs in with the username and password of that server.
+
+To review the app, sign in with the demo server below on the login screen: enter the server address, then the username and the password.
+
+Server address: <SERVER>
+Username: <USER>
+Password: <PASSWORD>
+
+NSAllowsArbitraryLoads: most people reach their server on their home network at an address such as http://192.168.1.10:4533, which has no TLS certificate. The app connects only to the server addresses the person enters. The same applies to Music Assistant (http://<host>:8095), which sends music to speakers on the local network; this also explains NSLocalNetworkUsageDescription and the Bonjour services.
+
+Background audio: the app plays music in the background with controls on the lock screen.

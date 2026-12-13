@@ -1,0 +1,1 @@
+music player,self-hosted,server,offline,flac,lossless,streaming,library,playlist,multiroom
