@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'covered_pages.dart';
+
 const accent = Color(0xFFE5A00D);
 
 /// Black in dark mode and white in light mode, coloured by [seed], the amber of Plexamp unless the person picks another accent.
@@ -18,6 +20,8 @@ ThemeData buildTheme(Brightness brightness, {Color seed = accent}) {
     fontFamily: 'Noto Sans',
   );
   return base.copyWith(
+    // Pages under the player leave the back gesture to it; see covered_pages.dart.
+    pageTransitionsTheme: coveredPageTransitions(base.pageTransitionsTheme),
     scaffoldBackgroundColor: background,
     canvasColor: background,
     appBarTheme: AppBarTheme(

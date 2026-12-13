@@ -35,6 +35,7 @@ import '../features/settings/playback_settings_page.dart';
 import '../features/settings/server_settings_page.dart';
 import '../features/settings/settings_page.dart';
 import '../l10n/l10n.dart';
+import '../ui/covered_pages.dart';
 import '../ui/interface_scale.dart';
 import '../ui/layout.dart';
 import '../ui/messages.dart';
@@ -83,8 +84,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           builder: (_, _) => const CarPreviewPage(),
         ),
       ShellRoute(
-        builder: (context, state, child) =>
-            _Shell(location: state.matchedLocation, child: child),
+        builder: (context, state, child) => _Shell(
+          location: state.matchedLocation,
+          child: CoveredScope(child: child),
+        ),
         routes: [
           GoRoute(
             path: '/home',
