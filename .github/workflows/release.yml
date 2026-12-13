@@ -11,7 +11,7 @@ name: Release
 # Secrets for a signed iOS build uploaded to TestFlight. Without IOS_DIST_CERT_P12 and IOS_PROFILE the IPA is built unsigned; without the three ASC_* secrets it is signed but not uploaded.
 #   IOS_DIST_CERT_P12         base64 of the Apple Distribution certificate with its private key, as .p12
 #   IOS_DIST_CERT_PASSWORD    password of the .p12
-#   IOS_PROFILE               base64 of the App Store provisioning profile for io.github.anatosun.puffer
+#   IOS_PROFILE               base64 of the App Store provisioning profile for io.github.boarlab.puffer
 #   ASC_KEY_ID                App Store Connect API key (App Manager role): key ID
 #   ASC_ISSUER_ID             issuer ID
 #   ASC_KEY_P8                contents of the AuthKey_<id>.p8 file
@@ -165,7 +165,7 @@ jobs:
             team_id:"$TEAM_ID" \
             code_sign_identity:"Apple Distribution" \
             profile_name:"$PROFILE_NAME" \
-            bundle_identifier:io.github.anatosun.puffer
+            bundle_identifier:io.github.boarlab.puffer
 
       - name: Build signed IPA
         if: env.SIGNED == 'true'
@@ -180,7 +180,7 @@ jobs:
             <key>signingStyle</key><string>manual</string>
             <key>provisioningProfiles</key>
             <dict>
-              <key>io.github.anatosun.puffer</key><string>$PROFILE_NAME</string>
+              <key>io.github.boarlab.puffer</key><string>$PROFILE_NAME</string>
             </dict>
             <key>uploadSymbols</key><true/>
           </dict>
