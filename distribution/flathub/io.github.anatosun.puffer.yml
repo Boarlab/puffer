@@ -107,7 +107,7 @@ modules:
         dest: bundle
         x-checker-data:
           type: json
-          url: https://api.github.com/repos/anatosun/puffer/releases/latest
+          url: https://api.github.com/repos/Boarlab/puffer/releases/latest
           version-query: .tag_name | sub("^v"; "")
           url-query: '"https://github.com/Boarlab/puffer/releases/download/v" + $version + "/puffer-" + $version + "-linux-x64.tar.gz"'
           is-main-source: true
@@ -119,15 +119,15 @@ modules:
         dest: bundle
         x-checker-data:
           type: json
-          url: https://api.github.com/repos/anatosun/puffer/releases/latest
+          url: https://api.github.com/repos/Boarlab/puffer/releases/latest
           version-query: .tag_name | sub("^v"; "")
           url-query: '"https://github.com/Boarlab/puffer/releases/download/v" + $version + "/puffer-" + $version + "-linux-arm64.tar.gz"'
       - type: file
-        url: https://raw.githubusercontent.com/anatosun/puffer/eec0c233b374632245537464266feb095272c269/distribution/flathub/io.github.anatosun.puffer.desktop
+        url: https://raw.githubusercontent.com/Boarlab/puffer/eec0c233b374632245537464266feb095272c269/distribution/flathub/io.github.anatosun.puffer.desktop
         sha256: b56455d25a1d2ad257b37a44e1c006d7e4f1cb631332b17ac53d1d7bb5c4d2b2
       - type: file
-        url: https://raw.githubusercontent.com/anatosun/puffer/eec0c233b374632245537464266feb095272c269/distribution/flathub/io.github.anatosun.puffer.metainfo.xml
+        url: https://raw.githubusercontent.com/Boarlab/puffer/eec0c233b374632245537464266feb095272c269/distribution/flathub/io.github.anatosun.puffer.metainfo.xml
         sha256: 7332332d4119f88fc4ceba0cf20eca1c60dede321b4a5f0fcac983f5b6f541bc
       - type: file
-        url: https://raw.githubusercontent.com/anatosun/puffer/eec0c233b374632245537464266feb095272c269/distribution/flathub/io.github.anatosun.puffer.svg
+        url: https://raw.githubusercontent.com/Boarlab/puffer/eec0c233b374632245537464266feb095272c269/distribution/flathub/io.github.anatosun.puffer.svg
         sha256: 085592cf6d705069146452c7d3429ed2b168b5a90a337156fc3b84ed5856b52a
