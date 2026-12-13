@@ -9,9 +9,9 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <launchable type="desktop-id">io.github.anatosun.puffer.desktop</launchable>
-  <url type="homepage">https://github.com/anatosun/puffer</url>
-  <url type="bugtracker">https://github.com/anatosun/puffer/issues</url>
-  <url type="vcs-browser">https://github.com/anatosun/puffer</url>
+  <url type="homepage">https://github.com/Boarlab/puffer</url>
+  <url type="bugtracker">https://github.com/Boarlab/puffer/issues</url>
+  <url type="vcs-browser">https://github.com/Boarlab/puffer</url>
   <description>
     <p>A music player for your own server. Puffer works with any Subsonic or OpenSubsonic server, such as Navidrome, Gonic or Airsonic-Advanced.</p>
     <ul>

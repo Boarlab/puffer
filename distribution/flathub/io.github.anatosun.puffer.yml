@@ -101,7 +101,7 @@ modules:
     sources:
       - type: archive
         only-arches: [x86_64]
-        url: https://github.com/anatosun/puffer/releases/download/v0.1.50/puffer-0.1.50-linux-x64.tar.gz
+        url: https://github.com/Boarlab/puffer/releases/download/v0.1.50/puffer-0.1.50-linux-x64.tar.gz
         sha256: 6def9b56bda3e3bab108d9263b1de1ae814af009bc3d4171fd1105d871c99ffd
         strip-components: 0
         dest: bundle
@@ -109,11 +109,11 @@ modules:
           type: json
           url: https://api.github.com/repos/anatosun/puffer/releases/latest
           version-query: .tag_name | sub("^v"; "")
-          url-query: '"https://github.com/anatosun/puffer/releases/download/v" + $version + "/puffer-" + $version + "-linux-x64.tar.gz"'
+          url-query: '"https://github.com/Boarlab/puffer/releases/download/v" + $version + "/puffer-" + $version + "-linux-x64.tar.gz"'
           is-main-source: true
       - type: archive
         only-arches: [aarch64]
-        url: https://github.com/anatosun/puffer/releases/download/v0.1.50/puffer-0.1.50-linux-arm64.tar.gz
+        url: https://github.com/Boarlab/puffer/releases/download/v0.1.50/puffer-0.1.50-linux-arm64.tar.gz
         sha256: 2f830f86396cea5f0be1d66a48374bdc0eb828986b12b01fb5a0fb8f3c5cb5c9
         strip-components: 0
         dest: bundle
@@ -121,7 +121,7 @@ modules:
           type: json
           url: https://api.github.com/repos/anatosun/puffer/releases/latest
           version-query: .tag_name | sub("^v"; "")
-          url-query: '"https://github.com/anatosun/puffer/releases/download/v" + $version + "/puffer-" + $version + "-linux-arm64.tar.gz"'
+          url-query: '"https://github.com/Boarlab/puffer/releases/download/v" + $version + "/puffer-" + $version + "-linux-arm64.tar.gz"'
       - type: file
         url: https://raw.githubusercontent.com/anatosun/puffer/eec0c233b374632245537464266feb095272c269/distribution/flathub/io.github.anatosun.puffer.desktop
         sha256: b56455d25a1d2ad257b37a44e1c006d7e4f1cb631332b17ac53d1d7bb5c4d2b2

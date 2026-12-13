@@ -12,7 +12,7 @@ import '../cast/output_sheet.dart';
 import '../../l10n/l10n.dart';
 
 /// The project on GitHub, where the source, the releases and the issue tracker live.
-const repositoryUrl = 'https://github.com/anatosun/puffer';
+const repositoryUrl = 'https://github.com/Boarlab/puffer';
 
 /// The version of the app as installed.
 final packageInfoProvider = FutureProvider<PackageInfo>(

@@ -32,8 +32,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('0.1.0-alpha.18 (18)'), findsOneWidget);
-    expect(find.text('github.com/anatosun/puffer'), findsOneWidget);
-    expect(find.text('github.com/anatosun/puffer/releases'), findsOneWidget);
+    expect(find.text('github.com/Boarlab/puffer'), findsOneWidget);
+    expect(find.text('github.com/Boarlab/puffer/releases'), findsOneWidget);
     expect(find.text('Report a problem'), findsOneWidget);
     expect(find.text('GNU General Public License, version 3'), findsOneWidget);
 

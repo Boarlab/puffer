@@ -3,14 +3,14 @@ Categories:
   - Multimedia
 License: GPL-3.0-or-later
 AuthorName: anatosun
-SourceCode: https://github.com/anatosun/puffer
-IssueTracker: https://github.com/anatosun/puffer/issues
-Changelog: https://github.com/anatosun/puffer/releases
+SourceCode: https://github.com/Boarlab/puffer
+IssueTracker: https://github.com/Boarlab/puffer/issues
+Changelog: https://github.com/Boarlab/puffer/releases
 
 AutoName: Puffer
 
 RepoType: git
-Repo: https://github.com/anatosun/puffer.git
+Repo: https://github.com/Boarlab/puffer.git
 
 Builds:
   - versionName: 0.1.0

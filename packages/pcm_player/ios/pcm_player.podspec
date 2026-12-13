@@ -9,7 +9,7 @@ Pod::Spec.new do |s|
   s.description      = <<-DESC
 A new Flutter FFI plugin project.
                        DESC
-  s.homepage         = 'https://github.com/anatosun/puffer'
+  s.homepage         = 'https://github.com/Boarlab/puffer'
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'anatosun' => 'anatosun@users.noreply.github.com' }
 

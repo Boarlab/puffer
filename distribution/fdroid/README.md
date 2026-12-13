@@ -2,7 +2,7 @@
 
 The app is published through two channels:
 
-1. The self-hosted repository at `https://anatosun.github.io/puffer/fdroid/repo`. The workflow `.github/workflows/fdroid-repo.yml` adds every GitHub release to it and signs the index with our key. It reads `repo-metadata.yml` and `fastlane/metadata/android/`.
+1. The self-hosted repository at `https://boarlab.github.io/puffer/fdroid/repo`. The workflow `.github/workflows/fdroid-repo.yml` adds every GitHub release to it and signs the index with our key. It reads `repo-metadata.yml` and `fastlane/metadata/android/`.
 2. The official F-Droid repository. We submit `io.github.anatosun.puffer.yml` as a merge request to [fdroiddata](https://gitlab.com/fdroid/fdroiddata). F-Droid builds the app from source and signs it with its own key. Hence an F-Droid APK cannot update an APK from our releases, and the reverse. Reproducible builds (`Binaries:` and `AllowedAPKSigningKeys:`) remove this restriction.
 
 ## Setup of the self-hosted repository

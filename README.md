@@ -58,10 +58,10 @@ The app connects only to the servers a person configures. It has no advertising,
 
 ## Install
 
-- Android: APKs are on [GitHub Releases](https://github.com/anatosun/puffer/releases) and in the F-Droid repository at [anatosun.github.io/puffer/fdroid/repo](https://anatosun.github.io/puffer/fdroid/repo?fingerprint=BEF73814AF9AAA087C0D1E1585B92777674363B35CBE50D125C04846593D8ECF), signed with the key of fingerprint `BEF73814AF9AAA087C0D1E1585B92777674363B35CBE50D125C04846593D8ECF`.
+- Android: APKs are on [GitHub Releases](https://github.com/Boarlab/puffer/releases) and in the F-Droid repository at [boarlab.github.io/puffer/fdroid/repo](https://boarlab.github.io/puffer/fdroid/repo?fingerprint=BEF73814AF9AAA087C0D1E1585B92777674363B35CBE50D125C04846593D8ECF), signed with the key of fingerprint `BEF73814AF9AAA087C0D1E1585B92777674363B35CBE50D125C04846593D8ECF`.
 - iOS: not yet published.
-- macOS: a zipped app on [GitHub Releases](https://github.com/anatosun/puffer/releases). It is not signed with an Apple Developer ID, so the first launch needs System Settings → Privacy & Security → Open Anyway.
-- Windows: a zipped folder on [GitHub Releases](https://github.com/anatosun/puffer/releases); unzip it and run `puffer.exe`. Windows SmartScreen may warn on the first launch, as the build is not signed.
+- macOS: a zipped app on [GitHub Releases](https://github.com/Boarlab/puffer/releases). It is not signed with an Apple Developer ID, so the first launch needs System Settings → Privacy & Security → Open Anyway.
+- Windows: a zipped folder on [GitHub Releases](https://github.com/Boarlab/puffer/releases); unzip it and run `puffer.exe`. Windows SmartScreen may warn on the first launch, as the build is not signed.
 
 ## Build
 
