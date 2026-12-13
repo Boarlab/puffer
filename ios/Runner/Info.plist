@@ -2,6 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
+		<!-- Only standard encryption, exempt under Category 5, Part 2 (mass market): HTTPS through iOS and the Noise pairing of Sendspin. The app is not offered in France, which would need an ANSSI declaration. -->
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
 		<key>UIBackgroundModes</key>
 		<array>
 			<string>audio</string>
