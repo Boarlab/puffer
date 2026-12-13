@@ -59,7 +59,8 @@ jobs:
   build-ios:
     name: Build iOS (no codesign)
     needs: check
-    runs-on: macos-latest
+    # The image of the release build, so CI catches what Xcode 27 rejects first.
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
 
