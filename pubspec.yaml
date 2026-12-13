@@ -32,8 +32,8 @@ dependencies:
   pcm_player:
     path: packages/pcm_player
   # Material and Cupertino, which the Flutter SDK deprecated in 3.47 for these packages.
-  material_ui: ^1.12.0
-  cupertino_ui: ^1.1.7
+  material_ui: ^1.13.0
+  cupertino_ui: ^1.1.8
   # The strings of the interface in the language of the device (lib/l10n, l10n.yaml); both come with the Flutter SDK.
   flutter_localizations:
     sdk: flutter
@@ -41,20 +41,20 @@ dependencies:
   audio_service: ^0.18.19
   audio_session: ^0.2.4
   background_downloader: ^9.6.5
-  cached_network_image: ^4.0.6
+  cached_network_image: ^4.1.1
   collection: ^1.19.1
   connectivity_plus: ^7.3.2
   crypto: ^3.0.8
   cryptography: ^2.9.0
-  drift: ^2.35.3
+  drift: ^2.36.0
   drift_flutter: ^0.3.1
   dynamic_color: ^2.1.0
   flutter:
     sdk: flutter
-  flutter_cache_manager: ^3.4.1
+  flutter_cache_manager: ^3.6.0
   flutter_riverpod: ^3.4.3
   flutter_secure_storage: ^11.2.0
-  go_router: ^18.1.2
+  go_router: ^18.2.0
   http: ^1.6.0
   just_audio: ^0.10.6
   # just_audio_media_kit 2.1.0 with a fix for inserts inside the queue (packages/just_audio_media_kit/CHANGELOG.md).
@@ -73,7 +73,7 @@ dependencies:
   file_selector: ^1.1.0
   wakelock_plus: ^1.8.2
   audio_service_mpris: ^1.0.0-beta.4
-  audio_service_win: ^0.0.3
+  audio_service_win: ^0.1.0
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
