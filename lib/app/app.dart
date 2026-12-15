@@ -34,6 +34,7 @@ import '../features/settings/experience_settings_page.dart';
 import '../features/settings/playback_settings_page.dart';
 import '../features/settings/server_settings_page.dart';
 import '../features/settings/settings_page.dart';
+import '../features/music_assistant/ma_item_page.dart';
 import '../l10n/l10n.dart';
 import '../ui/covered_pages.dart';
 import '../ui/interface_scale.dart';
@@ -158,6 +159,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/artist/:id',
             builder: (_, s) => ArtistPage(s.pathParameters['id']!),
+          ),
+          // An album, playlist, artist, podcast or audiobook of a Music Assistant provider, by its Music Assistant URI.
+          GoRoute(
+            path: '/ma-item',
+            builder: (_, s) => MaItemPage(s.uri.queryParameters['uri'] ?? ''),
           ),
           GoRoute(
             path: '/playlist/:id',

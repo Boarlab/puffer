@@ -610,5 +610,21 @@
   "dspGain": "Усиление {gain}",
   "dspOffInGroup": "Выключено в этой группе",
   "playsInSyncGroup": "Синхронно со своей группой",
-  "fadesBetweenSongs": "Плавный переход между треками"
+  "fadesBetweenSongs": "Плавный переход между треками",
+  "searchMusicAssistant": "Искать в Music Assistant",
+  "onMusicAssistant": "В Music Assistant",
+  "noResultsMusicAssistant": "Ничего не найдено в Music Assistant",
+  "radioStations": "Радио",
+  "podcasts": "Подкасты",
+  "audiobooks": "Аудиокниги",
+  "soundEffects": "Звуковые эффекты",
+  "pickMusicAssistantPlayer": "Выберите плеер Music Assistant, чтобы воспроизвести это",
+  "episodes": "Выпуски",
+  "chapters": "Главы",
+  "episodeCount": "{count, plural, =1{1 выпуск} other{Выпусков: {count}}}",
+  "chapterCount": "{count, plural, =1{1 глава} other{Глав: {count}}}",
+  "playedToEnd": "Прослушано",
+  "timeLeft": "Осталось {time}",
+  "minutes": "{count, plural, =1{1 мин} other{{count} мин}}",
+  "resume": "Продолжить"
 }

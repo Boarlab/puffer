@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,16 +9,18 @@ import '../../features/home/home_page.dart';
 import '../theme.dart';
 import 'artwork.dart';
 
-/// The background of a page: [coverArt] blurred, else the artwork of what is playing. When nothing plays, the setting picks the accent colours blurred, the artwork of the album played last, or nothing. With artwork colours off, the plain background. The [child] is a scaffold with a transparent background.
+/// The background of a page: [coverArt] (or the image at [imageUrl], such as one from Music Assistant) blurred, else the artwork of what is playing. When nothing plays, the setting picks the accent colours blurred, the artwork of the album played last, or nothing. With artwork colours off, the plain background. The [child] is a scaffold with a transparent background.
 class Backdrop extends ConsumerWidget {
   const Backdrop({
     super.key,
     this.coverArt,
+    this.imageUrl,
     this.top = 0.35,
     required this.child,
   });
 
   final String? coverArt;
+  final Uri? imageUrl;
 
   /// The opacity of the background over the top of the artwork.
   final double top;
@@ -38,6 +41,14 @@ class Backdrop extends ConsumerWidget {
 
   Widget? _blur(BuildContext context, WidgetRef ref) {
     if (!ref.watch(artworkColoursProvider)) return null;
+    if (coverArt == null && imageUrl != null) {
+      final url = imageUrl.toString();
+      return BlurredArtwork(
+        image: CachedNetworkImageProvider(url),
+        id: url,
+        top: top,
+      );
+    }
     final np = ref.watch(nowPlayingProvider).value;
     var art = coverArt ?? np?.coverArt;
     final idle = ref.watch(idleBackgroundProvider);

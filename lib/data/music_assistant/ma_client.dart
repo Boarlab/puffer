@@ -471,6 +471,79 @@ class MusicAssistantClient {
     return [for (final p in list) MaProvider(p as MaJson)];
   }
 
+  /// Searches the library and every provider of Music Assistant for every kind of item it plays, up to [limit] of each. Sound effects are named, as the search leaves them out by default.
+  Future<MaSearchResults> search(String query, {int limit = 10}) async {
+    final result = await command('music/search', {
+      'search_query': query,
+      'media_types': [for (final t in MaMediaType.values) t.wire],
+      'limit': limit,
+    });
+    return result is MaJson
+        ? MaSearchResults.fromJson(result)
+        : const MaSearchResults();
+  }
+
+  /// The item at [uri] in full, with what a search leaves out, such as the chapters of an audiobook.
+  Future<MaMediaItem> item(String uri) async {
+    final result = await command('music/item_by_uri', {'uri': uri});
+    if (result is! MaJson) {
+      throw MaException(0, 'Music Assistant has no item $uri');
+    }
+    return MaMediaItem(result);
+  }
+
+  /// The item at [uri] with what it holds, as its page lists it. An artist lists its albums and its top songs; a server too old to know top songs lists the first of all its songs instead.
+  Future<MaContents> contents(String uri) async {
+    final item = await this.item(uri);
+    final args = {
+      'item_id': item.itemId,
+      'provider_instance_id_or_domain': item.provider,
+    };
+    Future<List<MaMediaItem>> list(String command, {int? limit}) async {
+      final result = await this.command(command, {...args, 'limit': ?limit});
+      return [
+        for (final i in result as List? ?? const [])
+          if (i is MaJson && i['uri'] is String) MaMediaItem(i),
+      ];
+    }
+
+    switch (item.type) {
+      case MaMediaType.album:
+        return MaContents(
+          item,
+          tracks: await list('music/albums/album_tracks'),
+        );
+      case MaMediaType.playlist:
+        return MaContents(
+          item,
+          tracks: await list('music/playlists/playlist_tracks'),
+        );
+      case MaMediaType.podcast:
+        return MaContents(
+          item,
+          tracks: await list('music/podcasts/podcast_episodes'),
+        );
+      case MaMediaType.artist:
+        Future<List<MaMediaItem>> songs() async {
+          try {
+            return await list('music/artists/top_tracks', limit: 10);
+          } on MaException {
+            return (await list('music/artists/artist_tracks'))
+                .take(10)
+                .toList();
+          }
+        }
+        // Future.wait throws the first error as it is, where a record's wait would wrap it.
+        final lists = await Future.wait([
+          list('music/artists/artist_albums'),
+          songs(),
+        ]);
+        return MaContents(item, albums: lists[0], tracks: lists[1]);
+      default:
+        return MaContents(item);
+    }
+  }
+
   Future<List<MaQueueItem>> queueItems(
     String queueId, {
     int limit = 500,

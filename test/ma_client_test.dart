@@ -21,6 +21,9 @@ class FakeServer {
   /// Commands answered with an error, as a server too old to know them does.
   final rejected = <String>{};
 
+  /// Answers to commands a test sets, from the arguments of each.
+  final answers = <String, Object? Function(Map<String, dynamic> args)>{};
+
   /// While set, commands are recorded but get no answer, as over a socket the network cut without closing it.
   bool silent = false;
 
@@ -85,6 +88,9 @@ class FakeServer {
       return {'message_id': id, 'error_code': 1, 'details': 'Invalid command'};
     }
     final args = msg['args'] as Map<String, dynamic>? ?? const {};
+    if (answers[msg['command']] case final answer?) {
+      return {'message_id': id, 'result': answer(args)};
+    }
     switch (msg['command']) {
       case 'auth':
         return args['token'] == validToken
@@ -303,6 +309,248 @@ void main() {
     expect(items.map((i) => i.id), ['a', 'b']);
     await client.close();
   });
+
+  test('searches every kind of item on every provider', () async {
+    final client = await connected();
+    final results = await client.search('blue');
+    final search = server.commands.lastWhere(
+      (c) => c['command'] == 'music/search',
+    );
+    expect(search['args'], {
+      'search_query': 'blue',
+      'media_types': [
+        'artist',
+        'album',
+        'track',
+        'playlist',
+        'podcast',
+        'audiobook',
+        'radio',
+        'genre',
+        'sound_effect',
+      ],
+      'limit': 10,
+    });
+    // The fake server answers null, which reads as nothing found.
+    expect(results.isEmpty, isTrue);
+    await client.close();
+  });
+
+  test('the controller plays a Music Assistant item by its URI', () async {
+    final client = await connected();
+    final controller = MusicAssistantPlaybackController(
+      client,
+      'kitchen',
+      streamUri: (t) => Uri.parse('http://subsonic/rest/stream?id=${t.id}'),
+    );
+    for (final option in MaPlayOption.values) {
+      await controller.playUri('tidal--t://album/1', option: option);
+      final play = server.commands.lastWhere(
+        (c) => c['command'] == 'player_queues/play_media',
+      );
+      expect(play['args'], {
+        'queue_id': 'kitchen',
+        'media': ['tidal--t://album/1'],
+        'option': option.name,
+      });
+    }
+    controller.dispose();
+    await client.close();
+  });
+
+  group('Contents of an item', () {
+    Map<String, dynamic> track(String id, {int? number}) => {
+      'uri': 'tidal--t://track/$id',
+      'name': 'Track $id',
+      'media_type': 'track',
+      'track_number': ?number,
+      'duration': 200,
+    };
+
+    test(
+      'an album lists its tracks, asked by its ID at its provider',
+      () async {
+        final client = await connected();
+        server.answers['music/item_by_uri'] = (args) => {
+          'uri': args['uri'],
+          'item_id': '42',
+          'provider': 'tidal--t',
+          'name': 'Record',
+          'media_type': 'album',
+          'year': 1999,
+          'artists': [
+            {'name': 'Band', 'uri': 'tidal--t://artist/7'},
+          ],
+        };
+        server.answers['music/albums/album_tracks'] = (_) => [
+          track('1', number: 1),
+          track('2', number: 2),
+        ];
+        final contents = await client.contents('tidal--t://album/42');
+        expect(contents.item.name, 'Record');
+        expect(contents.item.artistUri, 'tidal--t://artist/7');
+        expect(contents.tracks.map((t) => t.trackNumber), [1, 2]);
+        final asked = server.commands.lastWhere(
+          (c) => c['command'] == 'music/albums/album_tracks',
+        );
+        expect(asked['args'], {
+          'item_id': '42',
+          'provider_instance_id_or_domain': 'tidal--t',
+        });
+        await client.close();
+      },
+    );
+
+    test('an artist lists its albums and its top songs', () async {
+      final client = await connected();
+      server.answers['music/item_by_uri'] = (args) => {
+        'uri': args['uri'],
+        'item_id': '7',
+        'provider': 'library',
+        'name': 'Band',
+        'media_type': 'artist',
+      };
+      server.answers['music/artists/artist_albums'] = (_) => [
+        {'uri': 'library://album/1', 'name': 'One', 'media_type': 'album'},
+      ];
+      server.answers['music/artists/top_tracks'] = (_) => [track('9')];
+      final contents = await client.contents('library://artist/7');
+      expect(contents.albums.single.name, 'One');
+      expect(contents.tracks.single.uri, 'tidal--t://track/9');
+      final top = server.commands.lastWhere(
+        (c) => c['command'] == 'music/artists/top_tracks',
+      );
+      expect((top['args'] as Map)['limit'], 10);
+      await client.close();
+    });
+
+    test('a server without top songs gives the first ten of all the songs of an artist', () async {
+      final client = await connected();
+      server.rejected.add('music/artists/top_tracks');
+      server.answers['music/item_by_uri'] = (args) => {
+        'uri': args['uri'],
+        'item_id': '7',
+        'provider': 'library',
+        'name': 'Band',
+        'media_type': 'artist',
+      };
+      server.answers['music/artists/artist_albums'] = (_) => [];
+      server.answers['music/artists/artist_tracks'] = (_) => [
+        for (var i = 0; i < 30; i++) track('$i'),
+      ];
+      final contents = await client.contents('library://artist/7');
+      expect(contents.tracks, hasLength(10));
+      await client.close();
+    });
+
+    test(
+      'a podcast lists its episodes, with where the person stopped',
+      () async {
+        final client = await connected();
+        server.answers['music/item_by_uri'] = (args) => {
+          'uri': args['uri'],
+          'item_id': 'p',
+          'provider': 'podcastfeed--p',
+          'name': 'Show',
+          'media_type': 'podcast',
+          'metadata': {
+            'description': '<p>A show about <b>things</b> &amp; more.</p>',
+          },
+        };
+        server.answers['music/podcasts/podcast_episodes'] = (_) => [
+          {
+            'uri': 'podcastfeed--p://podcast_episode/2',
+            'name': 'Second',
+            'media_type': 'podcast_episode',
+            'duration': 1800,
+            'resume_position_ms': 600000,
+            'fully_played': false,
+            'metadata': {'release_date': '2026-12-01T06:00:00+00:00'},
+          },
+          {
+            'uri': 'podcastfeed--p://podcast_episode/1',
+            'name': 'First',
+            'media_type': 'podcast_episode',
+            'duration': 1500,
+            'resume_position_ms': 1500000,
+            'fully_played': true,
+          },
+        ];
+        final contents = await client.contents('podcastfeed--p://podcast/p');
+        expect(contents.item.description, 'A show about things & more.');
+        final [second, first] = contents.tracks;
+        expect(second.resumePosition, const Duration(minutes: 10));
+        expect(second.releaseDate, DateTime.utc(2026, 12, 1, 6));
+        expect(first.fullyPlayed, isTrue);
+        // A finished episode starts over, so it shows no place to resume.
+        expect(first.resumePosition, isNull);
+        await client.close();
+      },
+    );
+
+    test(
+      'an audiobook has its chapters in order, and asks for nothing more',
+      () async {
+        final client = await connected();
+        server.answers['music/item_by_uri'] = (args) => {
+          'uri': args['uri'],
+          'item_id': 'b',
+          'provider': 'audible--a',
+          'name': 'Book',
+          'media_type': 'audiobook',
+          'metadata': {
+            'chapters': [
+              {'position': 2, 'name': 'Two', 'start': 60.0, 'end': 150.0},
+              {'position': 1, 'name': 'One', 'start': 0.0, 'end': 60.0},
+            ],
+          },
+        };
+        final contents = await client.contents('audible--a://audiobook/b');
+        expect(contents.chapters.map((c) => c.name), ['One', 'Two']);
+        expect(contents.chapters.last.duration, const Duration(seconds: 90));
+        expect(
+          server.commands
+              .where(
+                (c) =>
+                    c['command'] != 'auth' &&
+                    '${c['command']}'.startsWith('music/'),
+              )
+              .map((c) => c['command']),
+          ['music/item_by_uri'],
+        );
+        await client.close();
+      },
+    );
+  });
+
+  test(
+    'the controller starts a Music Assistant item at one of its tracks',
+    () async {
+      final client = await connected();
+      final controller = MusicAssistantPlaybackController(
+        client,
+        'kitchen',
+        streamUri: (t) => Uri.parse('http://subsonic/rest/stream?id=${t.id}'),
+      );
+      await controller.playUri(
+        'tidal--t://album/1',
+        startItem: 'tidal--t://track/3',
+        shuffle: false,
+      );
+      final play = server.commands.lastWhere(
+        (c) => c['command'] == 'player_queues/play_media',
+      );
+      expect(play['args'], {
+        'queue_id': 'kitchen',
+        'media': ['tidal--t://album/1'],
+        'option': 'replace',
+        'start_item': 'tidal--t://track/3',
+        'shuffle': false,
+      });
+      controller.dispose();
+      await client.close();
+    },
+  );
 
   test('the controller sends tracks as provider URIs or stream URLs', () async {
     final client = await connected();

@@ -610,5 +610,21 @@
   "dspGain": "Zesílení {gain}",
   "dspOffInGroup": "V této skupině vypnuto",
   "playsInSyncGroup": "Synchronně se svou skupinou",
-  "fadesBetweenSongs": "Prolínání mezi skladbami"
+  "fadesBetweenSongs": "Prolínání mezi skladbami",
+  "searchMusicAssistant": "Hledat v Music Assistant",
+  "onMusicAssistant": "V Music Assistant",
+  "noResultsMusicAssistant": "Žádné výsledky v Music Assistant",
+  "radioStations": "Rádio",
+  "podcasts": "Podcasty",
+  "audiobooks": "Audioknihy",
+  "soundEffects": "Zvukové efekty",
+  "pickMusicAssistantPlayer": "Pro přehrání vyberte přehrávač Music Assistant",
+  "episodes": "Epizody",
+  "chapters": "Kapitoly",
+  "episodeCount": "{count, plural, =1{1 epizoda} other{{count} epizod}}",
+  "chapterCount": "{count, plural, =1{1 kapitola} other{{count} kapitol}}",
+  "playedToEnd": "Přehráno",
+  "timeLeft": "Zbývá {time}",
+  "minutes": "{count, plural, =1{1 min} other{{count} min}}",
+  "resume": "Pokračovat"
 }

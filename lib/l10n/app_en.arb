@@ -1028,5 +1028,49 @@
   },
   "dspOffInGroup": "Off in this group",
   "playsInSyncGroup": "In sync with its group",
-  "fadesBetweenSongs": "Fades between songs"
+  "fadesBetweenSongs": "Fades between songs",
+  "searchMusicAssistant": "Search Music Assistant",
+  "onMusicAssistant": "On Music Assistant",
+  "noResultsMusicAssistant": "No results on Music Assistant",
+  "radioStations": "Radio",
+  "podcasts": "Podcasts",
+  "audiobooks": "Audiobooks",
+  "soundEffects": "Sound effects",
+  "pickMusicAssistantPlayer": "Pick a Music Assistant player to play this",
+  "episodes": "Episodes",
+  "chapters": "Chapters",
+  "episodeCount": "{count, plural, =1{1 episode} other{{count} episodes}}",
+  "chapterCount": "{count, plural, =1{1 chapter} other{{count} chapters}}",
+  "playedToEnd": "Played",
+  "timeLeft": "{time} left",
+  "minutes": "{count, plural, =1{1 min} other{{count} min}}",
+  "resume": "Resume",
+  "@episodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@chapterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@timeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

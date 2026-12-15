@@ -610,5 +610,21 @@
   "dspGain": "گین {gain}",
   "dspOffInGroup": "اس گروپ میں بند",
   "playsInSyncGroup": "اپنے گروپ کے ساتھ ہم آہنگ",
-  "fadesBetweenSongs": "گانوں کے درمیان کراس فیڈ"
+  "fadesBetweenSongs": "گانوں کے درمیان کراس فیڈ",
+  "searchMusicAssistant": "Music Assistant میں تلاش کریں",
+  "onMusicAssistant": "Music Assistant پر",
+  "noResultsMusicAssistant": "Music Assistant پر کوئی نتیجہ نہیں",
+  "radioStations": "ریڈیو",
+  "podcasts": "پوڈکاسٹ",
+  "audiobooks": "آڈیو بکس",
+  "soundEffects": "صوتی اثرات",
+  "pickMusicAssistantPlayer": "اسے چلانے کے لیے Music Assistant پلیئر چنیں",
+  "episodes": "اقساط",
+  "chapters": "ابواب",
+  "episodeCount": "{count, plural, =1{1 قسط} other{{count} اقساط}}",
+  "chapterCount": "{count, plural, =1{1 باب} other{{count} ابواب}}",
+  "playedToEnd": "سنا جا چکا",
+  "timeLeft": "{time} باقی",
+  "minutes": "{count, plural, =1{1 منٹ} other{{count} منٹ}}",
+  "resume": "دوبارہ شروع کریں"
 }

@@ -610,5 +610,21 @@
   "dspGain": "Kazanç {gain}",
   "dspOffInGroup": "Bu grupta kapalı",
   "playsInSyncGroup": "Grubuyla eşzamanlı",
-  "fadesBetweenSongs": "Şarkılar arasında geçiş"
+  "fadesBetweenSongs": "Şarkılar arasında geçiş",
+  "searchMusicAssistant": "Music Assistant'ta ara",
+  "onMusicAssistant": "Music Assistant'ta",
+  "noResultsMusicAssistant": "Music Assistant'ta sonuç yok",
+  "radioStations": "Radyo",
+  "podcasts": "Podcast'ler",
+  "audiobooks": "Sesli kitaplar",
+  "soundEffects": "Ses efektleri",
+  "pickMusicAssistantPlayer": "Bunu çalmak için bir Music Assistant oynatıcısı seçin",
+  "episodes": "Bölümler",
+  "chapters": "Kısımlar",
+  "episodeCount": "{count, plural, =1{1 bölüm} other{{count} bölüm}}",
+  "chapterCount": "{count, plural, =1{1 kısım} other{{count} kısım}}",
+  "playedToEnd": "Dinlendi",
+  "timeLeft": "{time} kaldı",
+  "minutes": "{count, plural, =1{1 dk} other{{count} dk}}",
+  "resume": "Devam et"
 }

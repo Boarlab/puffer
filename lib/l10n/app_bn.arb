@@ -610,5 +610,21 @@
   "dspGain": "গেইন {gain}",
   "dspOffInGroup": "এই গ্রুপে বন্ধ",
   "playsInSyncGroup": "নিজের গ্রুপের সাথে সিঙ্কে",
-  "fadesBetweenSongs": "গানের মধ্যে ক্রসফেড"
+  "fadesBetweenSongs": "গানের মধ্যে ক্রসফেড",
+  "searchMusicAssistant": "Music Assistant-এ খুঁজুন",
+  "onMusicAssistant": "Music Assistant-এ",
+  "noResultsMusicAssistant": "Music Assistant-এ কোনো ফলাফল নেই",
+  "radioStations": "রেডিও",
+  "podcasts": "পডকাস্ট",
+  "audiobooks": "অডিওবুক",
+  "soundEffects": "সাউন্ড ইফেক্ট",
+  "pickMusicAssistantPlayer": "এটি চালাতে একটি Music Assistant প্লেয়ার বেছে নিন",
+  "episodes": "পর্ব",
+  "chapters": "অধ্যায়",
+  "episodeCount": "{count, plural, =1{১টি পর্ব} other{{count}টি পর্ব}}",
+  "chapterCount": "{count, plural, =1{১টি অধ্যায়} other{{count}টি অধ্যায়}}",
+  "playedToEnd": "শোনা হয়েছে",
+  "timeLeft": "{time} বাকি",
+  "minutes": "{count, plural, =1{১ মিনিট} other{{count} মিনিট}}",
+  "resume": "আবার শুরু করুন"
 }

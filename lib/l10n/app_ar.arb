@@ -610,5 +610,21 @@
   "dspGain": "الكسب {gain}",
   "dspOffInGroup": "متوقف في هذه المجموعة",
   "playsInSyncGroup": "متزامن مع مجموعته",
-  "fadesBetweenSongs": "تلاشٍ متداخل بين الأغاني"
+  "fadesBetweenSongs": "تلاشٍ متداخل بين الأغاني",
+  "searchMusicAssistant": "البحث في Music Assistant",
+  "onMusicAssistant": "على Music Assistant",
+  "noResultsMusicAssistant": "لا توجد نتائج على Music Assistant",
+  "radioStations": "الراديو",
+  "podcasts": "البودكاست",
+  "audiobooks": "الكتب الصوتية",
+  "soundEffects": "المؤثرات الصوتية",
+  "pickMusicAssistantPlayer": "اختر مشغّل Music Assistant لتشغيل هذا",
+  "episodes": "الحلقات",
+  "chapters": "الفصول",
+  "episodeCount": "{count, plural, =1{حلقة واحدة} other{{count} حلقة}}",
+  "chapterCount": "{count, plural, =1{فصل واحد} other{{count} فصل}}",
+  "playedToEnd": "تم الاستماع",
+  "timeLeft": "متبقٍ {time}",
+  "minutes": "{count, plural, =1{دقيقة واحدة} other{{count} دقيقة}}",
+  "resume": "استئناف"
 }

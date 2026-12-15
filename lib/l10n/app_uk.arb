@@ -610,5 +610,21 @@
   "dspGain": "Підсилення {gain}",
   "dspOffInGroup": "Вимкнено в цій групі",
   "playsInSyncGroup": "Синхронно зі своєю групою",
-  "fadesBetweenSongs": "Плавний перехід між треками"
+  "fadesBetweenSongs": "Плавний перехід між треками",
+  "searchMusicAssistant": "Шукати в Music Assistant",
+  "onMusicAssistant": "У Music Assistant",
+  "noResultsMusicAssistant": "Нічого не знайдено в Music Assistant",
+  "radioStations": "Радіо",
+  "podcasts": "Подкасти",
+  "audiobooks": "Аудіокниги",
+  "soundEffects": "Звукові ефекти",
+  "pickMusicAssistantPlayer": "Виберіть плеєр Music Assistant, щоб відтворити це",
+  "episodes": "Випуски",
+  "chapters": "Розділи",
+  "episodeCount": "{count, plural, =1{1 випуск} other{Випусків: {count}}}",
+  "chapterCount": "{count, plural, =1{1 розділ} other{Розділів: {count}}}",
+  "playedToEnd": "Прослухано",
+  "timeLeft": "Залишилося {time}",
+  "minutes": "{count, plural, =1{1 хв} other{{count} хв}}",
+  "resume": "Продовжити"
 }

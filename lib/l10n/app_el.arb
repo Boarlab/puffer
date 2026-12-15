@@ -610,5 +610,21 @@
   "dspGain": "Ενίσχυση {gain}",
   "dspOffInGroup": "Ανενεργό σε αυτή την ομάδα",
   "playsInSyncGroup": "Σε συγχρονισμό με την ομάδα του",
-  "fadesBetweenSongs": "Διαβαθμισμένη μετάβαση ανάμεσα σε τραγούδια"
+  "fadesBetweenSongs": "Διαβαθμισμένη μετάβαση ανάμεσα σε τραγούδια",
+  "searchMusicAssistant": "Αναζήτηση στο Music Assistant",
+  "onMusicAssistant": "Στο Music Assistant",
+  "noResultsMusicAssistant": "Κανένα αποτέλεσμα στο Music Assistant",
+  "radioStations": "Ραδιόφωνο",
+  "podcasts": "Podcast",
+  "audiobooks": "Ηχητικά βιβλία",
+  "soundEffects": "Ηχητικά εφέ",
+  "pickMusicAssistantPlayer": "Επιλέξτε ένα πρόγραμμα αναπαραγωγής Music Assistant για να το παίξετε",
+  "episodes": "Επεισόδια",
+  "chapters": "Κεφάλαια",
+  "episodeCount": "{count, plural, =1{1 επεισόδιο} other{{count} επεισόδια}}",
+  "chapterCount": "{count, plural, =1{1 κεφάλαιο} other{{count} κεφάλαια}}",
+  "playedToEnd": "Ακούστηκε",
+  "timeLeft": "Απομένουν {time}",
+  "minutes": "{count, plural, =1{1 λεπτό} other{{count} λεπτά}}",
+  "resume": "Συνέχεια"
 }

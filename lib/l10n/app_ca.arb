@@ -610,5 +610,21 @@
   "dspGain": "Guany {gain}",
   "dspOffInGroup": "Desactivat en aquest grup",
   "playsInSyncGroup": "Sincronitzat amb el seu grup",
-  "fadesBetweenSongs": "Fos entre cançons"
+  "fadesBetweenSongs": "Fos entre cançons",
+  "searchMusicAssistant": "Cerca a Music Assistant",
+  "onMusicAssistant": "A Music Assistant",
+  "noResultsMusicAssistant": "Cap resultat a Music Assistant",
+  "radioStations": "Ràdio",
+  "podcasts": "Pòdcasts",
+  "audiobooks": "Audiollibres",
+  "soundEffects": "Efectes de so",
+  "pickMusicAssistantPlayer": "Tria un reproductor de Music Assistant per reproduir-ho",
+  "episodes": "Episodis",
+  "chapters": "Capítols",
+  "episodeCount": "{count, plural, =1{1 episodi} other{{count} episodis}}",
+  "chapterCount": "{count, plural, =1{1 capítol} other{{count} capítols}}",
+  "playedToEnd": "Escoltat",
+  "timeLeft": "Queden {time}",
+  "minutes": "{count, plural, =1{1 min} other{{count} min}}",
+  "resume": "Reprèn"
 }

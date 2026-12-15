@@ -610,5 +610,21 @@
   "dspGain": "Förstärkning {gain}",
   "dspOffInGroup": "Av i den här gruppen",
   "playsInSyncGroup": "Synkad med sin grupp",
-  "fadesBetweenSongs": "Övertoning mellan låtar"
+  "fadesBetweenSongs": "Övertoning mellan låtar",
+  "searchMusicAssistant": "Sök i Music Assistant",
+  "onMusicAssistant": "På Music Assistant",
+  "noResultsMusicAssistant": "Inga resultat på Music Assistant",
+  "radioStations": "Radio",
+  "podcasts": "Poddar",
+  "audiobooks": "Ljudböcker",
+  "soundEffects": "Ljudeffekter",
+  "pickMusicAssistantPlayer": "Välj en Music Assistant-spelare för att spela upp detta",
+  "episodes": "Avsnitt",
+  "chapters": "Kapitel",
+  "episodeCount": "{count, plural, =1{1 avsnitt} other{{count} avsnitt}}",
+  "chapterCount": "{count, plural, =1{1 kapitel} other{{count} kapitel}}",
+  "playedToEnd": "Spelad",
+  "timeLeft": "{time} kvar",
+  "minutes": "{count, plural, =1{1 min} other{{count} min}}",
+  "resume": "Återuppta"
 }

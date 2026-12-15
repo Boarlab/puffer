@@ -610,5 +610,21 @@
   "dspGain": "Erősítés {gain}",
   "dspOffInGroup": "Ebben a csoportban ki",
   "playsInSyncGroup": "Szinkronban a csoportjával",
-  "fadesBetweenSongs": "Áttűnés a dalok között"
+  "fadesBetweenSongs": "Áttűnés a dalok között",
+  "searchMusicAssistant": "Keresés a Music Assistantben",
+  "onMusicAssistant": "A Music Assistantben",
+  "noResultsMusicAssistant": "Nincs találat a Music Assistantben",
+  "radioStations": "Rádió",
+  "podcasts": "Podcastok",
+  "audiobooks": "Hangoskönyvek",
+  "soundEffects": "Hangeffektek",
+  "pickMusicAssistantPlayer": "A lejátszáshoz válassz egy Music Assistant-lejátszót",
+  "episodes": "Epizódok",
+  "chapters": "Fejezetek",
+  "episodeCount": "{count, plural, =1{1 epizód} other{{count} epizód}}",
+  "chapterCount": "{count, plural, =1{1 fejezet} other{{count} fejezet}}",
+  "playedToEnd": "Meghallgatva",
+  "timeLeft": "Még {time}",
+  "minutes": "{count, plural, =1{1 perc} other{{count} perc}}",
+  "resume": "Folytatás"
 }

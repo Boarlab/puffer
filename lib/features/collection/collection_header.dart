@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,24 +19,32 @@ class CollectionView extends ConsumerWidget {
     super.key,
     required this.coverArt,
     this.image,
+    this.imageUrl,
     this.cover,
     required this.title,
     this.subtitle,
     this.onSubtitleTap,
     this.details,
-    required this.tracks,
-    required this.pinKind,
-    required this.pinId,
+    this.tracks = const [],
+    this.pinKind,
+    this.pinId,
+    this.controls,
     this.circular = false,
     this.trailing,
     this.actions,
     required this.slivers,
-  });
+  }) : assert(
+         controls != null || (pinKind != null && pinId != null),
+         'Without its own controls, the view pins and plays its tracks',
+       );
 
   final String? coverArt;
 
   /// An image shown in place of [coverArt], such as the photo of an artist.
   final ImageProvider? image;
+
+  /// The address of an image shown in place of [coverArt], such as the artwork of a Music Assistant item. The header takes its colours from it.
+  final Uri? imageUrl;
 
   /// A cover of the given side shown in place of [coverArt], such as the title cover of a playlist.
   final Widget Function(double side)? cover;
@@ -44,8 +53,11 @@ class CollectionView extends ConsumerWidget {
   final VoidCallback? onSubtitleTap;
   final String? details;
   final List<Track> tracks;
-  final PinKind pinKind;
-  final String pinId;
+  final PinKind? pinKind;
+  final String? pinId;
+
+  /// The buttons below the title, in place of the pin, shuffle and play buttons of [tracks], as for an item of Music Assistant, which plays on its own player.
+  final Widget? controls;
   final bool circular;
   final Widget? trailing;
   final List<Widget>? actions;
@@ -56,7 +68,17 @@ class CollectionView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final scheme = artworkScheme(ref, coverArt, Theme.of(context).brightness);
+    final scheme = coverScheme(
+      ref,
+      Theme.of(context).brightness,
+      coverArt: coverArt,
+      imageUrl: imageUrl,
+    );
+    final image =
+        this.image ??
+        (coverArt == null && imageUrl != null
+            ? CachedNetworkImageProvider(imageUrl.toString())
+            : null);
     final tint = Color.alphaBlend(
       (scheme?.primaryContainer ?? context.colors.surfaceContainerHighest)
           .withValues(alpha: 0.85),
@@ -80,7 +102,7 @@ class CollectionView extends ConsumerWidget {
               icon: circular ? Icons.person : Icons.album,
             )
           : Image(
-              image: image!,
+              image: image,
               width: side,
               height: side,
               fit: BoxFit.cover,
@@ -110,40 +132,42 @@ class CollectionView extends ConsumerWidget {
       );
     }
 
-    final controls = Row(
-      children: [
-        PinButton(pinKind, pinId),
-        ?trailing,
-        const Spacer(),
-        IconButton.filledTonal(
-          iconSize: 26,
-          tooltip: l10n.shuffle,
-          onPressed: tracks.isEmpty
-              ? null
-              : () => playFrom(
-                  ref,
-                  tracks,
-                  0,
-                  shuffle: true,
-                  playlistId: _playlistId,
-                ),
-          icon: const Icon(Icons.shuffle),
-        ),
-        const SizedBox(width: 12),
-        IconButton.filled(
-          iconSize: 34,
-          tooltip: l10n.play,
-          style: IconButton.styleFrom(
-            backgroundColor: scheme?.primary,
-            foregroundColor: scheme?.onPrimary,
-          ),
-          onPressed: tracks.isEmpty
-              ? null
-              : () => playFrom(ref, tracks, 0, playlistId: _playlistId),
-          icon: const Icon(Icons.play_arrow_rounded),
-        ),
-      ],
-    );
+    final controls =
+        this.controls ??
+        Row(
+          children: [
+            PinButton(pinKind!, pinId!),
+            ?trailing,
+            const Spacer(),
+            IconButton.filledTonal(
+              iconSize: 26,
+              tooltip: l10n.shuffle,
+              onPressed: tracks.isEmpty
+                  ? null
+                  : () => playFrom(
+                      ref,
+                      tracks,
+                      0,
+                      shuffle: true,
+                      playlistId: _playlistId,
+                    ),
+              icon: const Icon(Icons.shuffle),
+            ),
+            const SizedBox(width: 12),
+            IconButton.filled(
+              iconSize: 34,
+              tooltip: l10n.play,
+              style: IconButton.styleFrom(
+                backgroundColor: scheme?.primary,
+                foregroundColor: scheme?.onPrimary,
+              ),
+              onPressed: tracks.isEmpty
+                  ? null
+                  : () => playFrom(ref, tracks, 0, playlistId: _playlistId),
+              icon: const Icon(Icons.play_arrow_rounded),
+            ),
+          ],
+        );
 
     if (isWide(context)) {
       return CustomScrollView(

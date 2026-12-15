@@ -610,5 +610,21 @@
   "dspGain": "增益 {gain}",
   "dspOffInGroup": "在此组中关闭",
   "playsInSyncGroup": "与其组同步",
-  "fadesBetweenSongs": "歌曲之间淡入淡出"
+  "fadesBetweenSongs": "歌曲之间淡入淡出",
+  "searchMusicAssistant": "在 Music Assistant 中搜索",
+  "onMusicAssistant": "Music Assistant 上",
+  "noResultsMusicAssistant": "Music Assistant 上没有结果",
+  "radioStations": "电台",
+  "podcasts": "播客",
+  "audiobooks": "有声书",
+  "soundEffects": "音效",
+  "pickMusicAssistantPlayer": "请选择一个 Music Assistant 播放器来播放",
+  "episodes": "单集",
+  "chapters": "章节",
+  "episodeCount": "{count, plural, =1{1 集} other{{count} 集}}",
+  "chapterCount": "{count, plural, =1{1 章} other{{count} 章}}",
+  "playedToEnd": "已听完",
+  "timeLeft": "剩余 {time}",
+  "minutes": "{count, plural, =1{1 分钟} other{{count} 分钟}}",
+  "resume": "继续播放"
 }

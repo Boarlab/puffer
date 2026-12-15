@@ -610,5 +610,21 @@
   "dspGain": "Câștig {gain}",
   "dspOffInGroup": "Dezactivat în acest grup",
   "playsInSyncGroup": "Sincronizat cu grupul său",
-  "fadesBetweenSongs": "Tranziție între melodii"
+  "fadesBetweenSongs": "Tranziție între melodii",
+  "searchMusicAssistant": "Caută în Music Assistant",
+  "onMusicAssistant": "În Music Assistant",
+  "noResultsMusicAssistant": "Niciun rezultat în Music Assistant",
+  "radioStations": "Radio",
+  "podcasts": "Podcasturi",
+  "audiobooks": "Cărți audio",
+  "soundEffects": "Efecte sonore",
+  "pickMusicAssistantPlayer": "Alege un player Music Assistant pentru a reda asta",
+  "episodes": "Episoade",
+  "chapters": "Capitole",
+  "episodeCount": "{count, plural, =1{1 episod} other{{count} episoade}}",
+  "chapterCount": "{count, plural, =1{1 capitol} other{{count} capitole}}",
+  "playedToEnd": "Ascultat",
+  "timeLeft": "Au rămas {time}",
+  "minutes": "{count, plural, =1{1 min} other{{count} min}}",
+  "resume": "Reia"
 }

@@ -400,6 +400,22 @@ class MusicAssistantPlaybackController implements PlaybackController {
     });
   }
 
+  /// Plays an item of any Music Assistant provider by its [uri], as a search of Music Assistant finds it. [startItem] starts an album, playlist or podcast at one of its tracks or episodes (its URI), or an audiobook at one of its chapters (its number); [shuffle] turns the shuffle of the queue on or off with it. The queue then no longer follows the order of the songs the app sent.
+  Future<void> playUri(
+    String uri, {
+    MaPlayOption option = MaPlayOption.replace,
+    String? startItem,
+    bool? shuffle,
+  }) {
+    _sent = const [];
+    return _queueCommand('play_media', {
+      'media': [uri],
+      'option': option.name,
+      'start_item': ?startItem,
+      'shuffle': ?shuffle,
+    });
+  }
+
   @override
   Future<void> play() => _control(_queueCommand('play'));
   @override
@@ -526,6 +542,9 @@ class MusicAssistantPlaybackController implements PlaybackController {
 }
 
 /// A Music Assistant player that did not start playing within [MusicAssistantPlaybackController.startTimeout].
+/// Where `player_queues/play_media` puts what it receives: in place of the queue, which then plays it; after the song playing; or at the end of the queue.
+enum MaPlayOption { replace, next, add }
+
 class MaStartTimeout implements Exception {
   const MaStartTimeout(this.player);
 

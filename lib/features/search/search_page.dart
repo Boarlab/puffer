@@ -10,6 +10,7 @@ import '../../data/subsonic/models.dart';
 import '../../ui/widgets/shimmer.dart';
 import '../../ui/widgets/tiles.dart';
 import '../cast/output_sheet.dart';
+import '../music_assistant/ma_search.dart';
 import '../../ui/widgets/backdrop.dart';
 import '../../l10n/l10n.dart';
 
@@ -94,6 +95,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   Widget build(BuildContext context) {
     final results = ref.watch(_shownProvider);
     final offline = ref.watch(isOfflineProvider);
+    final query = ref.watch(_queryProvider).trim();
+    final maAvailable = ref.watch(maSearchAvailableProvider);
+    final maShown =
+        maAvailable &&
+        query.isNotEmpty &&
+        ref.watch(maSearchAskedProvider) == query;
     return Backdrop(
       child: Scaffold(
         backgroundColor: Colors.transparent,
@@ -109,6 +116,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                       ).notifier,
                     )
                     .show(),
+              ),
+            // While the app plays on a Music Assistant player: what the providers of Music Assistant find, which wait for this button.
+            if (maAvailable && query.isNotEmpty && !maShown)
+              MaSearchButton(
+                onPressed: () =>
+                    ref.read(maSearchAskedProvider.notifier).ask(query),
               ),
             const PageOutputButton(),
           ],
@@ -145,9 +158,13 @@ class _SearchPageState extends ConsumerState<SearchPage> {
               return _RecentSearches(onPick: _search);
             }
             final r = shown.result;
-            if (r.artists.isEmpty && r.albums.isEmpty && r.tracks.isEmpty) {
+            final none =
+                r.artists.isEmpty && r.albums.isEmpty && r.tracks.isEmpty;
+            if (none && !maShown) {
               return MessageView(
-                shown.more ? l10n.noResultsYourLibrary : l10n.noResults,
+                shown.more || maAvailable
+                    ? l10n.noResultsYourLibrary
+                    : l10n.noResults,
               );
             }
             return _rememberOnTap(
@@ -166,6 +183,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                     for (var i = 0; i < r.tracks.length; i++)
                       TrackTile(tracks: r.tracks, index: i),
                   ],
+                  if (maShown) ...maSearchSection(context, ref, query),
                   const SizedBox(height: 24),
                 ],
               ),

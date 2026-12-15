@@ -610,5 +610,21 @@
   "dspGain": "Versterking {gain}",
   "dspOffInGroup": "Uit in deze groep",
   "playsInSyncGroup": "Synchroon met zijn groep",
-  "fadesBetweenSongs": "Overvloeien tussen nummers"
+  "fadesBetweenSongs": "Overvloeien tussen nummers",
+  "searchMusicAssistant": "Zoeken in Music Assistant",
+  "onMusicAssistant": "Op Music Assistant",
+  "noResultsMusicAssistant": "Geen resultaten op Music Assistant",
+  "radioStations": "Radio",
+  "podcasts": "Podcasts",
+  "audiobooks": "Luisterboeken",
+  "soundEffects": "Geluidseffecten",
+  "pickMusicAssistantPlayer": "Kies een Music Assistant-speler om dit af te spelen",
+  "episodes": "Afleveringen",
+  "chapters": "Hoofdstukken",
+  "episodeCount": "{count, plural, =1{1 aflevering} other{{count} afleveringen}}",
+  "chapterCount": "{count, plural, =1{1 hoofdstuk} other{{count} hoofdstukken}}",
+  "playedToEnd": "Beluisterd",
+  "timeLeft": "Nog {time}",
+  "minutes": "{count, plural, =1{1 min} other{{count} min}}",
+  "resume": "Hervatten"
 }

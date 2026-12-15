@@ -610,5 +610,21 @@
   "dspGain": "Wzmocnienie {gain}",
   "dspOffInGroup": "Wyłączone w tej grupie",
   "playsInSyncGroup": "Zsynchronizowany ze swoją grupą",
-  "fadesBetweenSongs": "Przenikanie między utworami"
+  "fadesBetweenSongs": "Przenikanie między utworami",
+  "searchMusicAssistant": "Szukaj w Music Assistant",
+  "onMusicAssistant": "W Music Assistant",
+  "noResultsMusicAssistant": "Brak wyników w Music Assistant",
+  "radioStations": "Radio",
+  "podcasts": "Podcasty",
+  "audiobooks": "Audiobooki",
+  "soundEffects": "Efekty dźwiękowe",
+  "pickMusicAssistantPlayer": "Wybierz odtwarzacz Music Assistant, aby to odtworzyć",
+  "episodes": "Odcinki",
+  "chapters": "Rozdziały",
+  "episodeCount": "{count, plural, =1{1 odcinek} other{{count} odcinków}}",
+  "chapterCount": "{count, plural, =1{1 rozdział} other{{count} rozdziałów}}",
+  "playedToEnd": "Odsłuchane",
+  "timeLeft": "Zostało {time}",
+  "minutes": "{count, plural, =1{1 min} other{{count} min}}",
+  "resume": "Wznów"
 }

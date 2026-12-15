@@ -610,5 +610,21 @@
   "dspGain": "Forstærkning {gain}",
   "dspOffInGroup": "Fra i denne gruppe",
   "playsInSyncGroup": "Synkroniseret med sin gruppe",
-  "fadesBetweenSongs": "Overgang mellem numre"
+  "fadesBetweenSongs": "Overgang mellem numre",
+  "searchMusicAssistant": "Søg i Music Assistant",
+  "onMusicAssistant": "På Music Assistant",
+  "noResultsMusicAssistant": "Ingen resultater på Music Assistant",
+  "radioStations": "Radio",
+  "podcasts": "Podcasts",
+  "audiobooks": "Lydbøger",
+  "soundEffects": "Lydeffekter",
+  "pickMusicAssistantPlayer": "Vælg en Music Assistant-afspiller for at afspille dette",
+  "episodes": "Afsnit",
+  "chapters": "Kapitler",
+  "episodeCount": "{count, plural, =1{1 afsnit} other{{count} afsnit}}",
+  "chapterCount": "{count, plural, =1{1 kapitel} other{{count} kapitler}}",
+  "playedToEnd": "Afspillet",
+  "timeLeft": "{time} tilbage",
+  "minutes": "{count, plural, =1{1 min.} other{{count} min.}}",
+  "resume": "Fortsæt"
 }

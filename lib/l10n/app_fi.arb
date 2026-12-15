@@ -610,5 +610,21 @@
   "dspGain": "Vahvistus {gain}",
   "dspOffInGroup": "Pois tässä ryhmässä",
   "playsInSyncGroup": "Tahdissa ryhmänsä kanssa",
-  "fadesBetweenSongs": "Ristihäivytys kappaleiden välillä"
+  "fadesBetweenSongs": "Ristihäivytys kappaleiden välillä",
+  "searchMusicAssistant": "Hae Music Assistantista",
+  "onMusicAssistant": "Music Assistantissa",
+  "noResultsMusicAssistant": "Ei tuloksia Music Assistantissa",
+  "radioStations": "Radio",
+  "podcasts": "Podcastit",
+  "audiobooks": "Äänikirjat",
+  "soundEffects": "Äänitehosteet",
+  "pickMusicAssistantPlayer": "Valitse Music Assistant -soitin toistaaksesi tämän",
+  "episodes": "Jaksot",
+  "chapters": "Luvut",
+  "episodeCount": "{count, plural, =1{1 jakso} other{{count} jaksoa}}",
+  "chapterCount": "{count, plural, =1{1 luku} other{{count} lukua}}",
+  "playedToEnd": "Kuunneltu",
+  "timeLeft": "{time} jäljellä",
+  "minutes": "{count, plural, =1{1 min} other{{count} min}}",
+  "resume": "Jatka"
 }

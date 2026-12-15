@@ -284,3 +284,236 @@ class MaStreamDetails {
     _ => null,
   };
 }
+
+/// The kinds of media item a search of Music Assistant returns, all of which `player_queues/play_media` plays: an artist, album, playlist, genre, podcast or audiobook as the items it holds, the others alone. [name] is the `media_type` of Music Assistant, and [results] the field of its search results.
+enum MaMediaType {
+  artist('artist', 'artists'),
+  album('album', 'albums'),
+  track('track', 'tracks'),
+  playlist('playlist', 'playlists'),
+  podcast('podcast', 'podcasts'),
+  audiobook('audiobook', 'audiobooks'),
+  radio('radio', 'radio'),
+  genre('genre', 'genres'),
+  soundEffect('sound_effect', 'sound_effects');
+
+  const MaMediaType(this.wire, this.results);
+
+  final String wire;
+  final String results;
+
+  static MaMediaType? fromWire(Object? value) {
+    for (final t in values) {
+      if (t.wire == value) return t;
+    }
+    return null;
+  }
+}
+
+/// An item of any Music Assistant provider, as a search returns it: a full media item, or an item mapping when the provider gave less.
+class MaMediaItem {
+  const MaMediaItem(this.json);
+
+  final MaJson json;
+
+  /// What `player_queues/play_media` takes to play the item, such as `spotify--x://album/1`.
+  String get uri => json['uri'] as String;
+  String get name => json['name'] as String? ?? '';
+  MaMediaType? get type => MaMediaType.fromWire(json['media_type']);
+
+  /// The ID of the item at [provider], or in the library when [provider] is `library`.
+  String? get itemId => json['item_id'] as String?;
+  String? get provider => json['provider'] as String?;
+
+  /// Whether the item holds others a page lists: the tracks of an album or playlist, the albums and songs of an artist, the episodes of a podcast or the chapters of an audiobook.
+  bool get browsable => switch (type) {
+    MaMediaType.album ||
+    MaMediaType.playlist ||
+    MaMediaType.artist ||
+    MaMediaType.podcast ||
+    MaMediaType.audiobook => true,
+    _ => false,
+  };
+
+  Duration? get duration => switch (json['duration']) {
+    final num d when d > 0 => Duration(milliseconds: (d * 1000).round()),
+    _ => null,
+  };
+
+  int? get trackNumber => json['track_number'] as int?;
+  int? get discNumber => json['disc_number'] as int?;
+  int? get year => json['year'] as int?;
+
+  /// The number of an episode in its podcast, when the publisher numbers them.
+  int? get episodeNumber => json['episode_number'] as int?;
+
+  /// Whether the person played the episode or audiobook to its end.
+  bool get fullyPlayed => json['fully_played'] as bool? ?? false;
+
+  /// Where the person stopped in the episode or audiobook, when they started it and did not finish.
+  Duration? get resumePosition => switch (json['resume_position_ms']) {
+    final int ms when ms > 0 && !fullyPlayed => Duration(milliseconds: ms),
+    _ => null,
+  };
+
+  MaJson? get _metadata => json['metadata'] as MaJson?;
+
+  /// The description as plain text. Podcast feeds often write it in HTML, whose tags and common entities are taken out.
+  String? get description {
+    final raw = _metadata?['description'];
+    if (raw is! String) return null;
+    final text = raw
+        .replaceAll(RegExp(r'<br\s*/?>|</p>', caseSensitive: false), '\n')
+        .replaceAll(RegExp(r'<[^>]*>'), '')
+        .replaceAll('&nbsp;', ' ')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#39;', "'")
+        .replaceAll('&lt;', '<')
+        .replaceAll('&gt;', '>')
+        .replaceAll('&amp;', '&')
+        .replaceAll(RegExp(r'\n{3,}'), '\n\n')
+        .trim();
+    return text.isEmpty ? null : text;
+  }
+
+  /// The URI of the first artist of an album or track, which opens its page.
+  String? get artistUri => switch (json['artists']) {
+    [final MaJson a, ...] => a['uri'] as String?,
+    _ => null,
+  };
+
+  /// The owner of a playlist.
+  String? get owner => switch (json['owner']) {
+    final String o when o.isNotEmpty => o,
+    _ => null,
+  };
+
+  DateTime? get releaseDate => switch (_metadata?['release_date']) {
+    final String d => DateTime.tryParse(d),
+    _ => null,
+  };
+
+  /// The chapters of an audiobook, in order. A search leaves them out; [MusicAssistantClient.item] has them.
+  List<MaChapter> get chapters => [
+    for (final c in (_metadata?['chapters'] as List?) ?? const [])
+      if (c is MaJson && c['position'] is int) MaChapter(c),
+  ]..sort((a, b) => a.position.compareTo(b.position));
+
+  // An item is the same item wherever it was loaded, so the pages it opens and the data they load are keyed by its URI.
+  @override
+  bool operator ==(Object other) => other is MaMediaItem && other.uri == uri;
+
+  @override
+  int get hashCode => uri.hashCode;
+
+  /// The artists of a track or album, or the authors of an audiobook, which may be names or artists.
+  String? get artist {
+    final names = [
+      for (final a in (json['artists'] ?? json['authors']) as List? ?? const [])
+        if (a is String)
+          a
+        else if (a is MaJson && a['name'] is String)
+          a['name'] as String,
+    ];
+    return names.isEmpty ? null : names.join(', ');
+  }
+
+  String? get album => switch (json['album']) {
+    final MaJson a => a['name'] as String?,
+    _ => null,
+  };
+
+  String? get publisher => json['publisher'] as String?;
+
+  /// The thumbnail: the `image` of an item mapping, the first thumb of a full item, or for a track without one the image of its album.
+  MaImage? get image => _imageOf(json) ?? _imageOf(json['album']);
+
+  static MaImage? _imageOf(Object? item) {
+    if (item is! MaJson) return null;
+    if (item['image'] case final MaJson image) return MaImage(image);
+    final images = (item['metadata'] as MaJson?)?['images'] as List?;
+    for (final i in images ?? const []) {
+      if (i is MaJson && i['type'] == 'thumb' && i['path'] is String) {
+        return MaImage(i);
+      }
+    }
+    return null;
+  }
+
+  /// The provider instances that have the item: those of its provider mappings, or its own provider for an item mapping.
+  Set<String> get providers {
+    final mappings = json['provider_mappings'] as List?;
+    if (mappings == null || mappings.isEmpty) {
+      return {?json['provider'] as String?};
+    }
+    return {
+      for (final m in mappings)
+        if (m is MaJson && m['provider_instance'] is String)
+          m['provider_instance'] as String,
+    };
+  }
+}
+
+/// A chapter of an audiobook. Field names follow `MediaItemChapter` of music_assistant_models.
+class MaChapter {
+  const MaChapter(this.json);
+
+  final MaJson json;
+
+  /// The number of the chapter, which `play_media` takes as `start_item` to start the book there.
+  int get position => json['position'] as int;
+  String get name => json['name'] as String? ?? '';
+  Duration get start =>
+      Duration(milliseconds: ((json['start'] as num? ?? 0) * 1000).round());
+  Duration? get end => switch (json['end']) {
+    final num e => Duration(milliseconds: (e * 1000).round()),
+    _ => null,
+  };
+  Duration? get duration => end == null ? null : end! - start;
+}
+
+/// What the page of a Music Assistant item lists: the item as Music Assistant has it in full, and what it holds.
+class MaContents {
+  const MaContents(this.item, {this.albums = const [], this.tracks = const []});
+
+  final MaMediaItem item;
+
+  /// The albums of an artist.
+  final List<MaMediaItem> albums;
+
+  /// The tracks of an album or playlist, the songs of an artist, or the episodes of a podcast.
+  final List<MaMediaItem> tracks;
+
+  List<MaChapter> get chapters => item.chapters;
+}
+
+/// What `music/search` found, by kind, in the order of [MaMediaType]. The fields follow `SearchResults` of music_assistant_models.
+class MaSearchResults {
+  const MaSearchResults([this.byType = const {}]);
+
+  factory MaSearchResults.fromJson(MaJson json) => MaSearchResults({
+    for (final t in MaMediaType.values)
+      t: [
+        for (final i in (json[t.results] as List?) ?? const [])
+          if (i is MaJson && i['uri'] is String) MaMediaItem(i),
+      ],
+  });
+
+  final Map<MaMediaType, List<MaMediaItem>> byType;
+
+  List<MaMediaItem> operator [](MaMediaType type) => byType[type] ?? const [];
+
+  bool get isEmpty => byType.values.every((items) => items.isEmpty);
+
+  /// Without the items that only [providerInstance] has. The Subsonic server of the app is usually also a provider of Music Assistant, and its items are already among the results of the app.
+  MaSearchResults without(String? providerInstance) {
+    if (providerInstance == null) return this;
+    return MaSearchResults({
+      for (final MapEntry(:key, :value) in byType.entries)
+        key: [
+          for (final i in value)
+            if (i.providers.any((p) => p != providerInstance)) i,
+        ],
+    });
+  }
+}

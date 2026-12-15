@@ -610,5 +610,21 @@
   "dspGain": "गेन {gain}",
   "dspOffInGroup": "इस समूह में बंद",
   "playsInSyncGroup": "अपने समूह के साथ सिंक में",
-  "fadesBetweenSongs": "गानों के बीच क्रॉसफ़ेड"
+  "fadesBetweenSongs": "गानों के बीच क्रॉसफ़ेड",
+  "searchMusicAssistant": "Music Assistant में खोजें",
+  "onMusicAssistant": "Music Assistant पर",
+  "noResultsMusicAssistant": "Music Assistant पर कोई परिणाम नहीं",
+  "radioStations": "रेडियो",
+  "podcasts": "पॉडकास्ट",
+  "audiobooks": "ऑडियोबुक",
+  "soundEffects": "साउंड इफ़ेक्ट",
+  "pickMusicAssistantPlayer": "इसे चलाने के लिए Music Assistant प्लेयर चुनें",
+  "episodes": "एपिसोड",
+  "chapters": "अध्याय",
+  "episodeCount": "{count, plural, =1{1 एपिसोड} other{{count} एपिसोड}}",
+  "chapterCount": "{count, plural, =1{1 अध्याय} other{{count} अध्याय}}",
+  "playedToEnd": "सुना गया",
+  "timeLeft": "{time} बाकी",
+  "minutes": "{count, plural, =1{1 मिनट} other{{count} मिनट}}",
+  "resume": "फिर से शुरू करें"
 }
