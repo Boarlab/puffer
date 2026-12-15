@@ -1,0 +1,2 @@
+- Lyrics use the font of the app
+- New screenshots for the phone and the desktop, in the dark and the light theme, with waveforms and lyrics
