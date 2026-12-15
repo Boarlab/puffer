@@ -7,7 +7,7 @@ DHU ?= $(ANDROID_SDK)/extras/google/auto/desktop-head-unit
 EMULATOR ?= $(ANDROID_SDK)/emulator/emulator
 
 .DEFAULT_GOAL := help
-.PHONY: help get gen l10n format format-check analyze test check run car-preview run-android devices apk pair-qr pair connect dhu emulator
+.PHONY: help get gen l10n format format-check analyze test check screenshots run car-preview run-android devices apk pair-qr pair connect dhu emulator
 
 help: ## Lists the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -34,6 +34,15 @@ test: l10n ## Runs the tests; TEST=test/car_library_test.dart runs one file
 	flutter test $(TEST)
 
 check: format-check analyze test ## Runs what CI checks
+
+screenshots: l10n ## Renders the screenshots of the README and the store listings from a made-up library
+	rm -rf screenshots/out docs/screenshots/*.jpg
+	flutter test screenshots/store_test.dart
+	rm -f fastlane/metadata/android/en-US/images/phoneScreenshots/*.png fastlane/metadata/android/en-US/images/phoneScreenshots/*.jpg fastlane/screenshots/en-US/*.png fastlane/screenshots/en-US/*.jpg
+	mkdir -p fastlane/screenshots/en-US
+	cp screenshots/out/phone-dark/*.jpg fastlane/metadata/android/en-US/images/phoneScreenshots/
+	for f in screenshots/out/phone-dark/*.jpg; do cp $$f fastlane/screenshots/en-US/iphone-$$(basename $$f); done
+	for f in screenshots/out/desktop-dark/*.jpg; do cp $$f fastlane/screenshots/en-US/mac-$$(basename $$f); done
 
 run: ## Runs the app on Linux
 	flutter run -d linux

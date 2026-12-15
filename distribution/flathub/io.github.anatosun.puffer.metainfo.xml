@@ -25,11 +25,24 @@
   </description>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/Boarlab/puffer/main/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png</image>
-      <caption>The player, coloured by the artwork</caption>
+      <image>https://raw.githubusercontent.com/Boarlab/puffer/main/docs/screenshots/desktop-dark-home.jpg</image>
+      <caption>Home, with the shelves of the library</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/Boarlab/puffer/main/fastlane/metadata/android/en-US/images/phoneScreenshots/02.png</image>
+      <image>https://raw.githubusercontent.com/Boarlab/puffer/main/docs/screenshots/desktop-dark-now-playing.jpg</image>
+      <caption>The player, coloured by the artwork, with the waveform of the song</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/Boarlab/puffer/main/docs/screenshots/desktop-light-album.jpg</image>
+      <caption>An album in the light theme</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/Boarlab/puffer/main/docs/screenshots/desktop-dark-artist.jpg</image>
+      <caption>An artist and their albums</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/Boarlab/puffer/main/docs/screenshots/desktop-dark-search.jpg</image>
+      <caption>Search</caption>
     </screenshot>
   </screenshots>
   <branding>

@@ -9,10 +9,16 @@ Puffer is a music player for Subsonic and OpenSubsonic servers, such as Navidrom
 
 Puffer is in early development.
 
-| Home | Now playing | Recently played | Search | Track menu |
-| --- | --- | --- | --- | --- |
-| <img src="docs/screenshots/home-dark.webp" width="200"> | <img src="docs/screenshots/now-playing-dark.webp" width="200"> | <img src="docs/screenshots/recently-played-dark.webp" width="200"> | <img src="docs/screenshots/search-dark.webp" width="200"> | <img src="docs/screenshots/track-menu-dark.webp" width="200"> |
-| <img src="docs/screenshots/home-light.webp" width="200"> | <img src="docs/screenshots/now-playing-light.webp" width="200"> | <img src="docs/screenshots/recently-played-light.webp" width="200"> | <img src="docs/screenshots/search-light.webp" width="200"> | <img src="docs/screenshots/track-menu-light.webp" width="200"> |
+| Home | Now playing | Lyrics | Album | Artist | Search |
+| --- | --- | --- | --- | --- | --- |
+| <img src="docs/screenshots/phone-dark-home.jpg" width="140" alt="Home, dark theme"> | <img src="docs/screenshots/phone-dark-now-playing.jpg" width="140" alt="Now playing, dark theme"> | <img src="docs/screenshots/phone-dark-lyrics.jpg" width="140" alt="Lyrics, dark theme"> | <img src="docs/screenshots/phone-dark-album.jpg" width="140" alt="Album, dark theme"> | <img src="docs/screenshots/phone-dark-artist.jpg" width="140" alt="Artist, dark theme"> | <img src="docs/screenshots/phone-dark-search.jpg" width="140" alt="Search, dark theme"> |
+| <img src="docs/screenshots/phone-light-home.jpg" width="140" alt="Home, light theme"> | <img src="docs/screenshots/phone-light-now-playing.jpg" width="140" alt="Now playing, light theme"> | <img src="docs/screenshots/phone-light-lyrics.jpg" width="140" alt="Lyrics, light theme"> | <img src="docs/screenshots/phone-light-album.jpg" width="140" alt="Album, light theme"> | <img src="docs/screenshots/phone-light-artist.jpg" width="140" alt="Artist, light theme"> | <img src="docs/screenshots/phone-light-search.jpg" width="140" alt="Search, light theme"> |
+
+On the desktop, the navigation and the playlists sit in a sidebar, and the player bar shows the waveform of the song.
+
+<img src="docs/screenshots/desktop-dark-home.jpg" width="49%" alt="Home on the desktop, dark theme"> <img src="docs/screenshots/desktop-light-album.jpg" width="49%" alt="An album on the desktop, light theme">
+
+The screenshots show an invented library. `make screenshots` renders them again.
 
 ## Features
 
