@@ -101,21 +101,23 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
-    # The mark, white on transparent; the app tints it with the theme's foreground colour.
+    # The mark in its colours, on transparent.
+    - assets/brand/puffer-mark-512.png
+    # The mark, white on transparent, for the places that tint it with a theme colour.
     - assets/brand/puffer-mark-white-512.png
     # Shown on the licences page, next to the licences of the packages.
     - assets/fonts/NotoSans-LICENSE.txt
-    - assets/fonts/InterTight-LICENSE.txt
+    - assets/fonts/LibreFranklin-LICENSE.txt
     # The shared Music Assistant icon set (music-assistant/shared-icons 0.4.0, Apache-2.0, some icons from Lucide under ISC), for the icons of players.
     - assets/player_icons/
     # The Music Assistant mark (music-assistant/frontend, Apache-2.0) with a magnifying glass, for the button that searches Music Assistant.
     - assets/icons/
-  # Noto Sans by the Noto Project Authors and Inter Tight by the Inter Project Authors, both under the SIL Open Font License 1.1 (assets/fonts/*-LICENSE.txt).
+  # Noto Sans by the Noto Project Authors and Libre Franklin by the Libre Franklin Project Authors, both under the SIL Open Font License 1.1 (assets/fonts/*-LICENSE.txt).
   fonts:
-    # The wordmark of the launch animation.
-    - family: InterTight
+    # The wordmark, in the launch animation and on the About page; the text font of Boarlab.
+    - family: LibreFranklin
       fonts:
-        - asset: assets/fonts/InterTight-SemiBold.ttf
+        - asset: assets/fonts/LibreFranklin-SemiBold.ttf
           weight: 600
     - family: Noto Sans
       fonts:

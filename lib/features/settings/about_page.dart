@@ -62,15 +62,14 @@ class AboutPage extends ConsumerWidget {
           children: [
             const SizedBox(height: 16),
             const Center(child: BrandMark(size: 120)),
-            // The wordmark: lowercase, Inter Tight SemiBold, tight letter-spacing.
+            // The wordmark: Libre Franklin SemiBold, the text font of Boarlab.
             Center(
               child: Text(
-                'puffer',
+                'Puffer',
                 style: TextStyle(
-                  fontFamily: 'InterTight',
+                  fontFamily: 'LibreFranklin',
                   fontWeight: FontWeight.w600,
                   fontSize: 34,
-                  letterSpacing: -0.045 * 34,
                   color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),

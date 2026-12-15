@@ -1,13 +1,8 @@
 // Puffer launch animation — a Flutter port of the approved launch film.
 //
-// A round line-drawn body with an eye at the top right appears and puffs up,
-// spines rise all round like a waveform, the eye glides to the centre and
-// becomes the record's spindle, the grooves draw in while the record turns
-// into place, and the "puffer" wordmark settles beneath.
+// A round coral body with a dark eye at the top right draws on, fills and puffs up, spines rise all round like a waveform, the eye glides to the centre and grows into the record, the grooves draw in while the record turns into place, the vermilion label and the spindle pop in, a sheen catches the record, and the "Puffer" wordmark settles beneath. The last frame is the app icon.
 //
-// No dependencies beyond Flutter. The wordmark uses the bundled
-// "InterTight" font family (fonts/InterTight-SemiBold.ttf, weight 600);
-// declare it in pubspec.yaml or pass another [fontFamily].
+// No dependencies beyond Flutter. The wordmark uses the bundled "LibreFranklin" font family (assets/fonts/LibreFranklin-SemiBold.ttf, weight 600); declare it in pubspec.yaml or pass another [fontFamily].
 //
 // Usage:
 //   PufferLaunchAnimation(onFinished: () => Navigator.of(context).pushReplacement(...))
@@ -25,13 +20,15 @@ class PufferLaunchAnimation extends StatefulWidget {
     this.markSize = 200,
     this.color = const Color(0xFFF5F5F7),
     this.background = const Color(0xFF0D0E11),
-    this.fontFamily = 'InterTight',
+    this.fontFamily = 'LibreFranklin',
     this.showWordmark = true,
     this.onFinished,
   });
 
   /// Size of the mark's 100×100 drawing box, in logical pixels.
   final double markSize;
+
+  /// The colour of the wordmark; the mark keeps its own colours.
   final Color color;
   final Color background;
   final String fontFamily;
@@ -109,9 +106,7 @@ class _PufferLaunchAnimationState extends State<PufferLaunchAnimation>
                     scale: puff * breathe,
                     child: SizedBox.square(
                       dimension: s,
-                      child: CustomPaint(
-                        painter: _PufferPainter(t, widget.color),
-                      ),
+                      child: CustomPaint(painter: _PufferPainter(t)),
                     ),
                   ),
                 ),
@@ -122,7 +117,7 @@ class _PufferLaunchAnimationState extends State<PufferLaunchAnimation>
                     child: Transform.translate(
                       offset: Offset(0, _lerp(30 / 520, 0, w) * s),
                       child: Text(
-                        'puffer',
+                        'Puffer',
                         textHeightBehavior: const TextHeightBehavior(
                           applyHeightToFirstAscent: false,
                           applyHeightToLastDescent: false,
@@ -132,7 +127,6 @@ class _PufferLaunchAnimationState extends State<PufferLaunchAnimation>
                           fontWeight: FontWeight.w600,
                           fontSize: fontSize,
                           height: 1,
-                          letterSpacing: -0.045 * fontSize,
                           color: widget.color,
                         ),
                       ),
@@ -149,10 +143,41 @@ class _PufferLaunchAnimationState extends State<PufferLaunchAnimation>
 }
 
 class _PufferPainter extends CustomPainter {
-  _PufferPainter(this.t, this.color);
+  _PufferPainter(this.t);
 
   final double t;
-  final Color color;
+
+  // The colours of the app icon.
+  static const _vermilion = Color(0xFFC25B56);
+  static const _blossom = Color(0xFFD69178);
+  static const _record = Color(0xFF5E4541);
+  static const _recordDeep = Color(0xFF1E1817);
+  static const _paper = Color(0xFFE1D7C8);
+  static const _sheen = Color(0xFFFFF4EA);
+  static const _shadow = Color(0xFF2A1D17);
+
+  /// The radii of the vermilion label and the spindle, as in the app icon.
+  static const double _labelRadius = 7.2;
+  static const double _spindleRadius = 1.8;
+
+  static final Rect _disc = Rect.fromCircle(
+    center: PufferShape.centre,
+    radius: PufferShape.radius,
+  );
+
+  /// The spikes run from blossom at the top left to vermilion at the bottom right.
+  static final Shader _spikeShader = const LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [_blossom, _vermilion],
+  ).createShader(const Rect.fromLTWH(0, 0, 100, 100));
+
+  /// The record runs from a warm brown at the top left to almost black at the bottom right.
+  static final Shader _discShader = const LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [_record, _recordDeep],
+  ).createShader(_disc);
 
   /// The first [f] (0..1) of [path]'s total length, for draw-on strokes.
   static Path _partial(Path path, double f) {
@@ -174,59 +199,117 @@ class _PufferPainter extends CustomPainter {
     return out;
   }
 
+  /// The wedge of the record from [from] to [to] degrees, for the sheen.
+  static Path _wedge(double from, double to) => Path()
+    ..moveTo(50, 50)
+    ..arcTo(_disc, from * math.pi / 180, (to - from) * math.pi / 180, false)
+    ..close();
+
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / 100, size.height / 100);
-    Paint stroke(double w) => Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w
-      ..strokeJoin = StrokeJoin.round
-      ..strokeCap = StrokeCap.round
-      ..isAntiAlias = true;
 
-    // Body: draws on, then spines spring out and ripple like a waveform.
+    // Body: the outline draws on and the coral fills it, then the spines spring out and ripple like a waveform.
     final amp = _eob(_seg(t, 1.45, 2.3), 1.6);
     final wob = math.sin(math.pi * _seg(t, 2.0, 3.2)) * 0.35;
     final ph = t * 2 * math.pi * 1.6;
+    final body = PufferShape.body(amp: amp, wobble: wob, phase: ph);
+    final fill = _eo(_seg(t, 0.45, 1.0));
+    if (fill > 0) {
+      // The alpha of the colour fades the gradient in; its RGB is unused.
+      canvas.drawPath(
+        body,
+        Paint()
+          ..shader = _spikeShader
+          ..color = Color.fromRGBO(0, 0, 0, fill),
+      );
+    }
     canvas.drawPath(
-      _partial(
-        PufferShape.body(amp: amp, wobble: wob, phase: ph),
-        _eio(_seg(t, -0.5, 0.55)),
-      ),
-      stroke(PufferShape.bodyStroke),
+      _partial(body, _eio(_seg(t, -0.5, 0.55))),
+      Paint()
+        ..shader = _spikeShader
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = PufferShape.bodyStroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeCap = StrokeCap.round,
     );
 
-    // Record: label ring and grooves draw in while the disc turns into place.
+    // Eye: pops in at the top right, glides to the centre and grows into the record, which casts a soft shadow.
+    final pop = math.max(0.0, _eob(_seg(t, 0.55, 0.85), 1.8));
+    if (pop > 0) {
+      final p = _eio(_seg(t, 1.45, 2.25));
+      final grow = _eio(_seg(t, 2.0, 2.5));
+      final eye = Offset(
+        _lerp(62, 50, p),
+        _lerp(40, 50, p) - math.sin(math.pi * p) * 4,
+      );
+      final r = _lerp(3.6, PufferShape.radius, grow) * pop;
+      if (grow > 0) {
+        canvas.drawCircle(
+          eye + Offset(0.8 * grow, 2.2 * grow),
+          r + grow,
+          Paint()
+            ..color = _shadow.withValues(alpha: 0.45 * grow)
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.6),
+        );
+      }
+      canvas.drawCircle(eye, r, Paint()..shader = _discShader);
+    }
+
+    // Record: the grooves draw in while the disc turns into place, then the label and the spindle pop in.
     canvas.save();
     canvas.translate(50, 50);
     canvas.rotate(_lerp(-90, 0, _eo(_seg(t, 2.1, 3.1))) * math.pi / 180);
     canvas.translate(-50, -50);
     canvas.drawPath(
-      _partial(PufferShape.label(), _eio(_seg(t, 2.05, 2.5))),
-      stroke(PufferShape.labelStroke),
-    );
-    canvas.drawPath(
-      _partial(PufferShape.grooves(), _eio(_seg(t, 2.15, 2.8))),
-      stroke(PufferShape.grooveStroke),
+      _partial(PufferShape.grooves(), _eio(_seg(t, 2.3, 2.9))),
+      Paint()
+        ..color = _paper
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = PufferShape.grooveStroke
+        ..strokeCap = StrokeCap.round,
     );
     canvas.restore();
+    final label = math.max(0.0, _eob(_seg(t, 2.35, 2.65), 1.8));
+    if (label > 0) {
+      canvas.drawCircle(
+        PufferShape.centre,
+        _labelRadius * label,
+        Paint()..color = _vermilion,
+      );
+    }
+    final spindle = math.max(0.0, _eob(_seg(t, 2.5, 2.75), 1.8));
+    if (spindle > 0) {
+      canvas.drawCircle(
+        PufferShape.centre,
+        _spindleRadius * spindle,
+        Paint()..color = _paper,
+      );
+    }
 
-    // Eye: pops in at the top right, glides to the centre and becomes the spindle.
-    final pop = math.max(0.0, _eob(_seg(t, 0.55, 0.85), 1.8));
-    if (pop > 0) {
-      final p = _eio(_seg(t, 1.45, 2.25));
-      final ex = _lerp(62, 50, p);
-      final ey = _lerp(40, 50, p) - math.sin(math.pi * p) * 4;
-      final er = _lerp(3.6, 1.6, _eio(_seg(t, 1.95, 2.35))) * pop;
-      canvas.drawCircle(Offset(ex, ey), er, Paint()..color = color);
+    // Sheen: the light the record catches. It stays put while the record turns under it.
+    final sheen = _eo(_seg(t, 2.9, 3.4));
+    if (sheen > 0) {
+      canvas.save();
+      canvas.clipPath(Path()..addOval(_disc));
+      final light = Paint()
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.2);
+      canvas.drawPath(
+        _wedge(-75, -35),
+        light..color = _sheen.withValues(alpha: 0.2 * sheen),
+      );
+      canvas.drawPath(
+        _wedge(105, 145),
+        light..color = _sheen.withValues(alpha: 0.13 * sheen),
+      );
+      canvas.restore();
     }
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_PufferPainter old) => old.t != t || old.color != color;
+  bool shouldRepaint(_PufferPainter old) => old.t != t;
 }
 
 // Timing helpers, identical to the film's.

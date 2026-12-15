@@ -125,4 +125,4 @@ flutter build apk --release --split-per-abi
 
 Puffer is free software under the [GNU General Public License v3.0 or later](LICENSE).
 
-The logo and app icons are in [`assets/brand`](assets/brand). The fonts are Noto Sans and Inter Tight, both under the SIL Open Font License 1.1 ([`assets/fonts`](assets/fonts)).
+The logo and app icons are in [`assets/brand`](assets/brand). The fonts are Noto Sans and Libre Franklin, both under the SIL Open Font License 1.1 ([`assets/fonts`](assets/fonts)).

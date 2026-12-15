@@ -6,7 +6,7 @@ void registerFontLicences() {
   LicenseRegistry.addLicense(() async* {
     for (final (font, file) in const [
       ('Noto Sans', 'assets/fonts/NotoSans-LICENSE.txt'),
-      ('Inter Tight', 'assets/fonts/InterTight-LICENSE.txt'),
+      ('Libre Franklin', 'assets/fonts/LibreFranklin-LICENSE.txt'),
     ]) {
       yield LicenseEntryWithLineBreaks([
         font,
