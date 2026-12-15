@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../ui/keyboard.dart';
 import '../../app/experience.dart';
 import '../../app/providers.dart';
 import '../../data/repositories/library_repository.dart';
@@ -656,6 +657,7 @@ class _AddMixSheetState extends ConsumerState<_AddMixSheet> {
               child: TextField(
                 autofocus: true,
                 textInputAction: TextInputAction.search,
+                onSubmitted: (_) => hideKeyboard(),
                 decoration: InputDecoration(
                   hintText: l10n.artistAlbumSong,
                   prefixIcon: Icon(Icons.search),

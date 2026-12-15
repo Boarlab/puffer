@@ -8,6 +8,7 @@ import '../../app/providers.dart';
 import '../../app/search_history.dart';
 import '../../data/subsonic/models.dart';
 import '../../ui/widgets/shimmer.dart';
+import '../../ui/keyboard.dart';
 import '../../ui/widgets/tiles.dart';
 import '../cast/output_sheet.dart';
 import '../music_assistant/ma_search.dart';
@@ -144,6 +145,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
               );
             },
             onSubmitted: (value) {
+              hideKeyboard();
               _debounce?.cancel();
               ref.read(_queryProvider.notifier).set(value);
               _remember();

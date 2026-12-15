@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../ui/keyboard.dart';
 import '../../app/providers.dart';
 import '../../data/subsonic/models.dart';
 import '../../ui/messages.dart';
@@ -114,6 +115,7 @@ class _AddSongsState extends ConsumerState<_AddSongs> {
               child: TextField(
                 autofocus: true,
                 textInputAction: TextInputAction.search,
+                onSubmitted: (_) => hideKeyboard(),
                 decoration: InputDecoration(
                   hintText: l10n.addSongsValue(widget.name),
                   prefixIcon: const Icon(Icons.search),

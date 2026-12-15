@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../ui/keyboard.dart';
 import '../../app/playlist_history.dart';
 import '../../app/providers.dart';
 import '../../data/repositories/library_repository.dart';
@@ -492,6 +493,7 @@ class _LibrarySectionPageState extends ConsumerState<LibrarySectionPage> {
                   controller: _search,
                   autofocus: true,
                   textInputAction: TextInputAction.search,
+                  onSubmitted: (_) => hideKeyboard(),
                   decoration: InputDecoration(
                     hintText: l10n.searchTolowercase(
                       section.title.toLowerCase(),
