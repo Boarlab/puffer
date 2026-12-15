@@ -71,6 +71,15 @@ int? currentLyricLine(List<LyricLine> lines, Duration position) {
 /// Whether [id] names an item a proxy such as octo-fiesta fetches from an external provider (Deezer, Qobuz, Tidal, …). Such a proxy downloads the song in full from the provider whenever a client requests its audio.
 bool isExternalId(String id) => id.startsWith('ext-');
 
+/// Whether [id] names a playlist of an external provider, which octo-fiesta writes `ext-{provider}-playlist-{id}`, or `pl-{provider}-{id}` in its earlier versions. The `search3` endpoint has no field for playlists, so octo-fiesta lists them among the albums; its `getPlaylist` answers for them.
+bool isExternalPlaylistId(String id) =>
+    _externalPlaylist.hasMatch(id) || _legacyExternalPlaylist.hasMatch(id);
+
+final _externalPlaylist = RegExp(r'^ext-[a-z]+-playlist-.');
+final _legacyExternalPlaylist = RegExp(
+  r'^pl-(deezer|qobuz|tidal|yandex|applemusic|youtubemusic)-.',
+);
+
 /// [items] without the external ones, unless [includeExternal]: what background work such as artist downloads and fetching ahead may request.
 Iterable<T> forBackground<T>(
   Iterable<T> items,
@@ -251,6 +260,20 @@ class Playlist {
 
   /// Present only in `getPlaylist` responses.
   List<Track> get entries => _list(json['entry']).map(Track.new).toList();
+
+  /// The playlist of an external provider that octo-fiesta lists as [album] in search results: its curator stands as the artist, as it does for the owner in `getPlaylist`.
+  factory Playlist.fromExternalAlbum(Album album) => Playlist({
+    'id': album.id,
+    'name': album.name,
+    'owner': ?album.artist,
+    'coverArt': ?album.coverArt,
+    'songCount': ?album.json['songCount'],
+    'duration': ?album.json['duration'],
+    'public': true,
+  });
+
+  /// Whether the playlist is one of an external provider, which nobody edits through the server.
+  bool get isExternal => isExternalPlaylistId(id);
 }
 
 class ArtistInfo {
@@ -304,20 +327,49 @@ class SearchResult {
     required this.artists,
     required this.albums,
     required this.tracks,
+    this.playlists = const [],
   });
+
+  /// The results of `search3`, with the playlists octo-fiesta lists among the albums taken out as playlists.
+  factory SearchResult.fromServer({
+    required List<Artist> artists,
+    required List<Album> albums,
+    required List<Track> tracks,
+  }) => SearchResult(
+    artists: artists,
+    albums: [
+      for (final a in albums)
+        if (!isExternalPlaylistId(a.id)) a,
+    ],
+    playlists: [
+      for (final a in albums)
+        if (isExternalPlaylistId(a.id)) Playlist.fromExternalAlbum(a),
+    ],
+    tracks: tracks,
+  );
 
   final List<Artist> artists;
   final List<Album> albums;
   final List<Track> tracks;
+  final List<Playlist> playlists;
+
+  bool get isEmpty =>
+      artists.isEmpty && albums.isEmpty && tracks.isEmpty && playlists.isEmpty;
 
   /// The results a page shows: all of them with [showExternal], and only those of the library otherwise. [more] tells whether external results were left out.
   ({SearchResult result, bool more}) shown({required bool showExternal}) {
     final a = shownItems(artists, (x) => x.id, showExternal: showExternal);
     final b = shownItems(albums, (x) => x.id, showExternal: showExternal);
     final t = shownItems(tracks, (x) => x.id, showExternal: showExternal);
+    final p = shownItems(playlists, (x) => x.id, showExternal: showExternal);
     return (
-      result: SearchResult(artists: a.items, albums: b.items, tracks: t.items),
-      more: a.more || b.more || t.more,
+      result: SearchResult(
+        artists: a.items,
+        albums: b.items,
+        tracks: t.items,
+        playlists: p.items,
+      ),
+      more: a.more || b.more || t.more || p.more,
     );
   }
 }

@@ -15,6 +15,7 @@ import '../../l10n/l10n.dart';
 
 /// Whether the signed-in person may edit [playlist].
 bool ownsPlaylist(WidgetRef ref, Playlist playlist) {
+  if (playlist.isExternal) return false;
   final owner = playlist.owner;
   return owner == null || owner == ref.read(credentialsProvider)?.username;
 }

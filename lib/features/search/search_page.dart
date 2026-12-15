@@ -158,9 +158,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
               return _RecentSearches(onPick: _search);
             }
             final r = shown.result;
-            final none =
-                r.artists.isEmpty && r.albums.isEmpty && r.tracks.isEmpty;
-            if (none && !maShown) {
+            if (r.isEmpty && !maShown) {
               return MessageView(
                 shown.more || maAvailable
                     ? l10n.noResultsYourLibrary
@@ -177,6 +175,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                   if (r.albums.isNotEmpty) ...[
                     _Heading(l10n.releaseKindAlbum),
                     AlbumShelf(r.albums),
+                  ],
+                  // The playlists of external providers on octo-fiesta.
+                  if (r.playlists.isNotEmpty) ...[
+                    _Heading(l10n.librarySectionPlaylists),
+                    for (final p in r.playlists) PlaylistTile(p),
                   ],
                   if (r.tracks.isNotEmpty) ...[
                     _Heading(l10n.librarySectionSongs),

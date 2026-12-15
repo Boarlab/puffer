@@ -376,6 +376,67 @@ void main() {
       expect(shown.result.tracks, hasLength(2));
     });
 
+    test('octo-fiesta playlist IDs are told apart from albums', () {
+      expect(isExternalPlaylistId('ext-deezer-playlist-908622995'), isTrue);
+      expect(isExternalPlaylistId('ext-youtubemusic-playlist-PLx'), isTrue);
+      expect(isExternalPlaylistId('pl-qobuz-123'), isTrue);
+      expect(isExternalPlaylistId('ext-deezer-album-9'), isFalse);
+      expect(isExternalPlaylistId('ext-deezer-playlist-'), isFalse);
+      expect(isExternalPlaylistId('pl-1'), isFalse);
+      expect(isExternalPlaylistId('al-playlist-1'), isFalse);
+    });
+
+    test(
+      'the playlists octo-fiesta lists among the albums show as playlists',
+      () async {
+        final client = SubsonicClient(
+          credentials,
+          httpClient: MockClient((r) async {
+            expect(r.url.path, endsWith('/search3'));
+            // As octo-fiesta answers: search3 has no playlist field, so a playlist is an album with its curator as the artist.
+            return ok({
+              'searchResult3': {
+                'album': [
+                  {'id': 'al-1', 'name': 'Local album', 'artist': 'Band'},
+                  {
+                    'id': 'ext-deezer-playlist-908622995',
+                    'name': 'En mode 60',
+                    'artist': 'Deezer Alexandre',
+                    'artistId': 'curator-deezer-alexandre',
+                    'coverArt': 'ext-deezer-playlist-908622995',
+                    'songCount': 52,
+                    'duration': 9000,
+                    'genre': 'Playlist',
+                    'isExternal': true,
+                  },
+                ],
+                'song': [
+                  {'id': 'tr-1', 'title': 'Song'},
+                ],
+              },
+            });
+          }),
+        );
+        final result = await client.search('60');
+        expect([for (final a in result.albums) a.id], ['al-1']);
+        final playlist = result.playlists.single;
+        expect(playlist.id, 'ext-deezer-playlist-908622995');
+        expect(playlist.name, 'En mode 60');
+        expect(playlist.owner, 'Deezer Alexandre');
+        expect(playlist.coverArt, 'ext-deezer-playlist-908622995');
+        expect(playlist.songCount, 52);
+        expect(playlist.duration, const Duration(minutes: 150));
+        expect(playlist.isExternal, isTrue);
+        expect(result.tracks, hasLength(1));
+
+        // Like the other external items, the playlist waits for "More".
+        final hidden = result.shown(showExternal: false);
+        expect(hidden.result.playlists, isEmpty);
+        expect(hidden.more, isTrue);
+        expect(result.shown(showExternal: true).result.playlists, hasLength(1));
+      },
+    );
+
     test('external items wait for "More" only on octo-fiesta', () async {
       ProviderContainer container(Set<String> extensions) {
         final c = ProviderContainer(

@@ -391,7 +391,7 @@ class SubsonicClient {
       'songCount': songCount ?? count,
     });
     final result = body['searchResult3'] as Json? ?? const {};
-    return SearchResult(
+    return SearchResult.fromServer(
       artists: jsonList(result['artist']).map(Artist.new).toList(),
       albums: jsonList(result['album']).map(Album.new).toList(),
       tracks: jsonList(result['song']).map(Track.new).toList(),

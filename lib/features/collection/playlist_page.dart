@@ -151,8 +151,8 @@ class _PlaylistBodyState extends ConsumerState<_PlaylistBody> {
       playlist: p,
       tracks: () async => _entries,
     ).then((_) async {
-      // The playlist is gone after "Delete playlist".
-      if (!mounted) return;
+      // The playlist is gone after "Delete playlist". A playlist of an external provider is never among those of the server, and cannot be deleted.
+      if (!mounted || p.isExternal) return;
       final exists = (await ref.read(playlistsProvider.future))
           .any((x) => x.id == p.id);
       if (!exists && mounted) context.pop();

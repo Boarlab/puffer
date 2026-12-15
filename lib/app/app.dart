@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/subsonic/models.dart' show isExternalPlaylistId;
 import '../features/car_preview/car_preview_page.dart';
 import '../features/cast/music_assistant_page.dart';
 import '../features/collection/album_page.dart';
@@ -154,7 +155,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/album/:id',
-            builder: (_, s) => AlbumPage(s.pathParameters['id']!),
+            // octo-fiesta lists the playlists of external providers as albums; they open as playlists.
+            builder: (_, s) {
+              final id = s.pathParameters['id']!;
+              return isExternalPlaylistId(id)
+                  ? PlaylistPage(id)
+                  : AlbumPage(id);
+            },
           ),
           GoRoute(
             path: '/artist/:id',
