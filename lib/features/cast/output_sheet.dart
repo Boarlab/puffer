@@ -452,9 +452,9 @@ class _OutputSheet extends ConsumerWidget {
                   ),
                   // Leaves the speaker playing and returns to this device without moving the music, unlike a tap on "This device".
                   if (output != null && !own.contains(output))
-                    TextButton.icon(
+                    IconButton(
+                      tooltip: l10n.disconnect,
                       icon: const Icon(Icons.link_off),
-                      label: Text(l10n.disconnect),
                       onPressed: () {
                         ref.read(outputSwitcherProvider).disconnect();
                         Navigator.pop(context);
