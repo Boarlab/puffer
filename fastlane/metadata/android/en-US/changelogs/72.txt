@@ -1,0 +1,2 @@
+- A new logo and app icon in colour: a coral record, with its colours taken from a Japanese woodblock print of pufferfish
+- The launch animation ends on the new logo, and the name is set in Libre Franklin
