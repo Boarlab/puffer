@@ -1,0 +1,1 @@
+- On octo-fiesta releases up to 0.11, the playlists of external providers wait for the globe button in search, like the other external results
