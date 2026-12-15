@@ -235,7 +235,7 @@
   "subsonicApi": "Subsonic-API",
   "opensubsonicExtensions": "OpenSubsonic-tillägg",
   "skipExternalSongsBackground": "Hoppa över externa låtar i bakgrunden",
-  "songsProxyLikeOctoFiesta": "Låtar som en proxy som octo-fiesta hämtar utanför ditt bibliotek utelämnas",
+  "songsProxyFetchesLeftOut": "Låtar som en proxy hämtar utanför ditt bibliotek utelämnas",
   "refreshLibraryCache": "Uppdatera bibliotekets cache",
   "refreshLibraryCache2": "Uppdatera bibliotekets cache?",
   "savedCopyLibraryClearedLoads": "Den sparade kopian av biblioteket rensas och laddas om från servern medan du bläddrar. Nedladdad musik finns kvar och fungerar offline.",

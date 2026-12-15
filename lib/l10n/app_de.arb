@@ -235,7 +235,7 @@
   "subsonicApi": "Subsonic-API",
   "opensubsonicExtensions": "OpenSubsonic-Erweiterungen",
   "skipExternalSongsBackground": "Externe Titel im Hintergrund überspringen",
-  "songsProxyLikeOctoFiesta": "Titel, die ein Proxy wie octo-fiesta von außerhalb deiner Mediathek holt, werden ausgelassen",
+  "songsProxyFetchesLeftOut": "Titel, die ein Proxy von außerhalb deiner Mediathek holt, werden ausgelassen",
   "refreshLibraryCache": "Mediathek-Cache aktualisieren",
   "refreshLibraryCache2": "Mediathek-Cache aktualisieren?",
   "savedCopyLibraryClearedLoads": "Die gespeicherte Kopie der Mediathek wird gelöscht und beim Stöbern neu vom Server geladen. Heruntergeladene Musik bleibt und funktioniert weiter offline.",

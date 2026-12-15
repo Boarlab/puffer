@@ -235,7 +235,7 @@
   "subsonicApi": "Subsonic-API",
   "opensubsonicExtensions": "OpenSubsonic-utvidelser",
   "skipExternalSongsBackground": "Hopp over eksterne sanger i bakgrunnen",
-  "songsProxyLikeOctoFiesta": "Sanger som en mellomtjener som octo-fiesta henter utenfor biblioteket, utelates",
+  "songsProxyFetchesLeftOut": "Sanger som en mellomtjener henter utenfor biblioteket, utelates",
   "refreshLibraryCache": "Oppdater bibliotekbufferen",
   "refreshLibraryCache2": "Oppdatere bibliotekbufferen?",
   "savedCopyLibraryClearedLoads": "Den lagrede kopien av biblioteket tømmes og lastes inn på nytt fra serveren mens du blar. Nedlastet musikk blir værende og virker frakoblet.",

@@ -235,7 +235,7 @@
   "subsonicApi": "Subsonic API",
   "opensubsonicExtensions": "OpenSubsonic ایکسٹینشنز",
   "skipExternalSongsBackground": "پس منظر میں بیرونی گانے چھوڑیں",
-  "songsProxyLikeOctoFiesta": "octo-fiesta جیسا پراکسی آپ کی لائبریری کے باہر سے جو گانے لاتا ہے وہ خارج ہیں",
+  "songsProxyFetchesLeftOut": "پراکسی آپ کی لائبریری کے باہر سے جو گانے لاتا ہے وہ خارج ہیں",
   "refreshLibraryCache": "لائبریری کیش تازہ کریں",
   "refreshLibraryCache2": "لائبریری کیش تازہ کریں؟",
   "savedCopyLibraryClearedLoads": "لائبریری کی محفوظ کاپی صاف ہوگی اور براؤز کرتے وقت سرور سے دوبارہ لوڈ ہوگی۔ ڈاؤن لوڈ شدہ موسیقی رہے گی اور آف لائن چلتی رہے گی۔",

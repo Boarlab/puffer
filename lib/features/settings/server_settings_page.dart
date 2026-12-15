@@ -114,7 +114,7 @@ class ServerSettingsPage extends ConsumerWidget {
               SwitchListTile(
                 secondary: const Icon(Icons.cloud_download_outlined),
                 title: Text(l10n.skipExternalSongsBackground),
-                subtitle: Text(l10n.songsProxyLikeOctoFiesta),
+                subtitle: Text(l10n.songsProxyFetchesLeftOut),
                 value: !ref.watch(externalInBackgroundProvider),
                 onChanged: (skip) =>
                     ref.read(externalInBackgroundProvider.notifier).set(!skip),

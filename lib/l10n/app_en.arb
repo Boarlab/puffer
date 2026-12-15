@@ -333,7 +333,7 @@
   "subsonicApi": "Subsonic API",
   "opensubsonicExtensions": "OpenSubsonic extensions",
   "skipExternalSongsBackground": "Skip external songs in the background",
-  "songsProxyLikeOctoFiesta": "Songs a proxy like octo-fiesta fetches from outside your library are left out",
+  "songsProxyFetchesLeftOut": "Songs a proxy fetches from outside your library are left out",
   "refreshLibraryCache": "Refresh library cache",
   "refreshLibraryCache2": "Refresh library cache?",
   "savedCopyLibraryClearedLoads": "The saved copy of the library is cleared and loads again from the server as you browse. Downloaded music stays and keeps working offline.",

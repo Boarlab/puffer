@@ -235,7 +235,7 @@
   "subsonicApi": "Subsonic API",
   "opensubsonicExtensions": "Розширення OpenSubsonic",
   "skipExternalSongsBackground": "Пропускати зовнішні пісні у фоні",
-  "songsProxyLikeOctoFiesta": "Пісні, які проксі на кшталт octo-fiesta бере поза вашою медіатекою, не враховуються",
+  "songsProxyFetchesLeftOut": "Пісні, які проксі бере поза вашою медіатекою, не враховуються",
   "refreshLibraryCache": "Оновити кеш медіатеки",
   "refreshLibraryCache2": "Оновити кеш медіатеки?",
   "savedCopyLibraryClearedLoads": "Збережену копію медіатеки буде видалено, і вона знову завантажиться із сервера під час перегляду. Завантажена музика залишається й працює офлайн.",

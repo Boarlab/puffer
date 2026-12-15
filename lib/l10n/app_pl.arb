@@ -235,7 +235,7 @@
   "subsonicApi": "API Subsonic",
   "opensubsonicExtensions": "Rozszerzenia OpenSubsonic",
   "skipExternalSongsBackground": "Pomijaj zewnętrzne utwory w tle",
-  "songsProxyLikeOctoFiesta": "Utwory, które proxy jak octo-fiesta pobiera spoza biblioteki, są pomijane",
+  "songsProxyFetchesLeftOut": "Utwory, które proxy pobiera spoza biblioteki, są pomijane",
   "refreshLibraryCache": "Odśwież pamięć podręczną biblioteki",
   "refreshLibraryCache2": "Odświeżyć pamięć podręczną biblioteki?",
   "savedCopyLibraryClearedLoads": "Zapisana kopia biblioteki zostanie usunięta i wczytana ponownie z serwera podczas przeglądania. Pobrana muzyka zostaje i działa offline.",

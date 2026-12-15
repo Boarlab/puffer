@@ -235,7 +235,7 @@
   "subsonicApi": "API του Subsonic",
   "opensubsonicExtensions": "Επεκτάσεις OpenSubsonic",
   "skipExternalSongsBackground": "Παράλειψη εξωτερικών τραγουδιών στο παρασκήνιο",
-  "songsProxyLikeOctoFiesta": "Τα τραγούδια που φέρνει ένας διαμεσολαβητής όπως το octo-fiesta εκτός βιβλιοθήκης παραλείπονται",
+  "songsProxyFetchesLeftOut": "Τα τραγούδια που φέρνει ένας διαμεσολαβητής εκτός βιβλιοθήκης παραλείπονται",
   "refreshLibraryCache": "Ανανέωση προσωρινής μνήμης βιβλιοθήκης",
   "refreshLibraryCache2": "Ανανέωση προσωρινής μνήμης βιβλιοθήκης;",
   "savedCopyLibraryClearedLoads": "Το αποθηκευμένο αντίγραφο της βιβλιοθήκης διαγράφεται και φορτώνεται ξανά από τον διακομιστή καθώς περιηγείστε. Η ληφθείσα μουσική μένει και λειτουργεί εκτός σύνδεσης.",

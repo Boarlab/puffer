@@ -1,4 +1,4 @@
 - Playing on a Music Assistant player, Search can also look through every Music Assistant provider: songs, albums, artists, playlists, podcasts, audiobooks, radio, genres and sound effects
 - Albums, playlists, artists, podcasts and audiobooks from Music Assistant open a page listing their tracks, episodes or chapters
-- On octo-fiesta, the playlists of external providers show and open as playlists, not albums
+- On servers that mix in external sources, their playlists show and open as playlists, not albums
 - The disconnect button of the speaker list is an icon

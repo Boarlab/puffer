@@ -235,7 +235,7 @@
   "subsonicApi": "Subsonic API",
   "opensubsonicExtensions": "OpenSubsonic uzantıları",
   "skipExternalSongsBackground": "Arka planda harici şarkıları atla",
-  "songsProxyLikeOctoFiesta": "octo-fiesta gibi bir proxy'nin kitaplık dışından getirdiği şarkılar atlanır",
+  "songsProxyFetchesLeftOut": "Bir proxy'nin kitaplık dışından getirdiği şarkılar atlanır",
   "refreshLibraryCache": "Kitaplık önbelleğini yenile",
   "refreshLibraryCache2": "Kitaplık önbelleği yenilensin mi?",
   "savedCopyLibraryClearedLoads": "Kitaplığın kayıtlı kopyası silinir ve siz gezindikçe sunucudan yeniden yüklenir. İndirilmiş müzik kalır ve çevrimdışı çalışır.",

@@ -235,7 +235,7 @@
   "subsonicApi": "Subsonic API",
   "opensubsonicExtensions": "Rozšíření OpenSubsonic",
   "skipExternalSongsBackground": "Přeskakovat externí skladby na pozadí",
-  "songsProxyLikeOctoFiesta": "Skladby, které proxy jako octo-fiesta bere mimo vaši knihovnu, se vynechávají",
+  "songsProxyFetchesLeftOut": "Skladby, které proxy bere mimo vaši knihovnu, se vynechávají",
   "refreshLibraryCache": "Obnovit mezipaměť knihovny",
   "refreshLibraryCache2": "Obnovit mezipaměť knihovny?",
   "savedCopyLibraryClearedLoads": "Uložená kopie knihovny se vymaže a při procházení se znovu načte ze serveru. Stažená hudba zůstane a funguje offline.",

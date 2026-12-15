@@ -235,7 +235,7 @@
   "subsonicApi": "Subsonic-API",
   "opensubsonicExtensions": "OpenSubsonic-extensies",
   "skipExternalSongsBackground": "Externe nummers op de achtergrond overslaan",
-  "songsProxyLikeOctoFiesta": "Nummers die een proxy zoals octo-fiesta van buiten je bibliotheek haalt, worden weggelaten",
+  "songsProxyFetchesLeftOut": "Nummers die een proxy van buiten je bibliotheek haalt, worden weggelaten",
   "refreshLibraryCache": "Bibliotheekcache vernieuwen",
   "refreshLibraryCache2": "Bibliotheekcache vernieuwen?",
   "savedCopyLibraryClearedLoads": "De opgeslagen kopie van de bibliotheek wordt gewist en opnieuw van de server geladen terwijl je bladert. Gedownloade muziek blijft en werkt offline.",

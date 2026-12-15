@@ -235,7 +235,7 @@
   "subsonicApi": "API de Subsonic",
   "opensubsonicExtensions": "Extensions d'OpenSubsonic",
   "skipExternalSongsBackground": "Omet les cançons externes en segon pla",
-  "songsProxyLikeOctoFiesta": "S'ometen les cançons que un intermediari com octo-fiesta porta de fora de la biblioteca",
+  "songsProxyFetchesLeftOut": "S'ometen les cançons que un intermediari porta de fora de la biblioteca",
   "refreshLibraryCache": "Actualitza la memòria cau de la biblioteca",
   "refreshLibraryCache2": "Voleu actualitzar la memòria cau de la biblioteca?",
   "savedCopyLibraryClearedLoads": "La còpia desada de la biblioteca s'esborra i es torna a carregar des del servidor a mesura que navegueu. La música baixada es queda i funciona fora de línia.",

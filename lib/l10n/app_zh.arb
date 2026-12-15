@@ -235,7 +235,7 @@
   "subsonicApi": "Subsonic API",
   "opensubsonicExtensions": "OpenSubsonic 扩展",
   "skipExternalSongsBackground": "后台跳过外部歌曲",
-  "songsProxyLikeOctoFiesta": "排除 octo-fiesta 等代理从音乐库之外获取的歌曲",
+  "songsProxyFetchesLeftOut": "排除代理从音乐库之外获取的歌曲",
   "refreshLibraryCache": "刷新音乐库缓存",
   "refreshLibraryCache2": "刷新音乐库缓存？",
   "savedCopyLibraryClearedLoads": "已保存的音乐库副本会被清除，并在浏览时从服务器重新加载。已下载的音乐会保留，离线仍可使用。",

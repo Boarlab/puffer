@@ -235,7 +235,7 @@
   "subsonicApi": "واجهة Subsonic",
   "opensubsonicExtensions": "امتدادات OpenSubsonic",
   "skipExternalSongsBackground": "تخطي الأغاني الخارجية في الخلفية",
-  "songsProxyLikeOctoFiesta": "تُستبعد الأغاني التي يجلبها وسيط مثل octo-fiesta من خارج مكتبتك",
+  "songsProxyFetchesLeftOut": "تُستبعد الأغاني التي يجلبها وسيط من خارج مكتبتك",
   "refreshLibraryCache": "تحديث ذاكرة المكتبة المؤقتة",
   "refreshLibraryCache2": "تحديث ذاكرة المكتبة المؤقتة؟",
   "savedCopyLibraryClearedLoads": "تُمسح النسخة المحفوظة من المكتبة وتُحمَّل من الخادم من جديد أثناء التصفح. تبقى الموسيقى المنزّلة وتعمل دون اتصال.",

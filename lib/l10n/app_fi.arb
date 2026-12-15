@@ -235,7 +235,7 @@
   "subsonicApi": "Subsonic-rajapinta",
   "opensubsonicExtensions": "OpenSubsonic-laajennukset",
   "skipExternalSongsBackground": "Ohita ulkoiset kappaleet taustalla",
-  "songsProxyLikeOctoFiesta": "Kappaleet, joita octo-fiestan kaltainen välityspalvelin hakee kirjastosi ulkopuolelta, jätetään pois",
+  "songsProxyFetchesLeftOut": "Kappaleet, joita välityspalvelin hakee kirjastosi ulkopuolelta, jätetään pois",
   "refreshLibraryCache": "Päivitä kirjaston välimuisti",
   "refreshLibraryCache2": "Päivitetäänkö kirjaston välimuisti?",
   "savedCopyLibraryClearedLoads": "Kirjaston tallennettu kopio tyhjennetään ja ladataan uudelleen palvelimelta selatessasi. Ladattu musiikki jää ja toimii offline-tilassa.",

@@ -235,7 +235,7 @@
   "subsonicApi": "Subsonic API",
   "opensubsonicExtensions": "OpenSubsonic-bővítmények",
   "skipExternalSongsBackground": "Külső dalok kihagyása a háttérben",
-  "songsProxyLikeOctoFiesta": "A könyvtáron kívülről egy proxy (például octo-fiesta) által hozott dalok kimaradnak",
+  "songsProxyFetchesLeftOut": "A könyvtáron kívülről egy proxy által hozott dalok kimaradnak",
   "refreshLibraryCache": "Könyvtár-gyorsítótár frissítése",
   "refreshLibraryCache2": "Frissíti a könyvtár-gyorsítótárat?",
   "savedCopyLibraryClearedLoads": "A könyvtár mentett másolata törlődik, és böngészés közben újra betöltődik a szerverről. A letöltött zene megmarad, és offline is működik.",

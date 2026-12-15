@@ -235,7 +235,7 @@
   "subsonicApi": "API Subsonic",
   "opensubsonicExtensions": "Extensii OpenSubsonic",
   "skipExternalSongsBackground": "Sari peste melodiile externe în fundal",
-  "songsProxyLikeOctoFiesta": "Melodiile aduse de un proxy precum octo-fiesta din afara bibliotecii sunt sărite",
+  "songsProxyFetchesLeftOut": "Melodiile aduse de un proxy din afara bibliotecii sunt sărite",
   "refreshLibraryCache": "Reîmprospătează memoria cache a bibliotecii",
   "refreshLibraryCache2": "Reîmprospătați memoria cache a bibliotecii?",
   "savedCopyLibraryClearedLoads": "Copia salvată a bibliotecii se șterge și se reîncarcă de pe server pe măsură ce navigați. Muzica descărcată rămâne și funcționează offline.",
