@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797340133000,
+    "timestamp": 1797343091000,
     "version": 20002,
     "name": "Puffer",
     "icon": "icon.png",
@@ -18,13 +18,13 @@
         "Multimedia"
       ],
       "changelog": "https://github.com/Boarlab/puffer/releases",
-      "suggestedVersionCode": "4070",
+      "suggestedVersionCode": "4071",
       "issueTracker": "https://github.com/Boarlab/puffer/issues",
       "license": "GPL-3.0-or-later",
       "sourceCode": "https://github.com/Boarlab/puffer",
-      "added": 1797166562000,
+      "added": 1797340125000,
       "packageName": "io.github.anatosun.puffer",
-      "lastUpdated": 1797340125000,
+      "lastUpdated": 1797343084000,
       "localized": {
         "en-US": {
           "description": "<p>A music player for your own server. Works with any <b>Subsonic</b> or <b>OpenSubsonic</b> compatible server such as Navidrome, Gonic or Airsonic-Advanced.</p>\n\n<p><b>Features</b></p>\n<ul>\n  <li>A full-screen now-playing view coloured by the album artwork</li>\n  <li>Download songs, albums, playlists and artists for offline listening. Downloaded playlists stay in sync automatically</li>\n  <li>Automatic downloads of everything you add to your library, when switched on</li>\n  <li>A downloaded-only view, and an offline mode in which you browse your downloaded library</li>\n  <li>Choose download quality (original or transcoded) and limit downloads to Wi-Fi</li>\n  <li>Play on your speakers through Music Assistant, with synchronized multi-room playback</li>\n  <li>Background playback, lock screen and notification controls</li>\n</ul>\n\n<p>The app connects only to the servers you configure. It has no advertising and no tracking.</p>\n",
@@ -50,6 +50,65 @@
   ],
   "packages": {
     "io.github.anatosun.puffer": [
+      {
+        "added": 1797343083000,
+        "apkName": "puffer-0.1.71-x86_64.apk",
+        "hash": "7c5597ed6ce22bcd58c0d35cec7036fdf70b667a580276931f5308a227f47b92",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "x86_64"
+        ],
+        "packageName": "io.github.anatosun.puffer",
+        "sig": "06566612b5f037896ac4ae7a3cf22440",
+        "signer": "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84",
+        "size": 31945452,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "io.github.anatosun.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 4071,
+        "versionName": "0.1.71"
+      },
       {
         "added": 1797340125000,
         "apkName": "puffer-0.1.70-x86_64.apk",
@@ -110,18 +169,18 @@
         "versionName": "0.1.70"
       },
       {
-        "added": 1797166562000,
-        "apkName": "puffer-0.1.68-x86_64.apk",
-        "hash": "802461232d9d5c381880b018ed4b372571025befd32afc6cebcb8c7fda55436e",
+        "added": 1797343084000,
+        "apkName": "puffer-0.1.71-arm64-v8a.apk",
+        "hash": "0698c17f55bc03b1b89975ecfd4526800da6ab0cb57e5bd999b4db92b0e415a6",
         "hashType": "sha256",
         "minSdkVersion": 24,
         "nativecode": [
-          "x86_64"
+          "arm64-v8a"
         ],
         "packageName": "io.github.anatosun.puffer",
         "sig": "06566612b5f037896ac4ae7a3cf22440",
         "signer": "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84",
-        "size": 31747961,
+        "size": 30576054,
         "targetSdkVersion": 36,
         "uses-permission": [
           [
@@ -165,8 +224,8 @@
             null
           ]
         ],
-        "versionCode": 4068,
-        "versionName": "0.1.68"
+        "versionCode": 2071,
+        "versionName": "0.1.71"
       },
       {
         "added": 1797340125000,
@@ -228,18 +287,18 @@
         "versionName": "0.1.70"
       },
       {
-        "added": 1797166562000,
-        "apkName": "puffer-0.1.68-arm64-v8a.apk",
-        "hash": "ea194e7c04bb5581d10509758a45e7a622ef2ba7f62d4b4aea8f0cf8e7a740d1",
+        "added": 1797343083000,
+        "apkName": "puffer-0.1.71-armeabi-v7a.apk",
+        "hash": "8f581e5fd460e90f2e0e5b3678b96f8579f20b4c09df5454822da80a768aa043",
         "hashType": "sha256",
         "minSdkVersion": 24,
         "nativecode": [
-          "arm64-v8a"
+          "armeabi-v7a"
         ],
         "packageName": "io.github.anatosun.puffer",
         "sig": "06566612b5f037896ac4ae7a3cf22440",
         "signer": "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84",
-        "size": 30444099,
+        "size": 29119442,
         "targetSdkVersion": 36,
         "uses-permission": [
           [
@@ -283,8 +342,8 @@
             null
           ]
         ],
-        "versionCode": 2068,
-        "versionName": "0.1.68"
+        "versionCode": 1071,
+        "versionName": "0.1.71"
       },
       {
         "added": 1797340125000,
@@ -344,65 +403,6 @@
         ],
         "versionCode": 1070,
         "versionName": "0.1.70"
-      },
-      {
-        "added": 1797166562000,
-        "apkName": "puffer-0.1.68-armeabi-v7a.apk",
-        "hash": "16f52fcc4ab9f652ccb0866e253f584f89ebabe50575b49a4c66976656821da7",
-        "hashType": "sha256",
-        "minSdkVersion": 24,
-        "nativecode": [
-          "armeabi-v7a"
-        ],
-        "packageName": "io.github.anatosun.puffer",
-        "sig": "06566612b5f037896ac4ae7a3cf22440",
-        "signer": "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84",
-        "size": 28823647,
-        "targetSdkVersion": 36,
-        "uses-permission": [
-          [
-            "android.permission.INTERNET",
-            null
-          ],
-          [
-            "android.permission.ACCESS_NETWORK_STATE",
-            null
-          ],
-          [
-            "android.permission.CHANGE_WIFI_MULTICAST_STATE",
-            null
-          ],
-          [
-            "android.permission.WAKE_LOCK",
-            null
-          ],
-          [
-            "android.permission.FOREGROUND_SERVICE",
-            null
-          ],
-          [
-            "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
-            null
-          ],
-          [
-            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
-            null
-          ],
-          [
-            "android.permission.POST_NOTIFICATIONS",
-            null
-          ],
-          [
-            "android.permission.RECEIVE_BOOT_COMPLETED",
-            null
-          ],
-          [
-            "io.github.anatosun.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-            null
-          ]
-        ],
-        "versionCode": 1068,
-        "versionName": "0.1.68"
       }
     ]
   }
