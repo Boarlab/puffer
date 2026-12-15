@@ -134,15 +134,18 @@ class _LinesState extends ConsumerState<_Lines> {
               Padding(
                 key: _keys[i],
                 padding: const EdgeInsets.symmetric(vertical: 6),
+                // Builds on the inherited style, which holds the font of the app; the style of an AnimatedDefaultTextStyle replaces it rather than merging.
                 child: AnimatedDefaultTextStyle(
                   duration: const Duration(milliseconds: 250),
-                  style: TextStyle(
-                    fontSize: synced && i == current ? 22 : 18,
-                    fontWeight: FontWeight.w700,
-                    height: 1.25,
-                    color: !synced || i == current
-                        ? Colors.white
-                        : Colors.white.withValues(alpha: 0.5),
+                  style: DefaultTextStyle.of(context).style.merge(
+                    TextStyle(
+                      fontSize: synced && i == current ? 22 : 18,
+                      fontWeight: FontWeight.w700,
+                      height: 1.25,
+                      color: !synced || i == current
+                          ? Colors.white
+                          : Colors.white.withValues(alpha: 0.5),
+                    ),
                   ),
                   child: Text(line.text.isEmpty ? '♪' : line.text),
                 ),

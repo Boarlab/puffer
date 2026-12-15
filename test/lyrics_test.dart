@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -8,6 +10,9 @@ import 'package:puffer/data/db/database.dart';
 import 'package:puffer/data/repositories/library_repository.dart';
 import 'package:puffer/data/subsonic/models.dart';
 import 'package:puffer/data/subsonic/subsonic_client.dart';
+import 'package:puffer/features/now_playing/lyrics_view.dart';
+import 'package:puffer/playback/playback_controller.dart';
+import 'package:puffer/ui/theme.dart';
 
 const _synced = {
   'lang': 'eng',
@@ -136,5 +141,39 @@ void main() {
       expect(await repository.lyrics('a'), isNull);
       expect(calls, 0);
     });
+  });
+
+  testWidgets('lyrics keep the font of the app', (tester) async {
+    const lyrics = Lyrics({
+      'synced': true,
+      'line': [
+        {'start': 0, 'value': 'The first line'},
+        {'start': 5000, 'value': 'The second line'},
+      ],
+    });
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [lyricsProvider('t1').overrideWith((ref) async => lyrics)],
+        child: MaterialApp(
+          theme: buildTheme(Brightness.dark),
+          home: Scaffold(
+            body: LyricsPanel(
+              np: NowPlaying(
+                track: const Track({'id': 't1', 'title': 'A song'}),
+                title: 'A song',
+                positionAt: DateTime.now(),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    for (final line in ['The first line', 'The second line']) {
+      final text = tester.widget<RichText>(
+        find.descendant(of: find.text(line), matching: find.byType(RichText)),
+      );
+      expect(text.text.style?.fontFamily, 'Noto Sans');
+    }
   });
 }
