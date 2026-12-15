@@ -437,6 +437,29 @@ void main() {
       },
     );
 
+    test('the playlists of an earlier octo-fiesta also wait for "More"', () {
+      final result = SearchResult.fromServer(
+        artists: const [],
+        albums: const [
+          Album({'id': 'al-1', 'name': 'Local album'}),
+          Album({
+            'id': 'pl-deezer-908622995',
+            'name': 'En mode 60',
+            'genre': 'Playlist',
+          }),
+        ],
+        tracks: const [],
+      );
+      expect(result.playlists.single.id, 'pl-deezer-908622995');
+      final hidden = result.shown(showExternal: false);
+      expect(hidden.result.playlists, isEmpty);
+      expect([for (final a in hidden.result.albums) a.id], ['al-1']);
+      expect(hidden.more, isTrue);
+      expect(isExternalId('pl-deezer-908622995'), isTrue);
+      // A playlist of the library keeps its own ID, which says nothing of a provider.
+      expect(isExternalId('pl-1'), isFalse);
+    });
+
     test('external items wait for "More" only on octo-fiesta', () async {
       ProviderContainer container(Set<String> extensions) {
         final c = ProviderContainer(

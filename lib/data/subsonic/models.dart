@@ -68,8 +68,9 @@ int? currentLyricLine(List<LyricLine> lines, Duration position) {
   return current;
 }
 
-/// Whether [id] names an item a proxy such as octo-fiesta fetches from an external provider (Deezer, Qobuz, Tidal, …). Such a proxy downloads the song in full from the provider whenever a client requests its audio.
-bool isExternalId(String id) => id.startsWith('ext-');
+/// Whether [id] names an item a proxy such as octo-fiesta fetches from an external provider (Deezer, Qobuz, Tidal, …). Such a proxy downloads the song in full from the provider whenever a client requests its audio. Earlier versions of octo-fiesta write the ID of an external playlist without the `ext-` prefix.
+bool isExternalId(String id) =>
+    id.startsWith('ext-') || _legacyExternalPlaylist.hasMatch(id);
 
 /// Whether [id] names a playlist of an external provider, which octo-fiesta writes `ext-{provider}-playlist-{id}`, or `pl-{provider}-{id}` in its earlier versions. The `search3` endpoint has no field for playlists, so octo-fiesta lists them among the albums; its `getPlaylist` answers for them.
 bool isExternalPlaylistId(String id) =>
