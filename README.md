@@ -5,9 +5,9 @@
   </picture>
 </h1>
 
-A music player for Android, iOS, macOS, Windows and Linux for Subsonic and OpenSubsonic servers (Navidrome, Gonic, Airsonic-Advanced, …). The interface follows Plexamp, downloads follow Apple Music, and multi-room playback goes through [Music Assistant](https://music-assistant.io).
+Puffer is a music player for Subsonic and OpenSubsonic servers, such as Navidrome, Gonic and Airsonic-Advanced. It runs on Android, iOS, macOS, Windows and Linux. For multi-room playback, Puffer uses [Music Assistant](https://music-assistant.io).
 
-The app is in early development.
+Puffer is in early development.
 
 | Home | Now playing | Recently played | Search | Track menu |
 | --- | --- | --- | --- | --- |
@@ -18,66 +18,85 @@ The app is in early development.
 
 ### Library and playback
 
-- Home has shelves for recently played, recently added and most played albums, recent playlists, favourites, downloads and Discover (random albums). A person chooses which shelves it shows and in what order, and pins their own from a filtered view.
-- The library lists playlists, artists, albums, genres and songs. Albums, songs, artists and playlists have filters, and every list has a search. A person chooses the tabs of the navigation bar (Home, Library, Search, Playlists, Artists, Albums, Downloaded) and the order of the library sections.
-- Mixes for you builds mixes from the sonic analysis of the server, among them a mix for each artist of the week; a person adds to them and reorders them.
-- The page of an artist groups the releases into albums, EPs, singles, live albums and compilations, and its top songs play on after the one tapped. Search keeps the recent searches.
-- The now-playing view fills the screen with the album artwork, and the colours of the app follow the artwork. The app has a dark and a light theme. The seek bar shows the waveform of the song on servers with the OpenSubsonic `songWaveform` extension, and how much of the song has loaded. A tap on the artwork shows the lyrics on servers with `songLyrics`.
-- A badge shows the format and quality of what plays; a tap on it shows the song info and the signal path from the file to the output.
-- Below the player, tabs show the songs played, the queue, the rest of the album, the artist's other albums, the artist's biography and similar artists. The queue reorders by dragging and saves as a playlist, and earlier queues come back from a list.
-- Instant mix starts a queue of songs similar to a song, from `getSimilarSongs` or the sonic analysis of the server. Endless radio adds similar songs when the queue reaches its last song. A sleep timer fades out and pauses playback after a set time, at the end of the song or at the end of the album.
-- A person rates songs with stars, adds items to their library with a double tap on the artwork or from the song menu, and creates and edits playlists: songs reorder by dragging, and a playlist has a name, a description, a cover made from its title and a public or private setting.
-- Crossfade fades one song into the next, except between songs of the same album.
-- Volume is normalised with the ReplayGain values the server reports, per track or per album.
-- The next songs of the queue are fetched ahead of playback, so they start at once, and going back a few songs plays from the fetched file.
-- Plays are reported to the server (scrobbling), so "Recently played" and "Most played" stay up to date; plays made offline are reported once the app is online again.
-- Playback continues in the background, with controls on the lock screen and in the Android notification.
-- The interface is translated into 25 languages besides English.
+- Home has shelves for recently played, recently added and most played albums. Other shelves show recent playlists, favourites, downloads and Discover (random albums). Users choose the shelves and their order. Users can also pin a filtered view to Home as a shelf.
+- The library lists playlists, artists, albums, genres and songs. Albums, songs, artists and playlists have filters, and each list has a search.
+- Users choose the tabs of the navigation bar (Home, Library, Search, Playlists, Artists, Albums, Downloaded) and the order of the library sections.
+- Mixes for you makes mixes from the sonic analysis of the server. One of them is a mix for each artist of the week. Users can add songs to a mix and change their order.
+- The artist page sorts the releases into albums, EPs, singles, live albums and compilations. When users tap a top song, the top songs after it play next.
+- Search keeps the recent searches.
+- The now-playing view fills the screen with the album artwork, and the colours of the app follow the artwork. Puffer has a dark theme and a light theme.
+- On servers with the OpenSubsonic `songWaveform` extension, the seek bar shows the waveform of the song. The seek bar also shows how much of the song is ready to play.
+- On servers with the `songLyrics` extension, a tap on the artwork shows the lyrics.
+- A badge shows the format and quality of the song that plays. A tap on the badge shows the song info and the signal path from the file to the output.
+- Below the player, tabs show the songs played, the queue and the rest of the album. Other tabs show the other albums of the artist, the biography of the artist and similar artists.
+- Users can drag songs to change the order of the queue and save the queue as a playlist. A list keeps the earlier queues, and users can play them again.
+- Instant mix starts a queue of songs similar to one song. The songs come from `getSimilarSongs` or from the sonic analysis of the server.
+- Endless radio adds similar songs when the queue gets to its last song.
+- A sleep timer makes the volume lower to zero and pauses playback. It stops after a set time, at the end of the song or at the end of the album.
+- Users give songs a rating with stars. A double tap on the artwork, or the song menu, adds an item to their library.
+- Users make and edit playlists. Songs in a playlist move with a drag. A playlist has a name, a description, a cover made from its title, and a public or private setting.
+- Crossfade fades one song into the next. It does not fade between songs of the same album.
+- Puffer makes the volume equal with the ReplayGain values from the server, per track or per album.
+- Puffer gets the next songs of the queue before they play, so they start immediately. When users go back a few songs, Puffer plays them from the files it already has.
+- Puffer sends each play to the server (scrobbling), so "Recently played" and "Most played" stay correct. When Puffer is offline, it keeps the plays and sends them when it is online again.
+- Playback continues in the background. The lock screen and the Android notification have playback controls.
+- The interface is available in English and 25 other languages.
 
 ### Downloads
 
-Downloads follow Apple Music.
-
-- A person downloads a song, an album, a playlist or an artist. Each download is a pin, and a song file stays on the device while any pin holds it. Thus removing an album download keeps the songs that a downloaded playlist holds.
-- A downloaded playlist stays in sync with the server: added songs are downloaded and removed songs are deleted.
-- With "Automatic downloads" on, every item a person adds to their library is downloaded.
-- "Remove download" and "Remove from library" are two separate actions.
-- A download keeps the artwork, the waveform, the lyrics, the rating and the heart of each song, so downloaded music shows in full offline. Files deleted outside Puffer are downloaded again.
-- The library has a "Downloaded" section with the downloads in progress. Offline, Home keeps its shelves with the music that can play, and the buttons that need the server go away.
-- Settings sets the download quality (original or transcoded), downloads over cellular, and a storage limit. With "Optimize storage" on, the app removes the least recently played songs that only automatic downloads hold.
-- On the desktop, downloads go into a library folder a person picks, as `Music/<artist>/<album>/` with the album cover, an M3U8 file for each downloaded playlist and an `iTunes Library.xml`.
+- Users download songs, albums, playlists and artists. Each download is a pin. A song file stays on the device while one or more pins hold it.
+- Thus, when users select "Remove download" on an album, Puffer keeps the songs that a downloaded playlist holds.
+- A downloaded playlist stays the same as the playlist on the server. Puffer downloads the songs that the playlist gets on the server. It deletes the songs that the playlist no longer has.
+- With "Automatic downloads" on, Puffer downloads each item that users add to their library.
+- "Remove download" and "Remove from library" are two different actions.
+- A download keeps the artwork, the waveform, the lyrics, the rating and the heart of each song. Thus, downloaded music shows in full when Puffer is offline.
+- When someone deletes a song file outside Puffer, Puffer downloads it again.
+- The library has a "Downloaded" section, which also shows the downloads in progress.
+- When Puffer is offline, Home keeps its shelves and shows the music that can play. Puffer hides the buttons that need the server.
+- In Settings, users set the download quality (original or transcoded), downloads over cellular data and a storage limit.
+- With "Optimize storage" on, Puffer deletes the songs that only automatic downloads hold, starting with the songs played longest ago.
+- On a desktop computer, users pick a library folder for the downloads. Puffer puts each album in `Music/<artist>/<album>/` with the album cover.
+- The library folder also has an M3U8 file for each downloaded playlist and an `iTunes Library.xml` file.
 
 ### Speakers
 
-- Puffer connects to [Music Assistant](https://music-assistant.io) and plays the queue on any of its players. Music Assistant fetches the audio from the Subsonic server and sends it to the speakers over [Sendspin](https://www.sendspin-audio.com).
-- The "Play on" sheet lists the players with their icon, what they play and their volume, pauses and resumes them, groups speakers, and disconnects from a player without stopping it. The lock screen shows and controls the Music Assistant player.
-- Puffer can stay on the speaker across restarts and network drops, and can leave it when the phone leaves the local network.
-- While a Music Assistant player is the output, Search can also look through every Music Assistant provider: songs, albums, artists, playlists, podcasts, audiobooks, radio and more. Albums, playlists, artists, podcasts and audiobooks open a page that lists their songs, episodes or chapters, with what is left of each episode, and everything plays on the player.
-- With "Play as a speaker" on, the phone joins Music Assistant as a Sendspin player and plays in sync with the other speakers. The phone pairs with Music Assistant through the pairing token in the Music Assistant settings, over an encrypted connection.
+- Puffer connects to [Music Assistant](https://music-assistant.io) and plays the queue on any Music Assistant player.
+- Music Assistant gets the audio from the Subsonic server. It sends the audio to the speakers over [Sendspin](https://www.sendspin-audio.com).
+- The "Play on" sheet lists the players with their icons, the music that they play and their volume. From the sheet, users pause and start players, and group speakers.
+- Users can disconnect Puffer from a player, and the player continues to play.
+- The lock screen shows and controls the Music Assistant player.
+- Puffer can stay on the speaker when Puffer starts again or when the network stops for a short time. Puffer can also leave the speaker when the phone leaves the local network.
+- When a Music Assistant player is the output, Search can also search all Music Assistant providers. The results include songs, albums, artists, playlists, podcasts, audiobooks, radio and more.
+- Users can browse the albums, playlists, artists, podcasts and audiobooks that Music Assistant finds. Each one has a page with its songs, episodes or chapters, and each episode shows the time left.
+- All the music on these pages plays on the Music Assistant player.
+- With "Play as a speaker" on, the phone joins Music Assistant as a Sendspin player. The phone then plays in sync with the other speakers.
+- The phone pairs with Music Assistant through the pairing token in the Music Assistant settings. Puffer encrypts the connection.
 
 ### Desktop, car and kiosk
 
-- In a wide window, Puffer has a sidebar, a player bar, a queue panel, menus on the right click and keyboard shortcuts. The media controls of Linux and Windows show and control playback.
-- Android Auto browses and searches the library and plays from it.
-- A Raspberry Pi kiosk image starts Puffer full screen at boot and reads its servers and settings from a file on the boot partition ([`distribution/kiosk`](distribution/kiosk)). Short screens get a layout of their own, and an on-screen keyboard opens for text fields.
+- In a wide window, Puffer has a sidebar, a player bar and a queue panel. It also has menus on the right mouse button and keyboard shortcuts.
+- On Linux and Windows, the media controls of the system show and control playback.
+- In Android Auto, users can browse and search the library, and play music from it.
+- A Raspberry Pi kiosk image starts Puffer full screen when the computer starts. Puffer reads its servers and settings from a file on the boot partition ([`distribution/kiosk`](distribution/kiosk)).
+- Short screens have a special layout. An on-screen keyboard opens when users tap a text field.
 
 ### Privacy
 
-The app connects only to the servers a person configures. It has no advertising, no analytics and no proprietary dependencies.
+Puffer connects only to the servers that users configure. It has no advertising, no analytics and no proprietary dependencies.
 
 ## Requirements
 
-- A Subsonic or OpenSubsonic server. Puffer signs in with a username and a password, or with an API key on servers that support the OpenSubsonic `apiKeyAuthentication` extension.
-- For multi-room playback, a Music Assistant server, reached at its full URL, such as `http://<host>:8095`, with a long-lived access token or a username and a password.
+- A Subsonic or OpenSubsonic server. Puffer signs in with a username and a password. On servers with the OpenSubsonic `apiKeyAuthentication` extension, Puffer can sign in with an API key.
+- For multi-room playback, a Music Assistant server at its full URL, such as `http://<host>:8095`. Puffer signs in with a long-lived access token or with a username and a password.
 
 ## Install
 
-- Android: APKs are on [GitHub Releases](https://github.com/Boarlab/puffer/releases) and in the F-Droid repository at [boarlab.github.io/puffer/fdroid/repo](https://boarlab.github.io/puffer/fdroid/repo?fingerprint=BEF73814AF9AAA087C0D1E1585B92777674363B35CBE50D125C04846593D8ECF), signed with the key of fingerprint `BEF73814AF9AAA087C0D1E1585B92777674363B35CBE50D125C04846593D8ECF`.
-- iOS: not yet published.
-- macOS: a zipped app on [GitHub Releases](https://github.com/Boarlab/puffer/releases). It is not signed with an Apple Developer ID, so the first launch needs System Settings → Privacy & Security → Open Anyway.
-- Windows: a zipped folder on [GitHub Releases](https://github.com/Boarlab/puffer/releases); unzip it and run `puffer.exe`. Windows SmartScreen may warn on the first launch, as the build is not signed.
-- Linux: bundles for x64 and arm64 on [GitHub Releases](https://github.com/Boarlab/puffer/releases); unpack one and run `puffer`. It needs libmpv and libsecret.
-- Raspberry Pi: a kiosk image on [GitHub Releases](https://github.com/Boarlab/puffer/releases); [`distribution/kiosk`](distribution/kiosk/README.md) explains how to set it up.
+- Android: APKs are on [GitHub Releases](https://github.com/Boarlab/puffer/releases) and in the F-Droid repository at [boarlab.github.io/puffer/fdroid/repo](https://boarlab.github.io/puffer/fdroid/repo?fingerprint=BEF73814AF9AAA087C0D1E1585B92777674363B35CBE50D125C04846593D8ECF). The key that signs them has the fingerprint `BEF73814AF9AAA087C0D1E1585B92777674363B35CBE50D125C04846593D8ECF`.
+- iOS: not published yet.
+- macOS: a zipped app on [GitHub Releases](https://github.com/Boarlab/puffer/releases). The app has no Apple Developer ID signature. Thus, the first start needs System Settings → Privacy & Security → Open Anyway.
+- Windows: a zipped folder on [GitHub Releases](https://github.com/Boarlab/puffer/releases). Unzip it and run `puffer.exe`. The build has no signature, so Windows SmartScreen may show a warning at the first start.
+- Linux: bundles for x64 and arm64 on [GitHub Releases](https://github.com/Boarlab/puffer/releases). Unpack one bundle and run `puffer`. Puffer needs libmpv and libsecret.
+- Raspberry Pi: a kiosk image on [GitHub Releases](https://github.com/Boarlab/puffer/releases). The instructions to install it are in [`distribution/kiosk`](distribution/kiosk/README.md).
 
 ## Build
 
@@ -90,7 +109,11 @@ flutter test
 flutter run
 ```
 
-The Linux and Windows builds play audio through media_kit. Linux needs the development packages of libsecret and mpv (`libsecret-devel` and `mpv-devel` on Fedora); the Windows build fetches mpv itself and needs Visual Studio 2022 with the C++ workload. iOS and macOS builds need a Mac with Xcode.
+The Linux and Windows builds play audio through media_kit.
+
+- Linux needs the development packages of libsecret and mpv (`libsecret-devel` and `mpv-devel` on Fedora).
+- The Windows build downloads mpv itself. It needs Visual Studio 2022 with the C++ workload.
+- iOS and macOS builds need a Mac with Xcode.
 
 To build the Android APKs:
 
