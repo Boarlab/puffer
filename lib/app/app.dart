@@ -58,6 +58,11 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen(credentialsProvider, (_, next) => signedIn.value = next != null);
   ref.onDispose(signedIn.dispose);
 
+  // A list pinned to the tab bar appears in place, as the other tabs do; opened from inside Library it slides in as a page.
+  Page<void> tabPage(GoRouterState state, Widget child) =>
+      ref.read(visibleTabsProvider).any((t) => t.path == state.matchedLocation)
+      ? NoTransitionPage(key: state.pageKey, child: child)
+      : MaterialPage(key: state.pageKey, child: child);
   return GoRouter(
     initialLocation: carPreviewEnabled
         ? '/car-preview'
@@ -130,7 +135,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/library/downloaded',
-            builder: (_, _) => const LibraryPage(downloaded: true),
+            pageBuilder: (_, s) =>
+                tabPage(s, const LibraryPage(downloaded: true)),
           ),
           GoRoute(
             path: '/library/downloaded/progress',
@@ -145,8 +151,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/library/:section',
-            builder: (_, s) => LibrarySectionPage(
-              LibrarySection.values.byName(s.pathParameters['section']!),
+            pageBuilder: (_, s) => tabPage(
+              s,
+              LibrarySectionPage(
+                LibrarySection.values.byName(s.pathParameters['section']!),
+              ),
             ),
           ),
           GoRoute(
