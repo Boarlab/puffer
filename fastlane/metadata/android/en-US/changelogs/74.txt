@@ -1,0 +1,6 @@
+- New app ID, io.github.boarlab.puffer. Android installs Puffer as a new app, so sign in again and remove the old one. On the desktop, Puffer starts with no settings, downloads or sign-in
+- The player shows the details of podcasts, audiobooks and radio stations
+- The Sendspin speaker takes the name of the device, and the pairing token is in Advanced
+- The Sendspin speaker corrects its timing gently
+- Pinned tabs open in place
+- Puffer recognises this device among Music Assistant players
