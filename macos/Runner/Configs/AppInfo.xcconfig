@@ -8,7 +8,7 @@
 PRODUCT_NAME = Puffer
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = io.github.anatosun.puffer
+PRODUCT_BUNDLE_IDENTIFIER = io.github.boarlab.puffer
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 Anatosun. Licensed under the GNU GPL v3.

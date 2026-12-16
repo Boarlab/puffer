@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.anatosun.puffer</id>
+  <id>io.github.boarlab.puffer</id>
   <name>Puffer</name>
   <summary>Play music from your Subsonic or Navidrome server</summary>
-  <developer id="io.github.anatosun">
-    <name>anatosun</name>
+  <developer id="io.github.boarlab">
+    <name>Boarlab</name>
   </developer>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
-  <launchable type="desktop-id">io.github.anatosun.puffer.desktop</launchable>
+  <launchable type="desktop-id">io.github.boarlab.puffer.desktop</launchable>
   <url type="homepage">https://github.com/Boarlab/puffer</url>
   <url type="bugtracker">https://github.com/Boarlab/puffer/issues</url>
   <url type="vcs-browser">https://github.com/Boarlab/puffer</url>

@@ -1,4 +1,4 @@
-package io.github.anatosun.puffer
+package io.github.boarlab.puffer
 
 import android.content.ContentProvider
 import android.content.ContentValues
@@ -9,7 +9,7 @@ import java.io.File
 import java.io.FileNotFoundException
 
 /**
- * Lets Android Auto read the covers the app has stored, which it shows beside each album, playlist and song. Android Auto runs in a process of its own and cannot open the app's files, so the app gives it `content://io.github.anatosun.puffer.artwork/<path>` URIs (`lib/app/car_providers.dart`). Only files in the two artwork folders can be read, and nothing can be written.
+ * Lets Android Auto read the covers the app has stored, which it shows beside each album, playlist and song. Android Auto runs in a process of its own and cannot open the app's files, so the app gives it `content://io.github.boarlab.puffer.artwork/<path>` URIs (`lib/app/car_providers.dart`). Only files in the two artwork folders can be read, and nothing can be written.
  */
 class ArtworkProvider : ContentProvider() {
     override fun onCreate() = true

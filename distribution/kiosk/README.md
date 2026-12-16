@@ -24,7 +24,7 @@ Puffer reads `/boot/firmware/puffer.json` at every start, so a change to the fil
 - `settings`: values of the preferences of Puffer by key, such as `sendspin.enabled` (the Raspberry Pi plays as a speaker of Music Assistant), `sendspin.name` and `ma.stayOnSpeaker`.
 - `system`: `hostname`, `timezone`, `wifi` (`ssid`, `password`, `country`, `hidden`), `sshAuthorizedKeys` (turns SSH on for the user `puffer`), `rotation` of the screen in degrees (0, 90, 180 or 270, for HDMI and DSI screens alike, touch input included) and `cursor`, applied at the next boot.
 
-The boot partition is FAT, so every account on the Raspberry Pi can read the file. Puffer keeps its secrets in `~puffer/.local/share/io.github.anatosun.puffer/secrets.json`, readable only by `puffer`, since a kiosk has no keychain to unlock.
+The boot partition is FAT, so every account on the Raspberry Pi can read the file. Puffer keeps its secrets in `~puffer/.local/share/io.github.boarlab.puffer/secrets.json`, readable only by `puffer`, since a kiosk has no keychain to unlock.
 
 ## How it runs
 

@@ -1,4 +1,4 @@
-# Draft build recipe for the official F-Droid repository, submitted to https://gitlab.com/fdroid/fdroiddata as metadata/io.github.anatosun.puffer.yml. F-Droid builds from source and signs with its own key.
+# Draft build recipe for the official F-Droid repository, submitted to https://gitlab.com/fdroid/fdroiddata as metadata/io.github.boarlab.puffer.yml. F-Droid builds from source and signs with its own key.
 Categories:
   - Multimedia
 License: GPL-3.0-or-later

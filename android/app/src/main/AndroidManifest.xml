@@ -49,7 +49,7 @@
             android:resource="@xml/automotive_app_desc"/>
         <provider
             android:name=".ArtworkProvider"
-            android:authorities="io.github.anatosun.puffer.artwork"
+            android:authorities="io.github.boarlab.puffer.artwork"
             android:exported="true"/>
         <receiver android:name="com.ryanheise.audioservice.MediaButtonReceiver"
             android:exported="true">

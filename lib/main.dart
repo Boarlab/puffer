@@ -96,7 +96,7 @@ Future<(PlayerHandler, SystemMediaHandler)> _initAudio() async {
     AudioServiceMpris.init(
       dBusName: 'puffer',
       identity: 'Puffer',
-      desktopEntry: 'io.github.anatosun.puffer',
+      desktopEntry: 'io.github.boarlab.puffer',
       canControl: true,
       canPlay: true,
       canPause: true,
@@ -110,7 +110,7 @@ Future<(PlayerHandler, SystemMediaHandler)> _initAudio() async {
     await AudioService.init(
       builder: () => system,
       config: AudioServiceConfig(
-        androidNotificationChannelId: 'io.github.anatosun.puffer.playback',
+        androidNotificationChannelId: 'io.github.boarlab.puffer.playback',
         androidNotificationChannelName: l10n.playback,
         androidNotificationOngoing: true,
         androidStopForegroundOnPause: true,

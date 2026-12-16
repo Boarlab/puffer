@@ -1,4 +1,4 @@
-package io.github.anatosun.puffer
+package io.github.boarlab.puffer
 
 import android.content.Context
 import android.media.AudioAttributes

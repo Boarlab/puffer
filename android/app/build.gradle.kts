@@ -13,7 +13,7 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "io.github.anatosun.puffer"
+    namespace = "io.github.boarlab.puffer"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -23,7 +23,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.anatosun.puffer"
+        applicationId = "io.github.boarlab.puffer"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // Split APKs get 1000 * ABI number added to the versionCode.

@@ -7,7 +7,7 @@ import 'playback_providers.dart';
 import 'providers.dart';
 
 /// The authority of the content provider that lets the car read artwork (`ArtworkProvider.kt`).
-const carArtAuthority = 'io.github.anatosun.puffer.artwork';
+const carArtAuthority = 'io.github.boarlab.puffer.artwork';
 
 /// The size of the covers a car shows, the size the app's colour extraction fetches, so the two share their cache.
 const carArtSize = 300;

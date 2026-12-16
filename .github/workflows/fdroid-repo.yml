@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  APP_ID: io.github.anatosun.puffer
+  APP_ID: io.github.boarlab.puffer
 
 jobs:
   update-repo:
