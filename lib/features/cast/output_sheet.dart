@@ -322,7 +322,7 @@ class _OutputSheet extends ConsumerWidget {
     var phoneListed = false;
     final followers = {
       for (final p in players)
-        if (p.selectable && p.type != 'group') ...membersOf(p).map((m) => m.id),
+        if (p.selectable) ...membersOf(p).map((m) => m.id),
       // The speakers synced with this phone show under This device.
       if (ownPlayer != null) ...membersOf(ownPlayer).map((m) => m.id),
     };
@@ -387,16 +387,17 @@ class _OutputSheet extends ConsumerWidget {
         ),
       );
       if (members.isEmpty && !phoneInGroup) continue;
-      // Every speaker of the group under it, the leading one first, each with a volume of its own, so the balance between them can be set. A fixed group's own player is virtual, so only its members are listed; they cannot be taken out one by one, so a tap plays on the group.
+      // Every speaker of the group under it, the leading one first, each with a volume of its own, so the balance between them can be set. A fixed group's own player is virtual, so only its members are listed, and only there; they cannot be taken out one by one, so a tap plays on the group while it plays, and on the speaker alone while it is idle.
       for (final p in [if (!fixed) leader, ...members]) {
         final leads = p.id == leader.id;
+        final playsGroup = leads || (fixed && active);
         rows.add(
           _OutputTile(
             icon: p.icon,
             title: p.name,
             indent: true,
             selected: false,
-            onTap: () => select(leads || fixed ? leader : p),
+            onTap: () => select(playsGroup ? leader : p),
             volume: showVolume ? p : null,
             volumeAlone: true,
             trailing: leads || fixed ? null : groupControl(p, following: true),

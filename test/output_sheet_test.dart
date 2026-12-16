@@ -176,10 +176,10 @@ void main() {
       player('kitchen'),
       player('living'),
     ]);
-    // A fixed group keeps the name it has in Music Assistant; its speakers follow under it, and on rows of their own further down.
+    // A fixed group keeps the name it has in Music Assistant; its speakers follow under it, and nowhere else.
     expect(find.text('Party'), findsOneWidget);
-    expect(find.text('Kitchen'), findsNWidgets(2));
-    expect(find.text('Living'), findsNWidgets(2));
+    expect(find.text('Kitchen'), findsOneWidget);
+    expect(find.text('Living'), findsOneWidget);
   });
 
   testWidgets('a playing group shows its speakers, the song and the album', (
