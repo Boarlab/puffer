@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:audio_service/audio_service.dart';
 
 import '../data/subsonic/models.dart';
+import 'audio_format.dart';
 import 'player_handler.dart';
 
 enum Repeat { off, one, all }
@@ -30,6 +31,19 @@ class QueueEntry {
   final Uri? imageUrl;
 }
 
+/// A chapter of an audiobook or a podcast episode, from where it starts.
+typedef Chapter = ({String name, Duration start});
+
+/// The chapter that plays at [position], or null before the first or without chapters.
+Chapter? chapterAt(List<Chapter> chapters, Duration position) {
+  Chapter? current;
+  for (final c in chapters) {
+    if (c.start > position) break;
+    current = c;
+  }
+  return current;
+}
+
 /// What is playing, on the phone or on a Music Assistant player. The now-playing screen reads only this.
 class NowPlaying {
   const NowPlaying({
@@ -37,6 +51,9 @@ class NowPlaying {
     required this.title,
     this.artist,
     this.album,
+    this.year,
+    this.chapters = const [],
+    this.format,
     this.coverArt,
     this.imageUrl,
     this.duration = Duration.zero,
@@ -59,6 +76,15 @@ class NowPlaying {
   final String title;
   final String? artist;
   final String? album;
+
+  /// The year of an item without a Subsonic [track], whose year is its own.
+  final int? year;
+
+  /// The chapters of an audiobook or a podcast episode, in order.
+  final List<Chapter> chapters;
+
+  /// The format Music Assistant reads an item without a Subsonic [track] in; the format of a track comes from its delivery.
+  final PlayingFormat? format;
   final String? coverArt;
 
   /// Artwork from Music Assistant, used when [coverArt] is unknown.
@@ -93,6 +119,9 @@ class NowPlaying {
       title: title,
       artist: artist,
       album: album,
+      year: year,
+      chapters: chapters,
+      format: format,
       coverArt: coverArt,
       imageUrl: imageUrl,
       duration: duration,

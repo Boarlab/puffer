@@ -242,8 +242,9 @@ class NowPlayingPage extends ConsumerWidget {
     final online = !ref.watch(isOfflineProvider);
     final lyricsShown = ref.watch(lyricsShownProvider);
     final showRating = track != null && ref.watch(playerRatingProvider);
+    // A Music Assistant item without a Subsonic track has the format Music Assistant reads it in.
     final format = ref.watch(playerFormatProvider)
-        ? ref.watch(playingFormatProvider)
+        ? ref.watch(playingFormatProvider) ?? np?.format
         : null;
     void open(String path) {
       Navigator.pop(context);
@@ -375,7 +376,7 @@ class NowPlayingPage extends ConsumerWidget {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    if (format != null && track != null)
+                                    if (format != null)
                                       _FormatBadges(
                                         format: format,
                                         track: track,
@@ -538,8 +539,8 @@ class _DragHandle extends StatelessWidget {
   );
 }
 
-/// The artist, the title and the album with its year, on three centred lines that scroll when they are too long. The artist and the album open their pages.
-class _TrackText extends StatelessWidget {
+/// The artist, the title and the album with its year, on three centred lines that scroll when they are too long. The artist and the album open their pages. An audiobook or a podcast episode with chapters shows the chapter that plays in place of the album.
+class _TrackText extends ConsumerWidget {
   const _TrackText({required this.np, this.onArtist, this.onAlbum});
 
   final NowPlaying np;
@@ -547,12 +548,17 @@ class _TrackText extends StatelessWidget {
   final VoidCallback? onAlbum;
 
   @override
-  Widget build(BuildContext context) {
-    final year = np.track?.year;
-    final album = [
-      if (np.album case final album? when album.isNotEmpty) album,
-      if (year != null) '($year)',
-    ].join(' ');
+  Widget build(BuildContext context, WidgetRef ref) {
+    final year = np.track?.year ?? np.year;
+    // Only an item with chapters follows the position.
+    if (np.chapters.isNotEmpty) ref.watch(positionClockProvider);
+    final chapter = chapterAt(np.chapters, np.positionNow());
+    final album = chapter != null
+        ? chapter.name
+        : [
+            if (np.album case final album? when album.isNotEmpty) album,
+            if (year != null) '($year)',
+          ].join(' ');
     // A line too long for the page scrolls now and then, so it can be read in full.
     Widget line(String text, TextStyle style, VoidCallback? onTap) =>
         GestureDetector(
@@ -577,7 +583,11 @@ class _TrackText extends StatelessWidget {
           null,
         ),
         const SizedBox(height: 2),
-        line(album, TextStyle(color: context.muted, fontSize: 16), onAlbum),
+        line(
+          album,
+          TextStyle(color: context.muted, fontSize: 16),
+          chapter == null ? onAlbum : null,
+        ),
       ],
     );
   }
@@ -737,9 +747,9 @@ class _SeekBarState extends ConsumerState<SeekBar> {
                     painter: TimelinePainter(
                       peaks: peaks,
                       progress: max == 0 ? 0 : value / max,
-                      // An output that reports no loading, such as Music Assistant, counts as having loaded the song.
+                      // An output that reports no loading, such as Music Assistant, shows no loaded part, so the line after the position stays dark, as in the mini player, and the played part stands out against it whatever the colour of the artwork.
                       loaded: max == 0 || buffered == null
-                          ? 1
+                          ? 0
                           : buffered.inMilliseconds / max,
                       played: widget.color,
                       loadedColour: context.muted,
@@ -888,7 +898,9 @@ class _FormatBadges extends StatelessWidget {
   });
 
   final PlayingFormat format;
-  final Track track;
+
+  /// The Subsonic track, whose signal path a tap opens; null for an item of Music Assistant alone.
+  final Track? track;
   final Color color;
 
   @override
@@ -896,13 +908,14 @@ class _FormatBadges extends StatelessWidget {
     final text = formatLabel(format);
     if (text.isEmpty) return const SizedBox.shrink();
     // A song from an external provider, whose ID starts with `ext-`, has a globe in its badge: the server fetches it from the internet rather than from its own library.
-    final external = isExternalId(track.id);
+    final track = this.track;
+    final external = track != null && isExternalId(track.id);
     return Semantics(
       button: true,
       label: external ? l10n.songInfoExternalProvider : l10n.songInfo,
       child: InkWell(
         borderRadius: BorderRadius.circular(4),
-        onTap: () => showSignalPath(context, track),
+        onTap: track == null ? null : () => showSignalPath(context, track),
         child: Padding(
           padding: const EdgeInsets.all(4),
           child: FormatBadge(

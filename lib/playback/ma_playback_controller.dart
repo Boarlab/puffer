@@ -3,6 +3,7 @@ import 'dart:async';
 import '../data/music_assistant/ma_client.dart';
 import '../data/music_assistant/ma_models.dart';
 import '../data/subsonic/models.dart';
+import 'audio_format.dart';
 import 'playback_controller.dart';
 import '../l10n/l10n.dart';
 
@@ -224,6 +225,9 @@ class MusicAssistantPlaybackController implements PlaybackController {
       title: track?.title ?? item.title,
       artist: track?.artist ?? item.artist,
       album: track?.album ?? item.album,
+      year: track == null ? item.year : null,
+      chapters: track == null ? item.chapters : const [],
+      format: track == null ? maItemFormat(item) : null,
       // Images of the OpenSubsonic provider carry the Subsonic cover art id as their path.
       coverArt:
           track?.coverArt ??
@@ -552,4 +556,21 @@ class MaStartTimeout implements Exception {
 
   @override
   String toString() => '$player has not started playing';
+}
+
+/// The format Music Assistant reads [item] in, as its badge shows it; null until Music Assistant has started it.
+PlayingFormat? maItemFormat(MaQueueItem item) {
+  final format = item.streamDetails?.audioFormat;
+  final type = format?.contentType;
+  if (format == null || type == null || type.isEmpty) return null;
+  final pcm = type.startsWith('pcm');
+  return (
+    codec: pcm ? 'PCM' : type.toUpperCase(),
+    quality: qualityText(
+      lossless: pcm || isLosslessFormat(type),
+      sampleRate: format.sampleRate,
+      bitDepth: format.bitDepth,
+      bitRate: format.bitRate,
+    ),
+  );
 }

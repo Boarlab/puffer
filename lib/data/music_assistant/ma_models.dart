@@ -115,17 +115,60 @@ class MaQueueItem {
   MaImage? get image =>
       json['image'] == null ? null : MaImage(json['image'] as MaJson);
 
-  String get title => mediaItem?['name'] as String? ?? name;
-  String? get artist {
-    final artists = mediaItem?['artists'] as List?;
-    if (artists == null || artists.isEmpty) return null;
-    return artists
-        .map((a) => (a as MaJson)['name'])
-        .whereType<String>()
-        .join(', ');
+  /// `track`, `podcast_episode`, `audiobook`, `radio` and the like.
+  String? get mediaType => mediaItem?['media_type'] as String?;
+
+  /// What a radio station plays now, as Music Assistant reads it from the stream.
+  MaJson? get _streamMetadata =>
+      (json['streamdetails'] as MaJson?)?['stream_metadata'] as MaJson?;
+
+  /// The song a radio station plays, else the name of the item.
+  String get title => switch (_streamMetadata?['title']) {
+    final String t when mediaType == 'radio' && t.isNotEmpty => t,
+    _ => mediaItem?['name'] as String? ?? name,
+  };
+
+  /// The artists of a track, the podcast of an episode, the authors of an audiobook, or the artist a radio station plays now.
+  String? get artist => switch (mediaType) {
+    'podcast_episode' => _names([(mediaItem?['podcast'])]),
+    'audiobook' => _names(mediaItem?['authors'] as List?),
+    'radio' => _streamMetadata?['artist'] as String?,
+    _ => _names(mediaItem?['artists'] as List?),
+  };
+
+  /// The album of a track, or the station of a radio stream that names its song.
+  String? get album => switch (mediaType) {
+    'radio' when _streamMetadata?['title'] is String =>
+      mediaItem?['name'] as String?,
+    _ => (mediaItem?['album'] as MaJson?)?['name'] as String?,
+  };
+
+  /// The year of the item, or of the album of a track.
+  int? get year =>
+      (mediaItem?['year'] as num?)?.toInt() ??
+      ((mediaItem?['album'] as MaJson?)?['year'] as num?)?.toInt();
+
+  /// The chapters of an audiobook or a podcast episode, in order, from the metadata of the item.
+  List<({String name, Duration start})> get chapters {
+    final metadata = mediaItem?['metadata'] as MaJson?;
+    return [
+      for (final c in (metadata?['chapters'] as List?) ?? const [])
+        if (c case {'name': final String name, 'start': final num start})
+          (name: name, start: Duration(milliseconds: (start * 1000).round())),
+    ]..sort((a, b) => a.start.compareTo(b.start));
   }
 
-  String? get album => (mediaItem?['album'] as MaJson?)?['name'] as String?;
+  /// Names from a list of artists, authors or a podcast, which Music Assistant gives as objects with a name or as plain names.
+  static String? _names(List? items) {
+    final names = [
+      for (final a in items ?? const [])
+        if (a case {'name': final String n} when n.isNotEmpty)
+          n
+        else if (a case final String n when n.isNotEmpty)
+          n,
+    ];
+    return names.isEmpty ? null : names.join(', ');
+  }
 
   /// How Music Assistant streams the item, once it has started it: Music Assistant fills this in for the item that plays and those played before.
   MaStreamDetails? get streamDetails => switch (json['streamdetails']) {
