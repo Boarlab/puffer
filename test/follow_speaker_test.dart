@@ -17,6 +17,7 @@ MaPlayer player(
   String? syncedTo,
   bool hidden = false,
   List<String> protocols = const [],
+  List<String> ownProtocols = const [],
 }) => MaPlayer({
   'player_id': id,
   'name': id,
@@ -29,6 +30,15 @@ MaPlayer player(
         'output_protocol_id': p,
         'name': 'Sendspin',
         'protocol_domain': 'sendspin',
+      },
+  ],
+  'protocols': [
+    for (final p in ownProtocols)
+      {
+        'protocol_id': p,
+        'domain': 'sendspin',
+        'provider': 'sendspin',
+        'role': 'native',
       },
   ],
 });
@@ -120,6 +130,21 @@ void main() {
       status.add(const SendspinStatus(connected: true, playing: true));
       await settle();
       expect(c.read(outputProvider), 'up_puffer');
+    },
+  );
+
+  test(
+    'a player whose native protocol is the phone counts as the phone',
+    () async {
+      // Music Assistant mints the player id and lists the Sendspin client only among the protocols; output_protocols says "native".
+      final (c, status) = await setUp([
+        player('pl_3f9a', protocols: ['native'], ownProtocols: ['phone']),
+        player('kitchen'),
+      ]);
+      expect(c.read(ownPlayerIdsProvider), {'phone', 'pl_3f9a'});
+      status.add(const SendspinStatus(connected: true, playing: true));
+      await settle();
+      expect(c.read(outputProvider), 'pl_3f9a');
     },
   );
 }

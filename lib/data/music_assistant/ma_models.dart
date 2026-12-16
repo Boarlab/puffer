@@ -61,9 +61,12 @@ class MaPlayer {
   /// Shown and able to play, whether or not it follows another player.
   bool get usable => available && enabled && !hidden && !private;
 
-  /// Whether this player plays through the Sendspin client [clientId]: it is that client's own player, or a player that lists it among its output protocols, as Music Assistant does when it merges the protocols of one device into a single player.
+  /// Whether this player plays through the Sendspin client [clientId]. Music Assistant gives each device a player id of its own and names the Sendspin client among the player's `protocols`, and lists it in `output_protocols` when it is an extra output of the device (the native protocol shows there as `native`). Older servers used the client id as the player id.
   bool isBackedBy(String clientId) {
     if (id == clientId) return true;
+    for (final p in (json['protocols'] as List?) ?? const []) {
+      if (p is Map && p['protocol_id'] == clientId) return true;
+    }
     for (final p in (json['output_protocols'] as List?) ?? const []) {
       if (p is Map && p['output_protocol_id'] == clientId) return true;
     }
