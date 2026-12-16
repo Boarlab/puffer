@@ -14,7 +14,7 @@
       }
     },
     "address": "https://Boarlab.github.io/puffer/fdroid/repo",
-    "timestamp": 1797353782000,
+    "timestamp": 1797421860000,
     "categories": {
       "Multimedia": {
         "name": {
@@ -24,20 +24,20 @@
     }
   },
   "packages": {
-    "io.github.anatosun.puffer": {
+    "io.github.boarlab.puffer": {
       "metadata": {
-        "added": 1797343083000,
+        "added": 1797421851000,
         "categories": [
           "Multimedia"
         ],
         "changelog": "https://github.com/Boarlab/puffer/releases",
         "issueTracker": "https://github.com/Boarlab/puffer/issues",
-        "lastUpdated": 1797353772000,
+        "lastUpdated": 1797421851000,
         "license": "GPL-3.0-or-later",
         "sourceCode": "https://github.com/Boarlab/puffer",
         "featureGraphic": {
           "en-US": {
-            "name": "/io.github.anatosun.puffer/en-US/featureGraphic_8h6KDNf_mQIIXbcMblmuU3YVl61Yf04Kh6gz6gm_sXE=.png",
+            "name": "/io.github.boarlab.puffer/en-US/featureGraphic_8h6KDNf_mQIIXbcMblmuU3YVl61Yf04Kh6gz6gm_sXE=.png",
             "sha256": "f21e8a0cd7ff9902085db70c6e59ae53761597ad587f4e0a87a833ea09bfb171",
             "size": 64454
           }
@@ -46,99 +46,49 @@
           "phone": {
             "en-US": [
               {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/01-home.jpg",
+                "name": "/io.github.boarlab.puffer/en-US/phoneScreenshots/01-home.jpg",
                 "sha256": "4b3a64ca702e692d84d55c3182af37685d69767cbda1c3f92de86709452077c2",
                 "size": 265120
               },
               {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/01.png",
-                "sha256": "8f895710c0fe9a30a92e91c7442e307a01bee52c5c475290630ff6386246cd6d",
-                "size": 277675
-              },
-              {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/02-now-playing.jpg",
+                "name": "/io.github.boarlab.puffer/en-US/phoneScreenshots/02-now-playing.jpg",
                 "sha256": "89f6a1686a99f61ab89fb63233074c5f69fb404769e82546859f4765ec05e0bc",
                 "size": 102002
               },
               {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/02.png",
-                "sha256": "bd96bb48045cada0eb8536f3a29bf99b378ac2e99fc38e72208b5f8396b487b3",
-                "size": 280136
-              },
-              {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/03-album.jpg",
+                "name": "/io.github.boarlab.puffer/en-US/phoneScreenshots/03-album.jpg",
                 "sha256": "91670c5ca8c430f84d960e3df91f4667219ce043a3918c70045c509d82b1e658",
                 "size": 136625
               },
               {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/03.png",
-                "sha256": "2ed2320e93f3b0a5d580b23e7b1085ebc30e59c2963b5bcf313b4e3ffad604a5",
-                "size": 89491
-              },
-              {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/04-artist.jpg",
+                "name": "/io.github.boarlab.puffer/en-US/phoneScreenshots/04-artist.jpg",
                 "sha256": "6b8587211ae1ea952b8697100c0d2c2b9f4a671dc1763675b4db8d63239b948b",
                 "size": 171019
               },
               {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/04.png",
-                "sha256": "c1906666f93f9cacde8a170853bcbff0ba3473af60da44d5641af6ffdd8efe90",
-                "size": 103172
-              },
-              {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/05-playlist.jpg",
+                "name": "/io.github.boarlab.puffer/en-US/phoneScreenshots/05-playlist.jpg",
                 "sha256": "bd65e975a3ee95fc375563261c499912b22a399babd34f563b900f1bf3dbabb2",
                 "size": 202632
               },
               {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/05.png",
-                "sha256": "0b74ce0b1ade8dccc66c42f9bfab348158a7bebe6eb5b2825d9507f384d9f2e6",
-                "size": 365114
-              },
-              {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/06-search.jpg",
+                "name": "/io.github.boarlab.puffer/en-US/phoneScreenshots/06-search.jpg",
                 "sha256": "0e8d9cb4302a0aae06d5d42c073849656067ff5a7735915d4cf2f00de3de7f0f",
                 "size": 179735
               },
               {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/06.png",
-                "sha256": "892f6fd38f7e3eac73c2e7a7f58866de54f4f98bd2c8f83e6b7a270bcedbed3f",
-                "size": 371111
-              },
-              {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/07-library.jpg",
+                "name": "/io.github.boarlab.puffer/en-US/phoneScreenshots/07-library.jpg",
                 "sha256": "4266ba684ede66a460993908a7de6f7788560c73977872f1c6d32d4868308efd",
                 "size": 163680
               },
               {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/07.png",
-                "sha256": "861712a927b711608bca03079ddabb82518f37de919eb491528363433c02f4de",
-                "size": 220433
-              },
-              {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/08-albums.jpg",
+                "name": "/io.github.boarlab.puffer/en-US/phoneScreenshots/08-albums.jpg",
                 "sha256": "6301990a17013fbd15ca1e2c661adc5e12adc18638c6a7420143b2b2a2fe9407",
                 "size": 218318
               },
               {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/08.png",
-                "sha256": "04d76dc7f3df248a343f7a537d40edcfd3ea0dfcb48ae8d303d466903adfb959",
-                "size": 220238
-              },
-              {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/09-lyrics.jpg",
+                "name": "/io.github.boarlab.puffer/en-US/phoneScreenshots/09-lyrics.jpg",
                 "sha256": "d87f0515ce28d1f9c37b2a07d410c597cf8f1c645b8fcd9632bbec3212ffa2eb",
                 "size": 152876
-              },
-              {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/09.png",
-                "sha256": "c88e6bdae0385a2e6cb210fd816d79a6fd568e3de461e54d4975621f5cf0d7f5",
-                "size": 110492
-              },
-              {
-                "name": "/io.github.anatosun.puffer/en-US/phoneScreenshots/10.png",
-                "sha256": "4450f142ee3d1b0ea08c56db79ef4b65e640728f4566012d321ab4074dfba43c",
-                "size": 127452
               }
             ]
           }
@@ -155,7 +105,7 @@
         },
         "icon": {
           "en-US": {
-            "name": "/io.github.anatosun.puffer/en-US/icon_bZClMUqFc7HLw_x5gKgABwZLNxZmH5_1nXyv_6lKELo=.png",
+            "name": "/io.github.boarlab.puffer/en-US/icon_bZClMUqFc7HLw_x5gKgABwZLNxZmH5_1nXyv_6lKELo=.png",
             "sha256": "6d90a5314a8573b1cbc3fc7980a80007064b3716661f9ff59d7cafffa94a10ba",
             "size": 96364
           }
@@ -163,19 +113,19 @@
         "preferredSigner": "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84"
       },
       "versions": {
-        "c8aa297361a81a1202c75a8c62ab182aac7f2d035d3712e2fcfbc0e8220361d4": {
-          "added": 1797353772000,
+        "e5cbdcfc3e65b4a9b2a215dee9e627b2257cf20a5430fac2bcc5577e5cc27fce": {
+          "added": 1797421851000,
           "file": {
-            "name": "/puffer-0.1.73-x86_64.apk",
-            "sha256": "c8aa297361a81a1202c75a8c62ab182aac7f2d035d3712e2fcfbc0e8220361d4",
-            "size": 32106246
+            "name": "/puffer-0.1.74-x86_64.apk",
+            "sha256": "e5cbdcfc3e65b4a9b2a215dee9e627b2257cf20a5430fac2bcc5577e5cc27fce",
+            "size": 32171782
           },
           "manifest": {
             "nativecode": [
               "x86_64"
             ],
-            "versionName": "0.1.73",
-            "versionCode": 4073,
+            "versionName": "0.1.74",
+            "versionCode": 4074,
             "usesSdk": {
               "minSdkVersion": 24,
               "targetSdkVersion": 36
@@ -214,80 +164,24 @@
                 "name": "android.permission.RECEIVE_BOOT_COMPLETED"
               },
               {
-                "name": "io.github.anatosun.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                "name": "io.github.boarlab.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
               }
             ]
           }
         },
-        "7c5597ed6ce22bcd58c0d35cec7036fdf70b667a580276931f5308a227f47b92": {
-          "added": 1797343083000,
+        "13f652305a4d62d6800adc590c8688000867a7f48b4097d44afdcbe1b72edb72": {
+          "added": 1797421851000,
           "file": {
-            "name": "/puffer-0.1.71-x86_64.apk",
-            "sha256": "7c5597ed6ce22bcd58c0d35cec7036fdf70b667a580276931f5308a227f47b92",
-            "size": 31945452
-          },
-          "manifest": {
-            "nativecode": [
-              "x86_64"
-            ],
-            "versionName": "0.1.71",
-            "versionCode": 4071,
-            "usesSdk": {
-              "minSdkVersion": 24,
-              "targetSdkVersion": 36
-            },
-            "signer": {
-              "sha256": [
-                "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84"
-              ]
-            },
-            "usesPermission": [
-              {
-                "name": "android.permission.INTERNET"
-              },
-              {
-                "name": "android.permission.ACCESS_NETWORK_STATE"
-              },
-              {
-                "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
-              },
-              {
-                "name": "android.permission.WAKE_LOCK"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-              },
-              {
-                "name": "android.permission.POST_NOTIFICATIONS"
-              },
-              {
-                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-              },
-              {
-                "name": "io.github.anatosun.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-              }
-            ]
-          }
-        },
-        "83de686b705c247e0d1e94bf42b302841fc90763dda8891c8eabfe556cf40bf5": {
-          "added": 1797353772000,
-          "file": {
-            "name": "/puffer-0.1.73-arm64-v8a.apk",
-            "sha256": "83de686b705c247e0d1e94bf42b302841fc90763dda8891c8eabfe556cf40bf5",
-            "size": 30736848
+            "name": "/puffer-0.1.74-arm64-v8a.apk",
+            "sha256": "13f652305a4d62d6800adc590c8688000867a7f48b4097d44afdcbe1b72edb72",
+            "size": 30802384
           },
           "manifest": {
             "nativecode": [
               "arm64-v8a"
             ],
-            "versionName": "0.1.73",
-            "versionCode": 2073,
+            "versionName": "0.1.74",
+            "versionCode": 2074,
             "usesSdk": {
               "minSdkVersion": 24,
               "targetSdkVersion": 36
@@ -326,80 +220,24 @@
                 "name": "android.permission.RECEIVE_BOOT_COMPLETED"
               },
               {
-                "name": "io.github.anatosun.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                "name": "io.github.boarlab.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
               }
             ]
           }
         },
-        "0698c17f55bc03b1b89975ecfd4526800da6ab0cb57e5bd999b4db92b0e415a6": {
-          "added": 1797343084000,
+        "422fad601cb6cca3c0f13b3c36f0bae1d165cef6b7aa5d234b44d2d68df159e7": {
+          "added": 1797421851000,
           "file": {
-            "name": "/puffer-0.1.71-arm64-v8a.apk",
-            "sha256": "0698c17f55bc03b1b89975ecfd4526800da6ab0cb57e5bd999b4db92b0e415a6",
-            "size": 30576054
-          },
-          "manifest": {
-            "nativecode": [
-              "arm64-v8a"
-            ],
-            "versionName": "0.1.71",
-            "versionCode": 2071,
-            "usesSdk": {
-              "minSdkVersion": 24,
-              "targetSdkVersion": 36
-            },
-            "signer": {
-              "sha256": [
-                "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84"
-              ]
-            },
-            "usesPermission": [
-              {
-                "name": "android.permission.INTERNET"
-              },
-              {
-                "name": "android.permission.ACCESS_NETWORK_STATE"
-              },
-              {
-                "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
-              },
-              {
-                "name": "android.permission.WAKE_LOCK"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-              },
-              {
-                "name": "android.permission.POST_NOTIFICATIONS"
-              },
-              {
-                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-              },
-              {
-                "name": "io.github.anatosun.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-              }
-            ]
-          }
-        },
-        "21204a55ed4411ae92325084aeb8c024e963addc48ffcd1395948a5234127cdf": {
-          "added": 1797353772000,
-          "file": {
-            "name": "/puffer-0.1.73-armeabi-v7a.apk",
-            "sha256": "21204a55ed4411ae92325084aeb8c024e963addc48ffcd1395948a5234127cdf",
-            "size": 29280236
+            "name": "/puffer-0.1.74-armeabi-v7a.apk",
+            "sha256": "422fad601cb6cca3c0f13b3c36f0bae1d165cef6b7aa5d234b44d2d68df159e7",
+            "size": 29296620
           },
           "manifest": {
             "nativecode": [
               "armeabi-v7a"
             ],
-            "versionName": "0.1.73",
-            "versionCode": 1073,
+            "versionName": "0.1.74",
+            "versionCode": 1074,
             "usesSdk": {
               "minSdkVersion": 24,
               "targetSdkVersion": 36
@@ -438,63 +276,7 @@
                 "name": "android.permission.RECEIVE_BOOT_COMPLETED"
               },
               {
-                "name": "io.github.anatosun.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-              }
-            ]
-          }
-        },
-        "8f581e5fd460e90f2e0e5b3678b96f8579f20b4c09df5454822da80a768aa043": {
-          "added": 1797343083000,
-          "file": {
-            "name": "/puffer-0.1.71-armeabi-v7a.apk",
-            "sha256": "8f581e5fd460e90f2e0e5b3678b96f8579f20b4c09df5454822da80a768aa043",
-            "size": 29119442
-          },
-          "manifest": {
-            "nativecode": [
-              "armeabi-v7a"
-            ],
-            "versionName": "0.1.71",
-            "versionCode": 1071,
-            "usesSdk": {
-              "minSdkVersion": 24,
-              "targetSdkVersion": 36
-            },
-            "signer": {
-              "sha256": [
-                "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84"
-              ]
-            },
-            "usesPermission": [
-              {
-                "name": "android.permission.INTERNET"
-              },
-              {
-                "name": "android.permission.ACCESS_NETWORK_STATE"
-              },
-              {
-                "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
-              },
-              {
-                "name": "android.permission.WAKE_LOCK"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-              },
-              {
-                "name": "android.permission.POST_NOTIFICATIONS"
-              },
-              {
-                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-              },
-              {
-                "name": "io.github.anatosun.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                "name": "io.github.boarlab.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
               }
             ]
           }
