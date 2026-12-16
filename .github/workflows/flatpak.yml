@@ -1,0 +1,58 @@
+# Builds the Flathub manifest from source without network access, as Flathub does, and runs the Flathub linter on the manifest and the result. The Flatpak of each architecture is kept as an artifact.
+name: Flatpak
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    # The manifest, once it exists, and what it reads.
+    paths:
+      - distribution/flathub/io.github.boarlab.puffer.yml
+      - distribution/flathub/generated/**
+
+jobs:
+  flatpak:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        working-directory: distribution/flathub
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install flatpak-builder
+        run: |
+          # Ubuntu forbids the unprivileged user namespaces that the sandbox of flatpak-builder needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo apt-get update
+          sudo apt-get install -y flatpak
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.flatpak.Builder
+
+      - name: Lint the manifest
+        run: flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest io.github.boarlab.puffer.yml
+
+      - name: Build
+        run: >
+          flatpak run org.flatpak.Builder --user --force-clean --sandbox --disable-rofiles-fuse
+          --install-deps-from=flathub --repo=repo
+          --mirror-screenshots-url=https://dl.flathub.org/media/
+          build io.github.boarlab.puffer.yml
+
+      - name: Lint the build
+        run: flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo repo
+
+      - name: Bundle
+        run: flatpak build-bundle repo puffer-${{ matrix.arch }}.flatpak io.github.boarlab.puffer
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: puffer-${{ matrix.arch }}.flatpak
+          path: distribution/flathub/puffer-${{ matrix.arch }}.flatpak
