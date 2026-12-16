@@ -126,9 +126,11 @@ void main() {
     output.stop();
   });
 
-  /// Streams [seconds] of chunks of 20 ms to [device], queued a second ahead and filled every 10 ms as the app does, and returns the left samples from the first chunk on.
-  List<int> stream(FakeDevice device, int seconds) {
+  /// Streams [seconds] of chunks of 20 ms to [device], queued a second ahead and filled every 10 ms as the app does, and returns the left samples from the first chunk on. The first chunk is due 200 ms after the output starts, plus at least [gapMicros] of real time.
+  List<int> stream(FakeDevice device, int seconds, {int gapMicros = 0}) {
     final output = ScheduledPcmOutput(device)..start(format);
+    final gap = Stopwatch()..start();
+    while (gap.elapsedMicroseconds < gapMicros) {}
     final base = monotonicMicros() + 200000;
     var sent = 0;
     for (var t = 0; t < seconds * 100; t++) {
@@ -167,6 +169,21 @@ void main() {
     // The first chunk is placed by one callback, before the average exists; pulling that placement in takes single frames, in the first two seconds only.
     expect(found.every((b) => b.$2 == 0 || b.$2 == 2), isTrue);
     expect(found.where((b) => b.$1 > 48000 * 2), isEmpty);
+  });
+
+  test('a first chunk placed by one callback is brought in within two '
+      'seconds', () {
+    // These gaps leave the first chunk too little time to wait for the average, so one callback, late by up to 3 ms, places it.
+    for (final gap in [22000, 26000, 30000, 114000, 118000]) {
+      final random = Random(1);
+      final device = FakeDevice(
+        48000,
+        late: () =>
+            random.nextInt(30) == 0 ? 10000000 : random.nextInt(3000000),
+      );
+      final found = breaks(stream(device, 10, gapMicros: gap));
+      expect(found.where((b) => b.$1 > 48000 * 2), isEmpty, reason: 'gap $gap');
+    }
   });
 
   test('a device that plays slightly fast is held in time by single repeated '

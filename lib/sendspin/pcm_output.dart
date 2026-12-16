@@ -75,7 +75,7 @@ class DeviceClock {
 
 /// Plays Sendspin audio on a [PcmDevice] at the times the server asks for (spec: player v1, "Playback Synchronization").
 ///
-/// [DeviceClock] gives the time at which the next written frame will play. Each chunk is written so its first frame lands at its timestamp. An error under [_startCorrectingNs] is left alone; above it one frame is dropped or repeated every [_slowIntervalMs] (every [_fastIntervalMs] above [_fastNs]) until the error falls under [_stopCorrectingNs], a change of rate of 0.02 % to 0.2 % that nobody hears. Only a start, an underrun or an error above [_snapNs] jumps, with silence or skipped frames, and when the chunk is not due for [_waitForClockNs] the jump waits, with silence, for the clock's average.
+/// [DeviceClock] gives the time at which the next written frame will play. Each chunk is written so its first frame lands at its timestamp. An error under [_startCorrectingNs] is left alone; above it one frame is dropped or repeated every [_slowIntervalMs] (every [_fastIntervalMs] above [_fastNs]) until the error falls under [_stopCorrectingNs], a change of rate of 0.02 % to 0.2 % that nobody hears. Only a start, an underrun or an error above [_snapNs] jumps, with silence or skipped frames, and when the chunk is not due for [_waitForClockNs] the jump waits, with silence, for the clock's average. A jump that could not wait lands by one callback, which may run a few milliseconds late, so it is corrected every [_fastIntervalMs] until the error falls under [_stopCorrectingNs].
 class ScheduledPcmOutput implements SendspinAudioOutput {
   ScheduledPcmOutput(
     this.device, {
@@ -106,6 +106,9 @@ class ScheduledPcmOutput implements SendspinAudioOutput {
   DeviceClock? _clock;
   bool _resync = true;
   bool _correcting = false;
+
+  /// Whether the last jump landed by one callback, before the clock had its average, and the error it left is not yet mended.
+  bool _placedByCallback = false;
 
   /// Frames written since the last dropped or repeated frame.
   int _sinceCorrection = 0;
@@ -225,6 +228,7 @@ class ScheduledPcmOutput implements SendspinAudioOutput {
         }
         _resync = false;
         _correcting = false;
+        _placedByCallback = clock.phaseNs == null;
         if (errorFrames > 0) {
           // Early: wait with silence.
           device.write(Int16List(min(errorFrames, rate) * channels));
@@ -243,8 +247,9 @@ class ScheduledPcmOutput implements SendspinAudioOutput {
           _correcting = true;
         } else if (errorNs.abs() < _stopCorrectingNs) {
           _correcting = false;
+          if (clock.phaseNs != null) _placedByCallback = false;
         }
-        final intervalMs = errorNs.abs() > _fastNs
+        final intervalMs = errorNs.abs() > _fastNs || _placedByCallback
             ? _fastIntervalMs
             : _slowIntervalMs;
         // Until the clock has its average, a single callback is too rough to correct by.
