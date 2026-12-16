@@ -1,0 +1,2 @@
+- The speakers of a fixed group show only under the group
+- The Sendspin speaker starts in time
