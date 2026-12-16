@@ -275,7 +275,8 @@
   "musicAssistantCanPlayPhone": "Music Assistant can play on this phone in sync with your other speakers, over Sendspin.",
   "speakerName": "Speaker name",
   "pairingToken": "Pairing token",
-  "pasteIntoSettingsNamePlayer": "Paste it into the settings of the \"{name}\" player in Music Assistant, under Setup, for a secure connection.",
+  "advanced": "Advanced",
+  "pasteIntoSettingsNamePlayer": "Not needed to play. Paste it into the settings of the \"{name}\" player in Music Assistant, under Setup, to pair the phone with that server.",
   "@pasteIntoSettingsNamePlayer": {
     "placeholders": {
       "name": {

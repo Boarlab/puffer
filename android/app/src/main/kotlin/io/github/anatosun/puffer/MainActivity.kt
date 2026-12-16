@@ -5,6 +5,7 @@ import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.os.Build
+import android.provider.Settings
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -12,12 +13,20 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : AudioServiceActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        // Asked once each time the signal path opens; nothing listens for changes of route.
+        // "current" is asked once each time the signal path opens; nothing listens for changes of route. "deviceName" is asked once when the speaker starts.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "puffer/audio_output")
             .setMethodCallHandler { call, result ->
-                if (call.method == "current") result.success(currentOutput()) else result.notImplemented()
+                when (call.method) {
+                    "current" -> result.success(currentOutput())
+                    "deviceName" -> result.success(deviceName())
+                    else -> result.notImplemented()
+                }
             }
     }
+
+    /** The name the person gave the phone in the system settings (About phone → Device name), or its model when the system has none. */
+    private fun deviceName(): String =
+        Settings.Global.getString(contentResolver, "device_name")?.takeIf { it.isNotBlank() } ?: Build.MODEL
 
     /** The device media plays through: the one the system routes media to, from Android 13, and before it the likeliest of the connected outputs, Bluetooth before USB before wired before the speaker. The name is the product name of the device; the speaker's would be that of the phone, so it has none. */
     private fun currentOutput(): Map<String, Any?>? {

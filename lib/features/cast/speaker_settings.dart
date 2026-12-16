@@ -39,7 +39,7 @@ class SpeakerSettings extends ConsumerWidget {
                 initial: name,
               );
               if (value != null) {
-                await ref.read(sendspinNameProvider.notifier).set(value);
+                await ref.read(sendspinCustomNameProvider.notifier).set(value);
               }
             },
           ),
@@ -64,18 +64,23 @@ class SpeakerSettings extends ConsumerWidget {
             ),
           ),
           if (token != null)
-            ListTile(
-              leading: const Icon(Icons.key_outlined),
-              title: Text(l10n.pairingToken),
-              subtitle: Text(l10n.pasteIntoSettingsNamePlayer(name)),
-              trailing: IconButton(
-                tooltip: l10n.copyPairingToken,
-                icon: const Icon(Icons.copy),
-                onPressed: () async {
-                  await Clipboard.setData(ClipboardData(text: token));
-                  showMessage(l10n.pairingTokenCopied);
-                },
-              ),
+            ExpansionTile(
+              title: Text(l10n.advanced),
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.key_outlined),
+                  title: Text(l10n.pairingToken),
+                  subtitle: Text(l10n.pasteIntoSettingsNamePlayer(name)),
+                  trailing: IconButton(
+                    tooltip: l10n.copyPairingToken,
+                    icon: const Icon(Icons.copy),
+                    onPressed: () async {
+                      await Clipboard.setData(ClipboardData(text: token));
+                      showMessage(l10n.pairingTokenCopied);
+                    },
+                  ),
+                ),
+              ],
             ),
         ],
       ],

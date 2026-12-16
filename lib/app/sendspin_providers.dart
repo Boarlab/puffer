@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/device_name.dart';
 import '../sendspin/noise.dart';
 import '../sendspin/pairing.dart';
 import '../sendspin/sendspin_service.dart';
@@ -16,26 +17,41 @@ final sendspinEnabledProvider = NotifierProvider<BoolSettingNotifier, bool>(
   () => BoolSettingNotifier('sendspin.enabled', false),
 );
 
-class SendspinNameNotifier extends Notifier<String> {
+/// The speaker name a person picked, or null for the default.
+class SendspinNameNotifier extends Notifier<String?> {
   @override
-  String build() =>
-      ref.read(sharedPreferencesProvider).getString('sendspin.name') ??
-      'Puffer';
+  String? build() =>
+      ref.read(sharedPreferencesProvider).getString('sendspin.name');
 
+  /// Keeps [name]; an empty name goes back to the default.
   Future<void> set(String name) async {
+    final prefs = ref.read(sharedPreferencesProvider);
     // The specification caps names at 64 bytes of UTF-8.
     final trimmed = name.trim().characters.take(40).toString();
-    if (trimmed.isEmpty) return;
+    if (trimmed.isEmpty) {
+      state = null;
+      await prefs.remove('sendspin.name');
+      return;
+    }
     state = trimmed;
-    await ref
-        .read(sharedPreferencesProvider)
-        .setString('sendspin.name', trimmed);
+    await prefs.setString('sendspin.name', trimmed);
   }
 }
 
-/// The name Music Assistant shows for this speaker.
-final sendspinNameProvider = NotifierProvider<SendspinNameNotifier, String>(
-  SendspinNameNotifier.new,
+final sendspinCustomNameProvider =
+    NotifierProvider<SendspinNameNotifier, String?>(SendspinNameNotifier.new);
+
+/// "Puffer" and the name of the device, asked of the system once.
+final defaultSpeakerNameProvider = FutureProvider<String>(
+  (ref) async => defaultSpeakerName(await deviceName()),
+);
+
+/// The name Music Assistant shows for this speaker: the one a person picked, else the default.
+final sendspinNameProvider = Provider<String>(
+  (ref) =>
+      ref.watch(sendspinCustomNameProvider) ??
+      ref.watch(defaultSpeakerNameProvider).value ??
+      'Puffer',
 );
 
 const _identityKey = 'sendspin.identity';
@@ -66,7 +82,9 @@ Future<PairingStore> _loadPairing() async {
 /// Runs the speaker while it is switched on. Its identity, a key pair, persists so Music Assistant recognises the phone across restarts.
 final sendspinServiceProvider = FutureProvider<SendspinService?>((ref) async {
   if (!ref.watch(sendspinEnabledProvider)) return null;
-  final name = ref.watch(sendspinNameProvider);
+  final String name =
+      ref.watch(sendspinCustomNameProvider) ??
+      await ref.watch(defaultSpeakerNameProvider.future);
   final stored = await secureStorage.read(key: _identityKey);
   final identity = await SendspinService.identityFrom(stored);
   if (stored == null) {
