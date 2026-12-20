@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797492325000,
+    "timestamp": 1797772410000,
     "version": 20002,
     "name": "Puffer",
     "icon": "icon.png",
@@ -18,13 +18,13 @@
         "Multimedia"
       ],
       "changelog": "https://github.com/Boarlab/puffer/releases",
-      "suggestedVersionCode": "4075",
+      "suggestedVersionCode": "4076",
       "issueTracker": "https://github.com/Boarlab/puffer/issues",
       "license": "GPL-3.0-or-later",
       "sourceCode": "https://github.com/Boarlab/puffer",
-      "added": 1797421851000,
+      "added": 1797492313000,
       "packageName": "io.github.boarlab.puffer",
-      "lastUpdated": 1797492313000,
+      "lastUpdated": 1797772401000,
       "localized": {
         "en-US": {
           "description": "<p>A music player for your own server. Works with any <b>Subsonic</b> or <b>OpenSubsonic</b> compatible server such as Navidrome, Gonic or Airsonic-Advanced.</p>\n\n<p><b>Features</b></p>\n<ul>\n  <li>A full-screen now-playing view coloured by the album artwork</li>\n  <li>Download songs, albums, playlists and artists for offline listening. Downloaded playlists stay in sync automatically</li>\n  <li>Automatic downloads of everything you add to your library, when switched on</li>\n  <li>A downloaded-only view, and an offline mode in which you browse your downloaded library</li>\n  <li>Choose download quality (original or transcoded) and limit downloads to Wi-Fi</li>\n  <li>Play on your speakers through Music Assistant, with synchronized multi-room playback</li>\n  <li>Background playback, lock screen and notification controls</li>\n</ul>\n\n<p>The app connects only to the servers you configure. It has no advertising and no tracking.</p>\n",
@@ -49,6 +49,65 @@
   ],
   "packages": {
     "io.github.boarlab.puffer": [
+      {
+        "added": 1797772401000,
+        "apkName": "puffer-0.1.76-x86_64.apk",
+        "hash": "bd9d47ce603b0869eb7d546a45eeecd09c009724f12bea8653ee6690b2cf6ef7",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "x86_64"
+        ],
+        "packageName": "io.github.boarlab.puffer",
+        "sig": "06566612b5f037896ac4ae7a3cf22440",
+        "signer": "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84",
+        "size": 32237346,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "io.github.boarlab.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 4076,
+        "versionName": "0.1.76"
+      },
       {
         "added": 1797492313000,
         "apkName": "puffer-0.1.75-x86_64.apk",
@@ -109,18 +168,18 @@
         "versionName": "0.1.75"
       },
       {
-        "added": 1797421851000,
-        "apkName": "puffer-0.1.74-x86_64.apk",
-        "hash": "e5cbdcfc3e65b4a9b2a215dee9e627b2257cf20a5430fac2bcc5577e5cc27fce",
+        "added": 1797772400000,
+        "apkName": "puffer-0.1.76-arm64-v8a.apk",
+        "hash": "c5d37fc984fabad97c6c85a66d7bbb501a77a11bcd66ff2dc1ab3f31a3c637f2",
         "hashType": "sha256",
         "minSdkVersion": 24,
         "nativecode": [
-          "x86_64"
+          "arm64-v8a"
         ],
         "packageName": "io.github.boarlab.puffer",
         "sig": "06566612b5f037896ac4ae7a3cf22440",
         "signer": "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84",
-        "size": 32171782,
+        "size": 30867948,
         "targetSdkVersion": 36,
         "uses-permission": [
           [
@@ -164,8 +223,8 @@
             null
           ]
         ],
-        "versionCode": 4074,
-        "versionName": "0.1.74"
+        "versionCode": 2076,
+        "versionName": "0.1.76"
       },
       {
         "added": 1797492313000,
@@ -227,18 +286,18 @@
         "versionName": "0.1.75"
       },
       {
-        "added": 1797421851000,
-        "apkName": "puffer-0.1.74-arm64-v8a.apk",
-        "hash": "13f652305a4d62d6800adc590c8688000867a7f48b4097d44afdcbe1b72edb72",
+        "added": 1797772400000,
+        "apkName": "puffer-0.1.76-armeabi-v7a.apk",
+        "hash": "a39a65a3fd71b5a33fb4cfaa5e9a8e9b9269a2980f7f44b0b31d644c2e0ec66b",
         "hashType": "sha256",
         "minSdkVersion": 24,
         "nativecode": [
-          "arm64-v8a"
+          "armeabi-v7a"
         ],
         "packageName": "io.github.boarlab.puffer",
         "sig": "06566612b5f037896ac4ae7a3cf22440",
         "signer": "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84",
-        "size": 30802384,
+        "size": 29362184,
         "targetSdkVersion": 36,
         "uses-permission": [
           [
@@ -282,8 +341,8 @@
             null
           ]
         ],
-        "versionCode": 2074,
-        "versionName": "0.1.74"
+        "versionCode": 1076,
+        "versionName": "0.1.76"
       },
       {
         "added": 1797492313000,
@@ -343,65 +402,6 @@
         ],
         "versionCode": 1075,
         "versionName": "0.1.75"
-      },
-      {
-        "added": 1797421851000,
-        "apkName": "puffer-0.1.74-armeabi-v7a.apk",
-        "hash": "422fad601cb6cca3c0f13b3c36f0bae1d165cef6b7aa5d234b44d2d68df159e7",
-        "hashType": "sha256",
-        "minSdkVersion": 24,
-        "nativecode": [
-          "armeabi-v7a"
-        ],
-        "packageName": "io.github.boarlab.puffer",
-        "sig": "06566612b5f037896ac4ae7a3cf22440",
-        "signer": "35918397ede0288f734748323d75add1a98b46321853c2503032a6120e4d8d84",
-        "size": 29296620,
-        "targetSdkVersion": 36,
-        "uses-permission": [
-          [
-            "android.permission.INTERNET",
-            null
-          ],
-          [
-            "android.permission.ACCESS_NETWORK_STATE",
-            null
-          ],
-          [
-            "android.permission.CHANGE_WIFI_MULTICAST_STATE",
-            null
-          ],
-          [
-            "android.permission.WAKE_LOCK",
-            null
-          ],
-          [
-            "android.permission.FOREGROUND_SERVICE",
-            null
-          ],
-          [
-            "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
-            null
-          ],
-          [
-            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
-            null
-          ],
-          [
-            "android.permission.POST_NOTIFICATIONS",
-            null
-          ],
-          [
-            "android.permission.RECEIVE_BOOT_COMPLETED",
-            null
-          ],
-          [
-            "io.github.boarlab.puffer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-            null
-          ]
-        ],
-        "versionCode": 1074,
-        "versionName": "0.1.74"
       }
     ]
   }
