@@ -442,7 +442,8 @@ class _OutputSheet extends ConsumerWidget {
           shrinkWrap: true,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 8, 8),
+              // 18 on the right, the margin and padding of a row (12 + 6), so the disconnect button lines up with the chain buttons of the rows.
+              padding: const EdgeInsets.fromLTRB(16, 0, 18, 8),
               child: Row(
                 children: [
                   Expanded(
