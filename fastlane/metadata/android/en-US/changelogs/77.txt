@@ -1,0 +1,3 @@
+- Music Assistant sets the system volume on macOS, Windows and Linux too
+- Songs from your library on this device come straight from the server, also after Music Assistant music
+- The signal path shows for Music Assistant music, with an icon for each step
