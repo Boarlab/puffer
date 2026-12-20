@@ -213,7 +213,7 @@ class _Connected extends ConsumerWidget {
               _ => Icons.error_outline,
             },
             color: status == MaConnectionStatus.connected
-                ? Colors.greenAccent
+                ? Theme.of(context).colorScheme.primary
                 : Colors.orangeAccent,
           ),
           title: Text(credentials.baseUrl.toString()),

@@ -57,7 +57,9 @@ class SpeakerSettings extends ConsumerWidget {
           ListTile(
             leading: Icon(
               status.connected ? Icons.check_circle : Icons.wifi_tethering,
-              color: status.connected ? Colors.green : null,
+              color: status.connected
+                  ? Theme.of(context).colorScheme.primary
+                  : null,
             ),
             title: Text(
               status.connected
