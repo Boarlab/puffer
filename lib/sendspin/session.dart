@@ -731,13 +731,15 @@ class SendspinSession {
         }
       }
       if (best != null) filter.addExchange(best.$1, best.$2, best.$3, best.$4);
-      if (!_available && filter.converged) {
+      // Two measurements place the audio within half a round trip, a millisecond on a local network and tens of them over a VPN or a proxy. Waiting for a millisecond there would keep the speaker silent for minutes; the output corrects the rest while it plays (spec: the initial state needs a count of 1).
+      if (!_available && filter.count >= 2) {
         _available = true;
         await _sendState();
       }
       if (_closed) return;
       _syncTimer = Timer(
-        Duration(seconds: _available ? 8 : 2),
+        // Bursts come often until the offset is known to a millisecond, or until thirty of them show that the path does not allow it.
+        Duration(seconds: filter.converged || filter.count >= 30 ? 8 : 2),
         () => unawaited(burst()),
       );
     }

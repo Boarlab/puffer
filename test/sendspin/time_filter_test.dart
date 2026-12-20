@@ -41,4 +41,17 @@ void main() {
     }
     expect(filter.drift, closeTo(50e-6, 5e-6));
   });
+
+  test('over a 40 ms round trip, as through a VPN and a proxy, a millisecond takes far longer than playback may wait', () {
+    final f = TimeFilter();
+    // One exchange per burst, every 2 s, each with a round trip of 40 ms and the server clock 5 s ahead.
+    for (var i = 0; i < 30; i++) {
+      final t1 = i * 2000000;
+      f.addExchange(t1, t1 + 5000000 + 20000, t1 + 5000000 + 20000, t1 + 40000);
+    }
+    expect(f.count, 30);
+    expect(f.converged, isFalse);
+    // Yet the offset itself is right, to well under the 20 ms each exchange allows.
+    expect(f.offset, closeTo(5000000, 1000));
+  });
 }
