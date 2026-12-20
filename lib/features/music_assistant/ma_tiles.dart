@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/app_player_providers.dart';
 import '../../app/playback_providers.dart';
 import '../../data/music_assistant/ma_models.dart';
 import '../../l10n/l10n.dart';
@@ -14,7 +15,7 @@ import '../now_playing/now_playing_below.dart';
 String maItemPath(String uri) =>
     Uri(path: '/ma-item', queryParameters: {'uri': uri}).toString();
 
-/// Plays [uri] on the Music Assistant player the app plays on, as [MusicAssistantPlaybackController.playUri] does. Playing on this device, the app plays it on the phone as a speaker of Music Assistant ([ownMaPlayerProvider]), and without that speaker it cannot play it, and says so.
+/// Plays [uri] on the Music Assistant player the app plays on, as [MusicAssistantPlaybackController.playUri] does. Playing on this device, the app plays it on the phone as a speaker of Music Assistant ([ownMaPlayerProvider]), or else on the player of the app ([AppPlayerStarter]); when neither comes up, it says so.
 Future<void> playOnMusicAssistant(
   WidgetRef ref,
   String uri, {
@@ -25,7 +26,12 @@ Future<void> playOnMusicAssistant(
   try {
     var controller = ref.read(playbackControllerProvider);
     if (controller is! MusicAssistantPlaybackController) {
-      final own = ref.read(ownMaPlayerProvider);
+      // The phone as a speaker, when Music Assistant lists it, or else the player of the app, which connects for this.
+      final own =
+          ref.read(ownMaPlayerProvider) ??
+          (ref.read(maClientProvider) == null
+              ? null
+              : await ref.read(appPlayerStarterProvider).start());
       if (own == null) {
         showMessage(l10n.pickMusicAssistantPlayer);
         return;

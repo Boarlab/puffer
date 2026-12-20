@@ -9,13 +9,9 @@ import '../../l10n/l10n.dart';
 import '../../ui/widgets/tiles.dart';
 import 'ma_tiles.dart';
 
-/// Whether the search can also ask Music Assistant: the app is online and plays on one of its players, or on this device while Music Assistant lists the phone as a speaker.
+/// Whether the search can also ask Music Assistant: the app is signed in to it and online. On this device, its results play on the phone as a speaker or as the player of the app.
 final maSearchAvailableProvider = Provider.autoDispose<bool>(
-  (ref) =>
-      (ref.watch(outputProvider) != null ||
-          ref.watch(ownMaPlayerProvider) != null) &&
-      ref.watch(maClientProvider) != null &&
-      !ref.watch(isOfflineProvider),
+  (ref) => ref.watch(maClientProvider) != null && !ref.watch(isOfflineProvider),
 );
 
 /// The query a person asked Music Assistant about. Its results show while the field holds that query, so each new query waits for the button again, and nothing goes to Music Assistant unasked.

@@ -50,6 +50,7 @@ import 'playback_providers.dart';
 import 'providers.dart';
 import 'shortcuts.dart';
 import 'sidebar.dart';
+import 'app_player_providers.dart';
 import 'sendspin_providers.dart';
 import 'setup.dart';
 
@@ -229,6 +230,8 @@ class App extends ConsumerWidget {
     ref.watch(queuePersistenceProvider);
     ref.watch(sendspinServiceProvider);
     ref.watch(followSpeakerProvider);
+    ref.watch(appPlayerConnectionProvider);
+    ref.watch(appPlayerReleaseProvider);
     ref.watch(maRestProvider);
     ref.watch(maEagerReconnectProvider);
     ref.watch(maResyncProvider);

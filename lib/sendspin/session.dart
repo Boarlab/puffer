@@ -126,7 +126,11 @@ class SendspinConfig {
     this.softwareVersion = '',
     this.unpairedAccess = true,
     this.systemVolume,
+    this.productName = 'Puffer',
   });
+
+  /// The product name in `client/hello`. Music Assistant takes a client named "Mobile Application" for the player of an app, which belongs to the API connections of that app and needs no setup.
+  final String productName;
 
   /// The volume of the device, which Music Assistant sets in place of scaling the samples; null where the app cannot set it.
   final SystemVolume? systemVolume;
@@ -159,9 +163,13 @@ class SendspinSession {
     this.output, {
     this.onStatus,
     this.onActivated,
+    this._incoming,
   });
 
   final WebSocket _socket;
+
+  /// The messages of [_socket], when something read the first of them before the session: the reply of the Music Assistant webserver to its sign-in.
+  final Stream<Object?>? _incoming;
   final SendspinConfig config;
   final SendspinAudioOutput output;
   final void Function(SendspinStatus status)? onStatus;
@@ -217,7 +225,7 @@ class SendspinSession {
 
   /// Runs the session until the socket closes.
   Future<void> run() async {
-    final incoming = _socket.listen(
+    final incoming = (_incoming ?? _socket).listen(
       (m) {
         _pending.add(m is String ? m : Uint8List.fromList(m as List<int>));
         final arrival = monotonicMicros();
@@ -491,7 +499,7 @@ class SendspinSession {
         await send('client/hello', {
           'name': config.name,
           'device_info': {
-            'product_name': 'Puffer',
+            'product_name': config.productName,
             'manufacturer': 'Puffer',
             'software_version': config.softwareVersion,
           },

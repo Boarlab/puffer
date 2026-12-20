@@ -19,6 +19,7 @@ import '../playback/playback_reporter.dart';
 import '../playback/scrobble_queue.dart';
 import '../ui/messages.dart';
 import 'providers.dart';
+import 'app_player_providers.dart';
 import 'sendspin_providers.dart';
 
 export '../playback/audio_format.dart' show PlayingSource;
@@ -507,12 +508,15 @@ final maAllPlayersProvider = StreamProvider<List<MaPlayer>>((ref) async* {
   yield* client.playersStream.map((p) => p.values.toList());
 });
 
-/// The players that stand for this phone as a speaker: its own Sendspin player, which Music Assistant names by the client id, and any player that plays through it. The Play on sheet shows them as "This device".
+/// The players that stand for this phone as a speaker: its own Sendspin player, which Music Assistant names by the client id, any player that plays through it, and the player of the app. The Play on sheet shows them as "This device".
 final ownPlayerIdsProvider = Provider<Set<String>>((ref) {
   final own = ref.watch(ownSpeakerIdProvider);
-  if (own == null) return const {};
+  // The player of the app plays on this phone too, through the webserver of Music Assistant.
+  final app = ref.watch(appPlayerIdProvider);
+  if (own == null) return {?app};
   return {
     own,
+    ?app,
     for (final p in ref.watch(maAllPlayersProvider).value ?? const <MaPlayer>[])
       if (p.isBackedBy(own)) p.id,
   };
