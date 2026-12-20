@@ -52,8 +52,12 @@ class SendspinWebserverConnection {
     while (!_closed) {
       try {
         await _runOnce();
-      } on Object {
-        // A refused sign-in or a lost network ends this attempt; the next one comes after the delay.
+      } on Object catch (e) {
+        // A refused sign-in or a lost network ends this attempt; the next one comes after the delay. The reason shows meanwhile.
+        final problem = e is WebSocketException
+            ? await _refusal(endpoint(baseUrl))
+            : _describe(e);
+        if (!_closed) onStatus?.call(SendspinStatus(problem: problem));
       }
       if (_closed) return;
       _wait = Completer();
@@ -73,14 +77,27 @@ class SendspinWebserverConnection {
     socket.pingInterval = const Duration(seconds: 10);
     final messages = socket.asBroadcastStream();
     socket.add(jsonEncode({'type': 'auth', 'token': token}));
-    final reply = await messages.first.timeout(const Duration(seconds: 10));
+    final Object? reply;
+    try {
+      reply = await messages.first.timeout(const Duration(seconds: 10));
+    } on StateError {
+      // Music Assistant closes the socket with its reason, such as "Invalid or expired token".
+      throw SendspinProtocolException(_closeOf(socket));
+    }
     if (reply is! String || (jsonDecode(reply) as Map)['type'] != 'auth_ok') {
       await socket.close();
-      throw const SendspinProtocolException(
-        'Music Assistant refused the sign-in',
+      throw SendspinProtocolException(
+        'unexpected reply to the sign-in: $reply',
       );
     }
-    final session = SendspinSession(socket, config, output, incoming: messages);
+    final session = SendspinSession(
+      socket,
+      config,
+      output,
+      incoming: messages,
+      // Connected, paired, the group and what plays: the speaker settings show it.
+      onStatus: onStatus,
+    );
     _session = session;
     // Records backing an open paired connection are never evicted.
     config.pairing.inUse = () => {
@@ -90,8 +107,9 @@ class SendspinWebserverConnection {
       await session.run();
     } finally {
       _session = null;
-      onStatus?.call(const SendspinStatus());
     }
+    // A session that never connected failed in the handshake; one that did was dropped. Either way the close says what it can.
+    throw SendspinProtocolException(_closeOf(socket));
   }
 
   Future<void> close() async {
@@ -100,3 +118,38 @@ class SendspinWebserverConnection {
     await _session?.close();
   }
 }
+
+/// The close of [socket], with the code and reason the other side gave.
+String _closeOf(WebSocket socket) => [
+  'connection closed',
+  if (socket.closeCode case final code?) '($code)',
+  if (socket.closeReason case final reason? when reason.isNotEmpty) reason,
+].join(' ');
+
+/// Why the webserver refused to upgrade [uri] to a WebSocket: Dart does not say, so a plain request asks for the HTTP status, such as a 404 from a proxy that does not forward `/sendspin`.
+Future<String> _refusal(Uri uri) async {
+  final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+  try {
+    final request = await client.getUrl(
+      uri.replace(scheme: uri.scheme == 'wss' ? 'https' : 'http'),
+    );
+    final response = await request.close().timeout(const Duration(seconds: 10));
+    await response.drain<void>();
+    return 'HTTP ${response.statusCode} at ${uri.path}';
+  } on Object catch (e) {
+    return _describe(e);
+  } finally {
+    client.close(force: true);
+  }
+}
+
+String _describe(Object e) => switch (e) {
+  SendspinProtocolException(:final message) => message,
+  WebSocketException(:final message) => message,
+  TimeoutException() => 'no answer from Music Assistant',
+  SocketException(:final message, :final osError) => [
+    message,
+    ?osError?.message,
+  ].join(': '),
+  _ => '$e',
+};

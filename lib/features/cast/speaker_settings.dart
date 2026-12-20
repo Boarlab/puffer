@@ -67,7 +67,10 @@ class SpeakerSettings extends ConsumerWidget {
             subtitle: Text(
               !status.connected
                   // Connecting out, the address it connects to; otherwise Music Assistant has to find the phone.
-                  ? outbound?.baseUrl.host ?? l10n.musicAssistantFindsPhoneLocal
+                  ? [
+                      ?outbound?.baseUrl.host,
+                      ?status.problem,
+                    ].join(' · ').ifEmpty(l10n.musicAssistantFindsPhoneLocal)
                   : setup != null
                   ? l10n.speakerNeedsSetup
                   : [

@@ -67,7 +67,11 @@ class SendspinStatus {
     this.connected = false,
     this.paired = false,
     this.format,
+    this.problem,
   });
+
+  /// Why the last attempt to connect failed, as the network or Music Assistant put it, while not connected.
+  final String? problem;
 
   /// The format of the stream that plays, between `stream/start` and `stream/end`.
   final AudioFormat? format;

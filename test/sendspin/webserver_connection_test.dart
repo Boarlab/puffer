@@ -44,7 +44,7 @@ Future<(HttpServer, Stream<Object?>)> webserver({required bool accept}) async {
           signedIn = true;
           socket.add('{"type": "auth_ok"}');
         } else {
-          socket.close();
+          socket.close(4001, 'Invalid or expired token');
         }
         return;
       }
@@ -113,4 +113,53 @@ void main() {
     expect(await attempts.timeout(const Duration(seconds: 5)), hasLength(2));
     await player.close();
   });
+
+  test('a refused sign-in shows the reason Music Assistant gave', () async {
+    final (server, _) = await webserver(accept: false);
+    addTearDown(() => server.close(force: true));
+    final problem = Completer<String>();
+    final player = SendspinWebserverConnection(
+      baseUrl: Uri.parse('http://127.0.0.1:${server.port}'),
+      token: 'WRONG',
+      config: await config(),
+      output: SilentOutput(),
+      onStatus: (s) {
+        if (s.problem case final p? when !problem.isCompleted) {
+          problem.complete(p);
+        }
+      },
+    );
+    unawaited(player.run());
+    expect(
+      await problem.future.timeout(const Duration(seconds: 5)),
+      'connection closed (4001) Invalid or expired token',
+    );
+    await player.close();
+  });
+
+  test(
+    'a proxy that does not forward the route shows its HTTP status',
+    () async {
+      final (server, _) = await webserver(accept: true);
+      addTearDown(() => server.close(force: true));
+      final problem = Completer<String>();
+      final player = SendspinWebserverConnection(
+        baseUrl: Uri.parse('http://127.0.0.1:${server.port}/elsewhere'),
+        token: 'TOKEN',
+        config: await config(),
+        output: SilentOutput(),
+        onStatus: (s) {
+          if (s.problem case final p? when !problem.isCompleted) {
+            problem.complete(p);
+          }
+        },
+      );
+      unawaited(player.run());
+      expect(
+        await problem.future.timeout(const Duration(seconds: 5)),
+        contains('404'),
+      );
+      await player.close();
+    },
+  );
 }
