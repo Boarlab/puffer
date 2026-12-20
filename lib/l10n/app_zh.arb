@@ -627,5 +627,10 @@
   "playedToEnd": "已听完",
   "timeLeft": "剩余 {time}",
   "minutes": "{count, plural, =1{1 分钟} other{{count} 分钟}}",
-  "resume": "继续播放"
+  "resume": "继续播放",
+  "speakerNeedsSetup": "Music Assistant 尚未接受此扬声器",
+  "speakerReady": "可以播放",
+  "pairWithMusicAssistant": "与 Music Assistant 配对",
+  "speakerPairedMusicAssistant": "已与 Music Assistant 配对",
+  "speakerSetUpInMusicAssistant": "要进行设置，请在 Music Assistant 中打开“设置 → 播放器 → {name}”。"
 }

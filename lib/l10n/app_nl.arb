@@ -627,5 +627,10 @@
   "playedToEnd": "Beluisterd",
   "timeLeft": "Nog {time}",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Hervatten"
+  "resume": "Hervatten",
+  "speakerNeedsSetup": "Music Assistant heeft deze speaker nog niet geaccepteerd",
+  "speakerReady": "Klaar om af te spelen",
+  "pairWithMusicAssistant": "Koppelen met Music Assistant",
+  "speakerPairedMusicAssistant": "Gekoppeld met Music Assistant",
+  "speakerSetUpInMusicAssistant": "Open in Music Assistant Instellingen → Spelers → {name} om hem in te stellen."
 }

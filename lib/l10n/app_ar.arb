@@ -627,5 +627,10 @@
   "playedToEnd": "تم الاستماع",
   "timeLeft": "متبقٍ {time}",
   "minutes": "{count, plural, =1{دقيقة واحدة} other{{count} دقيقة}}",
-  "resume": "استئناف"
+  "resume": "استئناف",
+  "speakerNeedsSetup": "لم يقبل Music Assistant هذا المكبّر بعد",
+  "speakerReady": "جاهز للتشغيل",
+  "pairWithMusicAssistant": "الإقران مع Music Assistant",
+  "speakerPairedMusicAssistant": "تم الإقران مع Music Assistant",
+  "speakerSetUpInMusicAssistant": "لإعداده، افتح الإعدادات ← المشغّلات ← {name} في Music Assistant."
 }

@@ -627,5 +627,10 @@
   "playedToEnd": "Odsłuchane",
   "timeLeft": "Zostało {time}",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Wznów"
+  "resume": "Wznów",
+  "speakerNeedsSetup": "Music Assistant nie zaakceptował jeszcze tego głośnika",
+  "speakerReady": "Gotowy do odtwarzania",
+  "pairWithMusicAssistant": "Sparuj z Music Assistant",
+  "speakerPairedMusicAssistant": "Sparowano z Music Assistant",
+  "speakerSetUpInMusicAssistant": "Aby go skonfigurować, otwórz w Music Assistant Ustawienia → Odtwarzacze → {name}."
 }

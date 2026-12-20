@@ -627,5 +627,10 @@
   "playedToEnd": "Meghallgatva",
   "timeLeft": "Még {time}",
   "minutes": "{count, plural, =1{1 perc} other{{count} perc}}",
-  "resume": "Folytatás"
+  "resume": "Folytatás",
+  "speakerNeedsSetup": "A Music Assistant még nem fogadta el ezt a hangszórót",
+  "speakerReady": "Lejátszásra kész",
+  "pairWithMusicAssistant": "Párosítás a Music Assistanttel",
+  "speakerPairedMusicAssistant": "Párosítva a Music Assistanttel",
+  "speakerSetUpInMusicAssistant": "A beállításhoz nyisd meg a Music Assistantben a Beállítások → Lejátszók → {name} menüt."
 }

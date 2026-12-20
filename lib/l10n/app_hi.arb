@@ -627,5 +627,10 @@
   "playedToEnd": "सुना गया",
   "timeLeft": "{time} बाकी",
   "minutes": "{count, plural, =1{1 मिनट} other{{count} मिनट}}",
-  "resume": "फिर से शुरू करें"
+  "resume": "फिर से शुरू करें",
+  "speakerNeedsSetup": "Music Assistant ने अभी तक इस स्पीकर को स्वीकार नहीं किया है",
+  "speakerReady": "चलाने के लिए तैयार",
+  "pairWithMusicAssistant": "Music Assistant के साथ पेयर करें",
+  "speakerPairedMusicAssistant": "Music Assistant के साथ पेयर किया गया",
+  "speakerSetUpInMusicAssistant": "इसे सेट अप करने के लिए Music Assistant में सेटिंग्स → प्लेयर → {name} खोलें।"
 }

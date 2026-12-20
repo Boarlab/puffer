@@ -627,5 +627,10 @@
   "playedToEnd": "Ouvido",
   "timeLeft": "Faltam {time}",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Retomar"
+  "resume": "Retomar",
+  "speakerNeedsSetup": "O Music Assistant ainda não aceitou esta coluna",
+  "speakerReady": "Pronta para reproduzir",
+  "pairWithMusicAssistant": "Emparelhar com o Music Assistant",
+  "speakerPairedMusicAssistant": "Emparelhada com o Music Assistant",
+  "speakerSetUpInMusicAssistant": "Para a configurar, abra Definições → Leitores → {name} no Music Assistant."
 }

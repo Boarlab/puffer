@@ -528,6 +528,16 @@ final ownMaPlayerProvider = Provider<MaPlayer?>((ref) {
   return null;
 });
 
+/// The Music Assistant player of this phone as a speaker that waits to be set up, or null when there is none. Music Assistant sends such a speaker no audio.
+final ownPlayerNeedingSetupProvider = Provider<MaPlayer?>((ref) {
+  final ids = ref.watch(ownPlayerIdsProvider);
+  if (ids.isEmpty) return null;
+  for (final p in ref.watch(maAllPlayersProvider).value ?? const <MaPlayer>[]) {
+    if (ids.contains(p.id) && p.needsSetup) return p;
+  }
+  return null;
+});
+
 /// The Music Assistant player whose queue plays on this phone as a speaker: the leader of the group the phone follows, or the phone itself. Null while the speaker is off or Music Assistant does not list it.
 final speakerSourceProvider = Provider<String?>((ref) {
   final ids = ref.watch(ownPlayerIdsProvider);

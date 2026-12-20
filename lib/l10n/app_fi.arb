@@ -627,5 +627,10 @@
   "playedToEnd": "Kuunneltu",
   "timeLeft": "{time} jäljellä",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Jatka"
+  "resume": "Jatka",
+  "speakerNeedsSetup": "Music Assistant ei ole vielä hyväksynyt tätä kaiutinta",
+  "speakerReady": "Valmis toistoon",
+  "pairWithMusicAssistant": "Muodosta pari Music Assistantin kanssa",
+  "speakerPairedMusicAssistant": "Pari muodostettu Music Assistantin kanssa",
+  "speakerSetUpInMusicAssistant": "Määritä se avaamalla Music Assistantissa Asetukset → Soittimet → {name}."
 }

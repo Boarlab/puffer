@@ -627,5 +627,10 @@
   "playedToEnd": "Gehört",
   "timeLeft": "Noch {time}",
   "minutes": "{count, plural, =1{1 Min.} other{{count} Min.}}",
-  "resume": "Fortsetzen"
+  "resume": "Fortsetzen",
+  "speakerNeedsSetup": "Music Assistant hat diesen Lautsprecher noch nicht angenommen",
+  "speakerReady": "Bereit zum Abspielen",
+  "pairWithMusicAssistant": "Mit Music Assistant koppeln",
+  "speakerPairedMusicAssistant": "Mit Music Assistant gekoppelt",
+  "speakerSetUpInMusicAssistant": "Öffne in Music Assistant Einstellungen → Player → {name}, um ihn einzurichten."
 }

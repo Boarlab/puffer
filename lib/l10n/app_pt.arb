@@ -627,5 +627,10 @@
   "playedToEnd": "Ouvido",
   "timeLeft": "Faltam {time}",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Retomar"
+  "resume": "Retomar",
+  "speakerNeedsSetup": "O Music Assistant ainda não aceitou este alto-falante",
+  "speakerReady": "Pronto para tocar",
+  "pairWithMusicAssistant": "Parear com o Music Assistant",
+  "speakerPairedMusicAssistant": "Pareado com o Music Assistant",
+  "speakerSetUpInMusicAssistant": "Para configurá-lo, abra Configurações → Players → {name} no Music Assistant."
 }

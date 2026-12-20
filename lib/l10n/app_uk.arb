@@ -627,5 +627,10 @@
   "playedToEnd": "Прослухано",
   "timeLeft": "Залишилося {time}",
   "minutes": "{count, plural, =1{1 хв} other{{count} хв}}",
-  "resume": "Продовжити"
+  "resume": "Продовжити",
+  "speakerNeedsSetup": "Music Assistant ще не прийняв цей динамік",
+  "speakerReady": "Готовий до відтворення",
+  "pairWithMusicAssistant": "Під’єднати до Music Assistant",
+  "speakerPairedMusicAssistant": "Під’єднано до Music Assistant",
+  "speakerSetUpInMusicAssistant": "Щоб налаштувати його, відкрийте в Music Assistant Налаштування → Плеєри → {name}."
 }

@@ -627,5 +627,10 @@
   "playedToEnd": "Ascultat",
   "timeLeft": "Au rămas {time}",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Reia"
+  "resume": "Reia",
+  "speakerNeedsSetup": "Music Assistant nu a acceptat încă acest difuzor",
+  "speakerReady": "Gata de redare",
+  "pairWithMusicAssistant": "Asociază cu Music Assistant",
+  "speakerPairedMusicAssistant": "Asociat cu Music Assistant",
+  "speakerSetUpInMusicAssistant": "Pentru a-l configura, deschide Setări → Playere → {name} în Music Assistant."
 }

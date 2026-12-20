@@ -627,5 +627,10 @@
   "playedToEnd": "Přehráno",
   "timeLeft": "Zbývá {time}",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Pokračovat"
+  "resume": "Pokračovat",
+  "speakerNeedsSetup": "Music Assistant tento reproduktor zatím nepřijal",
+  "speakerReady": "Připraveno k přehrávání",
+  "pairWithMusicAssistant": "Spárovat s Music Assistant",
+  "speakerPairedMusicAssistant": "Spárováno s Music Assistant",
+  "speakerSetUpInMusicAssistant": "Chcete-li jej nastavit, otevřete v Music Assistant Nastavení → Přehrávače → {name}."
 }

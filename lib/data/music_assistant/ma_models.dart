@@ -20,6 +20,9 @@ class MaPlayer {
   bool get enabled => json['enabled'] as bool? ?? true;
   bool get hidden => json['hide_in_ui'] as bool? ?? false;
 
+  /// Music Assistant waits for an operator to set this player up, by pairing it or approving it, and sends it no audio meanwhile.
+  bool get needsSetup => json['needs_setup'] as bool? ?? false;
+
   /// Belongs to a single client, such as a web browser, and is not offered as a playback target.
   bool get private => json['private'] as bool? ?? false;
 

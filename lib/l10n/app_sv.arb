@@ -627,5 +627,10 @@
   "playedToEnd": "Spelad",
   "timeLeft": "{time} kvar",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Återuppta"
+  "resume": "Återuppta",
+  "speakerNeedsSetup": "Music Assistant har inte godkänt den här högtalaren än",
+  "speakerReady": "Redo att spela",
+  "pairWithMusicAssistant": "Parkoppla med Music Assistant",
+  "speakerPairedMusicAssistant": "Parkopplad med Music Assistant",
+  "speakerSetUpInMusicAssistant": "Öppna Inställningar → Spelare → {name} i Music Assistant för att konfigurera den."
 }

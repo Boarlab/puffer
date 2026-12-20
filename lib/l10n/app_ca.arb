@@ -627,5 +627,10 @@
   "playedToEnd": "Escoltat",
   "timeLeft": "Queden {time}",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Reprèn"
+  "resume": "Reprèn",
+  "speakerNeedsSetup": "Music Assistant encara no ha acceptat aquest altaveu",
+  "speakerReady": "A punt per reproduir",
+  "pairWithMusicAssistant": "Vincula amb Music Assistant",
+  "speakerPairedMusicAssistant": "Vinculat amb Music Assistant",
+  "speakerSetUpInMusicAssistant": "Per configurar-lo, obre Configuració → Reproductors → {name} a Music Assistant."
 }

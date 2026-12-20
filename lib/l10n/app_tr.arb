@@ -627,5 +627,10 @@
   "playedToEnd": "Dinlendi",
   "timeLeft": "{time} kaldı",
   "minutes": "{count, plural, =1{1 dk} other{{count} dk}}",
-  "resume": "Devam et"
+  "resume": "Devam et",
+  "speakerNeedsSetup": "Music Assistant bu hoparlörü henüz kabul etmedi",
+  "speakerReady": "Çalmaya hazır",
+  "pairWithMusicAssistant": "Music Assistant ile eşle",
+  "speakerPairedMusicAssistant": "Music Assistant ile eşlendi",
+  "speakerSetUpInMusicAssistant": "Kurmak için Music Assistant'ta Ayarlar → Oynatıcılar → {name} bölümünü açın."
 }

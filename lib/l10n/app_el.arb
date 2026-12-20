@@ -627,5 +627,10 @@
   "playedToEnd": "Ακούστηκε",
   "timeLeft": "Απομένουν {time}",
   "minutes": "{count, plural, =1{1 λεπτό} other{{count} λεπτά}}",
-  "resume": "Συνέχεια"
+  "resume": "Συνέχεια",
+  "speakerNeedsSetup": "Το Music Assistant δεν έχει αποδεχτεί ακόμη αυτό το ηχείο",
+  "speakerReady": "Έτοιμο για αναπαραγωγή",
+  "pairWithMusicAssistant": "Σύζευξη με το Music Assistant",
+  "speakerPairedMusicAssistant": "Σε σύζευξη με το Music Assistant",
+  "speakerSetUpInMusicAssistant": "Για να το ρυθμίσετε, ανοίξτε Ρυθμίσεις → Προγράμματα αναπαραγωγής → {name} στο Music Assistant."
 }

@@ -627,5 +627,10 @@
   "playedToEnd": "Escuchado",
   "timeLeft": "Quedan {time}",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Reanudar"
+  "resume": "Reanudar",
+  "speakerNeedsSetup": "Music Assistant aún no ha aceptado este altavoz",
+  "speakerReady": "Listo para reproducir",
+  "pairWithMusicAssistant": "Vincular con Music Assistant",
+  "speakerPairedMusicAssistant": "Vinculado con Music Assistant",
+  "speakerSetUpInMusicAssistant": "Para configurarlo, abre Ajustes → Reproductores → {name} en Music Assistant."
 }

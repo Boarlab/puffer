@@ -627,5 +627,10 @@
   "playedToEnd": "Écouté",
   "timeLeft": "Encore {time}",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Reprendre"
+  "resume": "Reprendre",
+  "speakerNeedsSetup": "Music Assistant n’a pas encore accepté cette enceinte",
+  "speakerReady": "Prête à lire",
+  "pairWithMusicAssistant": "Associer à Music Assistant",
+  "speakerPairedMusicAssistant": "Associée à Music Assistant",
+  "speakerSetUpInMusicAssistant": "Pour la configurer, ouvrez Paramètres → Lecteurs → {name} dans Music Assistant."
 }

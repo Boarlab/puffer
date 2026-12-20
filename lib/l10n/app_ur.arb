@@ -627,5 +627,10 @@
   "playedToEnd": "سنا جا چکا",
   "timeLeft": "{time} باقی",
   "minutes": "{count, plural, =1{1 منٹ} other{{count} منٹ}}",
-  "resume": "دوبارہ شروع کریں"
+  "resume": "دوبارہ شروع کریں",
+  "speakerNeedsSetup": "Music Assistant نے ابھی یہ اسپیکر قبول نہیں کیا",
+  "speakerReady": "چلانے کے لیے تیار",
+  "pairWithMusicAssistant": "Music Assistant سے جوڑیں",
+  "speakerPairedMusicAssistant": "Music Assistant سے جوڑ دیا گیا",
+  "speakerSetUpInMusicAssistant": "اسے سیٹ اپ کرنے کے لیے Music Assistant میں ترتیبات ← پلیئرز ← {name} کھولیں۔"
 }

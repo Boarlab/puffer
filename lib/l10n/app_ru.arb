@@ -627,5 +627,10 @@
   "playedToEnd": "Прослушано",
   "timeLeft": "Осталось {time}",
   "minutes": "{count, plural, =1{1 мин} other{{count} мин}}",
-  "resume": "Продолжить"
+  "resume": "Продолжить",
+  "speakerNeedsSetup": "Music Assistant ещё не принял этот динамик",
+  "speakerReady": "Готов к воспроизведению",
+  "pairWithMusicAssistant": "Связать с Music Assistant",
+  "speakerPairedMusicAssistant": "Связан с Music Assistant",
+  "speakerSetUpInMusicAssistant": "Чтобы настроить его, откройте в Music Assistant Настройки → Плееры → {name}."
 }

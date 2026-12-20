@@ -1073,5 +1073,17 @@
         "type": "int"
       }
     }
+  },
+  "speakerNeedsSetup": "Music Assistant has not accepted this speaker yet",
+  "speakerReady": "Ready to play",
+  "pairWithMusicAssistant": "Pair with Music Assistant",
+  "speakerPairedMusicAssistant": "Paired with Music Assistant",
+  "speakerSetUpInMusicAssistant": "To set it up, open Settings → Players → {name} in Music Assistant.",
+  "@speakerSetUpInMusicAssistant": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
   }
 }

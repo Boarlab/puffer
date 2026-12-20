@@ -627,5 +627,10 @@
   "playedToEnd": "Spilt av",
   "timeLeft": "{time} igjen",
   "minutes": "{count, plural, =1{1 min} other{{count} min}}",
-  "resume": "Fortsett"
+  "resume": "Fortsett",
+  "speakerNeedsSetup": "Music Assistant har ikke godtatt denne høyttaleren ennå",
+  "speakerReady": "Klar til avspilling",
+  "pairWithMusicAssistant": "Koble til Music Assistant",
+  "speakerPairedMusicAssistant": "Koblet til Music Assistant",
+  "speakerSetUpInMusicAssistant": "Åpne Innstillinger → Spillere → {name} i Music Assistant for å sette den opp."
 }

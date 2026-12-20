@@ -627,5 +627,10 @@
   "playedToEnd": "Afspillet",
   "timeLeft": "{time} tilbage",
   "minutes": "{count, plural, =1{1 min.} other{{count} min.}}",
-  "resume": "Fortsæt"
+  "resume": "Fortsæt",
+  "speakerNeedsSetup": "Music Assistant har ikke godkendt denne højttaler endnu",
+  "speakerReady": "Klar til afspilning",
+  "pairWithMusicAssistant": "Par med Music Assistant",
+  "speakerPairedMusicAssistant": "Parret med Music Assistant",
+  "speakerSetUpInMusicAssistant": "Åbn Indstillinger → Afspillere → {name} i Music Assistant for at konfigurere den."
 }
