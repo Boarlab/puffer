@@ -74,6 +74,7 @@ Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 20));
 
 void main() {
   controllerTests();
+  ownPlayerTests();
   test(
     'music starting on the phone as a speaker shows in the player',
     () async {
@@ -184,5 +185,23 @@ void controllerTests() {
     ]);
     await settle();
     expect(identical(c.read(playbackControllerProvider), before), isTrue);
+  });
+}
+
+void ownPlayerTests() {
+  test('Music Assistant items play on the shown player of the phone, not on the hidden protocol player under it', () async {
+    final (c, _) = await setUp([
+      player('phone', hidden: true),
+      player('phone-device', ownProtocols: ['phone']),
+      player('kitchen'),
+    ]);
+    addTearDown(c.dispose);
+    expect(c.read(ownMaPlayerProvider)?.id, 'phone-device');
+  });
+
+  test('nothing plays Music Assistant items here while Music Assistant does not list the phone', () async {
+    final (c, _) = await setUp([player('kitchen')]);
+    addTearDown(c.dispose);
+    expect(c.read(ownMaPlayerProvider), isNull);
   });
 }

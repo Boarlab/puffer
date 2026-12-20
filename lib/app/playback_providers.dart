@@ -518,6 +518,16 @@ final ownPlayerIdsProvider = Provider<Set<String>>((ref) {
   };
 });
 
+/// The Music Assistant player that plays on this phone alone, shown and able to play, or null while the speaker is off or Music Assistant does not list it. Music Assistant items play on it while the output is this device.
+final ownMaPlayerProvider = Provider<MaPlayer?>((ref) {
+  final ids = ref.watch(ownPlayerIdsProvider);
+  if (ids.isEmpty) return null;
+  for (final p in ref.watch(maAllPlayersProvider).value ?? const <MaPlayer>[]) {
+    if (ids.contains(p.id) && p.usable) return p;
+  }
+  return null;
+});
+
 /// The Music Assistant player whose queue plays on this phone as a speaker: the leader of the group the phone follows, or the phone itself. Null while the speaker is off or Music Assistant does not list it.
 final speakerSourceProvider = Provider<String?>((ref) {
   final ids = ref.watch(ownPlayerIdsProvider);

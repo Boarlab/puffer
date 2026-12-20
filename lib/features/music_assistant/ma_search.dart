@@ -9,10 +9,11 @@ import '../../l10n/l10n.dart';
 import '../../ui/widgets/tiles.dart';
 import 'ma_tiles.dart';
 
-/// Whether the search can also ask Music Assistant: the app plays on one of its players and is online.
+/// Whether the search can also ask Music Assistant: the app is online and plays on one of its players, or on this device while Music Assistant lists the phone as a speaker.
 final maSearchAvailableProvider = Provider.autoDispose<bool>(
   (ref) =>
-      ref.watch(outputProvider) != null &&
+      (ref.watch(outputProvider) != null ||
+          ref.watch(ownMaPlayerProvider) != null) &&
       ref.watch(maClientProvider) != null &&
       !ref.watch(isOfflineProvider),
 );

@@ -14,7 +14,7 @@ import '../now_playing/now_playing_below.dart';
 String maItemPath(String uri) =>
     Uri(path: '/ma-item', queryParameters: {'uri': uri}).toString();
 
-/// Plays [uri] on the Music Assistant player the app plays on, as [MusicAssistantPlaybackController.playUri] does. Playing on this device, the app cannot play it, and says so.
+/// Plays [uri] on the Music Assistant player the app plays on, as [MusicAssistantPlaybackController.playUri] does. Playing on this device, the app plays it on the phone as a speaker of Music Assistant ([ownMaPlayerProvider]), and without that speaker it cannot play it, and says so.
 Future<void> playOnMusicAssistant(
   WidgetRef ref,
   String uri, {
@@ -22,12 +22,18 @@ Future<void> playOnMusicAssistant(
   String? startItem,
   bool? shuffle,
 }) async {
-  final controller = ref.read(playbackControllerProvider);
-  if (controller is! MusicAssistantPlaybackController) {
-    showMessage(l10n.pickMusicAssistantPlayer);
-    return;
-  }
   try {
+    var controller = ref.read(playbackControllerProvider);
+    if (controller is! MusicAssistantPlaybackController) {
+      final own = ref.read(ownMaPlayerProvider);
+      if (own == null) {
+        showMessage(l10n.pickMusicAssistantPlayer);
+        return;
+      }
+      await _playHereThrough(ref, own, replace: option == MaPlayOption.replace);
+      controller = ref.read(playbackControllerProvider);
+      if (controller is! MusicAssistantPlaybackController) return;
+    }
     await controller.playUri(
       uri,
       option: option,
@@ -37,6 +43,25 @@ Future<void> playOnMusicAssistant(
     if (option == MaPlayOption.add) showMessage(l10n.addedQueue);
   } on Exception catch (e) {
     showMessage('$e');
+  }
+}
+
+/// Makes [own], the phone as a speaker, the output. In place of the queue of this device, which [replace] would drop, the queue stops; otherwise it moves to the speaker, so the item goes after it. A speaker that follows another leaves its group first, as a pick in the Play on sheet does.
+Future<void> _playHereThrough(
+  WidgetRef ref,
+  MaPlayer own, {
+  required bool replace,
+}) async {
+  if (own.syncedTo != null) {
+    await ref.read(maClientProvider)?.command('players/cmd/ungroup', {
+      'player_id': own.id,
+    });
+  }
+  if (replace) {
+    await ref.read(playbackControllerProvider).stop();
+    ref.read(outputProvider.notifier).select(own.id);
+  } else {
+    await ref.read(outputSwitcherProvider).switchTo(own.id);
   }
 }
 

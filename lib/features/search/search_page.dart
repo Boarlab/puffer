@@ -118,7 +118,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                     )
                     .show(),
               ),
-            // While the app plays on a Music Assistant player: what the providers of Music Assistant find, which wait for this button.
+            // While the app plays on a Music Assistant player, or on this device as a speaker of Music Assistant: what its providers find, which wait for this button.
             if (maAvailable && query.isNotEmpty && !maShown)
               MaSearchButton(
                 onPressed: () =>
