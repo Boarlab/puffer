@@ -466,36 +466,48 @@ final remoteMediaSessionProvider = Provider<void>((ref) {
   );
 });
 
-final playbackControllerProvider = Provider<PlaybackController>((ref) {
-  final handler = ref.watch(playbackProvider);
-  final output = ref.watch(outputProvider);
-  final client = ref.watch(maClientProvider);
-  final PlaybackController controller;
-  if (output != null && client != null) {
-    controller = MusicAssistantPlaybackController(
-      client,
-      output,
-      // Only whether the output is this phone counts: the player list changes with every volume step, and a new controller would lose the Subsonic track until it looks it up again.
-      thisDevice: ref.watch(
-        ownPlayerIdsProvider.select((ids) => ids.contains(output)),
-      ),
-      providerInstance: ref.watch(maSubsonicInstanceProvider),
-      streamUri: (track) => ref.read(clientProvider)!.streamUri(track.id),
-      onError: (e) => showMessage('$e'),
-      lookupTrack: (id) async {
-        try {
-          return await ref.read(repositoryProvider)?.track(id);
-        } on Exception {
-          return null;
-        }
+/// Makes this device itself the output and gives its controller. A provider of its own, whose ref outlives the controller it replaces.
+final Provider<PlaybackController Function()> _playHereProvider =
+    Provider<PlaybackController Function()>(
+      (ref) => () {
+        ref.read(outputProvider.notifier).select(null);
+        return ref.read(playbackControllerProvider);
       },
     );
-  } else {
-    controller = LocalPlaybackController(handler);
-  }
-  ref.onDispose(controller.dispose);
-  return controller;
-});
+
+final Provider<PlaybackController> playbackControllerProvider =
+    Provider<PlaybackController>((ref) {
+      final handler = ref.watch(playbackProvider);
+      final output = ref.watch(outputProvider);
+      final client = ref.watch(maClientProvider);
+      final PlaybackController controller;
+      if (output != null && client != null) {
+        controller = MusicAssistantPlaybackController(
+          client,
+          output,
+          // Only whether the output is this phone counts: the player list changes with every volume step, and a new controller would lose the Subsonic track until it looks it up again.
+          thisDevice: ref.watch(
+            ownPlayerIdsProvider.select((ids) => ids.contains(output)),
+          ),
+          providerInstance: ref.watch(maSubsonicInstanceProvider),
+          // Songs played from the library on this phone come straight from the Subsonic server.
+          playHere: ref.read(_playHereProvider),
+          streamUri: (track) => ref.read(clientProvider)!.streamUri(track.id),
+          onError: (e) => showMessage('$e'),
+          lookupTrack: (id) async {
+            try {
+              return await ref.read(repositoryProvider)?.track(id);
+            } on Exception {
+              return null;
+            }
+          },
+        );
+      } else {
+        controller = LocalPlaybackController(handler);
+      }
+      ref.onDispose(controller.dispose);
+      return controller;
+    });
 
 /// Every Music Assistant player, hidden ones included.
 final maAllPlayersProvider = StreamProvider<List<MaPlayer>>((ref) async* {
@@ -635,16 +647,18 @@ final playPastQueueProvider = Provider<Future<void> Function(int index)>(
     if (index >= queues.length) return;
     final queue = queues[index];
     await ref.read(pastQueuesProvider.notifier).removeAt(index);
-    await ref
-        .read(playbackControllerProvider)
-        .playFrom(
-          queue.tracks,
-          queue.index,
-          queue.position > const Duration(seconds: 1)
-              ? queue.position
-              : Duration.zero,
-          play: true,
-        );
+    var controller = ref.read(playbackControllerProvider);
+    if (controller is MusicAssistantPlaybackController) {
+      controller = await controller.leave() ?? controller;
+    }
+    await controller.playFrom(
+      queue.tracks,
+      queue.index,
+      queue.position > const Duration(seconds: 1)
+          ? queue.position
+          : Duration.zero,
+      play: true,
+    );
   },
 );
 

@@ -19,6 +19,7 @@ class MusicAssistantPlaybackController implements PlaybackController {
     this.onError,
     this.lookupTrack,
     this.thisDevice = false,
+    this.playHere,
     this.startTimeout = const Duration(seconds: 20),
   }) {
     _subscriptions = [
@@ -42,6 +43,9 @@ class MusicAssistantPlaybackController implements PlaybackController {
 
   /// The player is this phone as a Sendspin speaker, so the player shows as it does for local playback: without a speaker name or a volume slider.
   final bool thisDevice;
+
+  /// With [thisDevice], leaves Music Assistant and gives the controller that plays on this device itself. Songs a person plays from the library then come from the Subsonic server directly, and only Music Assistant items, and songs added to its queue, play through Music Assistant.
+  final PlaybackController Function()? playHere;
 
   /// Receives failures of transport commands (play, pause, seek, …), which buttons call without awaiting.
   final void Function(Object error)? onError;
@@ -291,8 +295,44 @@ class MusicAssistantPlaybackController implements PlaybackController {
     }
   }
 
+  /// Stops this player and gives the controller of this device, when this player is this device and [playHere] is set. Otherwise null, and nothing changes.
+  Future<PlaybackController?> leave() async {
+    final here = playHere;
+    if (!thisDevice || here == null) return null;
+    // The phone leading a group, or playing in one, plays what the group plays.
+    final player = client.players[playerId];
+    if (player != null &&
+        (player.isGroup ||
+            player.syncedTo != null ||
+            player.activeGroup != null)) {
+      return null;
+    }
+    // A player out of reach plays nothing anyway, so a failure to stop it is no reason to stay.
+    _settlePending();
+    try {
+      await _queueCommand('stop');
+      await _queueCommand('clear');
+    } on MaException {
+      // Leaves all the same.
+    }
+    return here();
+  }
+
   @override
   Future<void> playTracks(
+    List<Track> tracks, {
+    int index = 0,
+    bool shuffle = false,
+  }) async {
+    if (tracks.isEmpty) return;
+    final local = await leave();
+    if (local != null) {
+      return local.playTracks(tracks, index: index, shuffle: shuffle);
+    }
+    await _playTracks(tracks, index: index, shuffle: shuffle);
+  }
+
+  Future<void> _playTracks(
     List<Track> tracks, {
     int index = 0,
     bool shuffle = false,
@@ -339,14 +379,21 @@ class MusicAssistantPlaybackController implements PlaybackController {
     Duration position, {
     required bool play,
   }) async {
-    await playTracks(tracks, index: index);
+    // A queue moving here stays on this player, even when it is this device.
+    await _playTracks(tracks, index: index);
     if (position > Duration.zero) await seek(position);
     if (!play) await pause();
   }
 
   /// Music Assistant cannot change the queue up to the song playing, which the player has buffered, without restarting it; so only what follows the song is replaced, and the songs played before it stay.
   @override
-  Future<void> continueWith(List<Track> tracks, int index) {
+  Future<void> continueWith(List<Track> tracks, int index) async {
+    // The song goes on from where it was, played by this device.
+    final position = current?.positionNow() ?? Duration.zero;
+    final local = await leave();
+    if (local != null) {
+      return local.playFrom(tracks, index, position, play: true);
+    }
     _remember(tracks);
     return _replaceNext(tracks.sublist(index + 1));
   }

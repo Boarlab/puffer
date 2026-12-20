@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puffer/app/playback_providers.dart';
@@ -7,6 +8,9 @@ import 'package:puffer/app/providers.dart';
 import 'package:puffer/app/sendspin_providers.dart';
 import 'package:puffer/data/music_assistant/ma_client.dart';
 import 'package:puffer/data/music_assistant/ma_models.dart';
+import 'package:puffer/data/subsonic/models.dart';
+import 'package:puffer/playback/ma_playback_controller.dart';
+import 'package:puffer/playback/playback_controller.dart';
 import 'package:puffer/sendspin/session.dart';
 import 'package:puffer/playback/player_handler.dart';
 import 'package:mocktail/mocktail.dart';
@@ -157,6 +161,11 @@ class _Kitchen extends OutputNotifier {
   String? build() => 'kitchen';
 }
 
+class _Phone extends OutputNotifier {
+  @override
+  String? build() => 'phone';
+}
+
 void controllerTests() {
   test('a change in the players, such as a volume step, keeps the playback controller', () async {
     SharedPreferences.setMockInitialValues({});
@@ -185,6 +194,115 @@ void controllerTests() {
     ]);
     await settle();
     expect(identical(c.read(playbackControllerProvider), before), isTrue);
+  });
+
+  test('songs played from the library on the phone as a speaker leave Music Assistant and play on this device', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final handler = _Handler();
+    // The streams of a plain handler stand in for those of the player.
+    final streams = BaseAudioHandler();
+    when(() => handler.mediaItem).thenAnswer((_) => streams.mediaItem);
+    when(() => handler.playbackState).thenAnswer((_) => streams.playbackState);
+    when(() => handler.queue).thenAnswer((_) => streams.queue);
+    when(() => handler.bufferedChanges).thenAnswer((_) => const Stream.empty());
+    when(
+      () => handler.playTracks(
+        any(),
+        index: any(named: 'index'),
+        shuffle: any(named: 'shuffle'),
+      ),
+    ).thenAnswer((_) async {});
+    // Not connected, so stopping the player of the phone fails quietly.
+    final client = MusicAssistantClient(Uri.parse('http://ma:8095'), 't');
+    final c = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        playbackProvider.overrideWithValue(handler),
+        outputProvider.overrideWith(_Phone.new),
+        maClientProvider.overrideWithValue(client),
+        maSubsonicInstanceProvider.overrideWithValue(null),
+        ownSpeakerIdProvider.overrideWithValue('phone'),
+        maAllPlayersProvider.overrideWithValue(AsyncData([player('phone')])),
+      ],
+    );
+    addTearDown(c.dispose);
+    c.listen(playbackControllerProvider, (_, _) {});
+    expect(
+      c.read(playbackControllerProvider),
+      isA<MusicAssistantPlaybackController>(),
+    );
+    const album = [
+      Track({'id': '1', 'title': 'One'}),
+      Track({'id': '2', 'title': 'Two'}),
+    ];
+    await c.read(playbackControllerProvider).playTracks(album, index: 1);
+    expect(c.read(outputProvider), isNull);
+    expect(c.read(playbackControllerProvider), isA<LocalPlaybackController>());
+    verify(() => handler.playTracks(album, index: 1, shuffle: false)).called(1);
+  });
+
+  test('songs played from the library on the phone leading a group play through Music Assistant, on the group', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final handler = _Handler();
+    // The streams of a plain handler stand in for those of the player.
+    final streams = BaseAudioHandler();
+    when(() => handler.mediaItem).thenAnswer((_) => streams.mediaItem);
+    when(() => handler.playbackState).thenAnswer((_) => streams.playbackState);
+    when(() => handler.queue).thenAnswer((_) => streams.queue);
+    when(() => handler.bufferedChanges).thenAnswer((_) => const Stream.empty());
+    when(
+      () => handler.playTracks(
+        any(),
+        index: any(named: 'index'),
+        shuffle: any(named: 'shuffle'),
+      ),
+    ).thenAnswer((_) async {});
+    // Not connected, so stopping the player of the phone fails quietly.
+    final client = MusicAssistantClient(Uri.parse('http://ma:8095'), 't');
+    client.players = {
+      'phone': MaPlayer({
+        'player_id': 'phone',
+        'name': 'phone',
+        'available': true,
+        'group_members': ['phone', 'kitchen'],
+      }),
+    };
+    final c = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        playbackProvider.overrideWithValue(handler),
+        outputProvider.overrideWith(_Phone.new),
+        maClientProvider.overrideWithValue(client),
+        maSubsonicInstanceProvider.overrideWithValue('opensubsonic--a'),
+        ownSpeakerIdProvider.overrideWithValue('phone'),
+        maAllPlayersProvider.overrideWithValue(AsyncData([player('phone')])),
+      ],
+    );
+    addTearDown(c.dispose);
+    c.listen(playbackControllerProvider, (_, _) {});
+    expect(
+      c.read(playbackControllerProvider),
+      isA<MusicAssistantPlaybackController>(),
+    );
+    const album = [
+      Track({'id': '1', 'title': 'One'}),
+      Track({'id': '2', 'title': 'Two'}),
+    ];
+    // Not connected, so Music Assistant refuses the queue, which shows it went there.
+    await expectLater(
+      c.read(playbackControllerProvider).playTracks(album, index: 1),
+      throwsA(isA<MaException>()),
+    );
+    expect(c.read(outputProvider), 'phone');
+    verifyNever(
+      () => handler.playTracks(
+        any(),
+        index: any(named: 'index'),
+        shuffle: any(named: 'shuffle'),
+      ),
+    );
   });
 }
 
