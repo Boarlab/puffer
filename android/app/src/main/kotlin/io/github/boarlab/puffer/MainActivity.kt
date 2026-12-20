@@ -1,6 +1,9 @@
 package io.github.boarlab.puffer
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
@@ -8,7 +11,9 @@ import android.os.Build
 import android.provider.Settings
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
+import kotlin.math.roundToInt
 
 class MainActivity : AudioServiceActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -22,6 +27,71 @@ class MainActivity : AudioServiceActivity() {
                     else -> result.notImplemented()
                 }
             }
+        // The media volume, which the phone as a Sendspin speaker plays at: Music Assistant sets it, and the volume buttons reach Music Assistant through the changes, which are listened to only while the speaker plays for a server.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "puffer/volume")
+            .setMethodCallHandler { call, result ->
+                val audio = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+                when (call.method) {
+                    "get" -> result.success(volumeState(audio))
+                    "setVolume" -> {
+                        val percent = (call.arguments as Number).toInt().coerceIn(0, 100)
+                        val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+                        audio.setStreamVolume(AudioManager.STREAM_MUSIC, (percent * max / 100.0).roundToInt(), 0)
+                        result.success(null)
+                    }
+                    "setMuted" -> {
+                        val direction = if (call.arguments as Boolean) AudioManager.ADJUST_MUTE else AudioManager.ADJUST_UNMUTE
+                        audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, direction, 0)
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        EventChannel(flutterEngine.dartExecutor.binaryMessenger, "puffer/volume/changes")
+            .setStreamHandler(object : EventChannel.StreamHandler {
+                private var receiver: BroadcastReceiver? = null
+
+                override fun onListen(arguments: Any?, events: EventChannel.EventSink) {
+                    val audio = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+                    receiver = object : BroadcastReceiver() {
+                        override fun onReceive(context: Context, intent: Intent) {
+                            if (intent.getIntExtra(EXTRA_STREAM, -1) != AudioManager.STREAM_MUSIC) return
+                            events.success(volumeState(audio))
+                        }
+                    }
+                    // The system sends both to apps that register at run time; neither is part of the public SDK, and nothing else reports the volume buttons to an app in the background.
+                    val filter = IntentFilter().apply {
+                        addAction(VOLUME_CHANGED)
+                        addAction(MUTE_CHANGED)
+                    }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+                    } else {
+                        registerReceiver(receiver, filter)
+                    }
+                }
+
+                override fun onCancel(arguments: Any?) {
+                    receiver?.let { unregisterReceiver(it) }
+                    receiver = null
+                }
+            })
+    }
+
+    /** The media volume as a percentage of its steps, and whether it is muted. */
+    private fun volumeState(audio: AudioManager): Map<String, Any> {
+        val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+        val index = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
+        return mapOf(
+            "volume" to (index * 100.0 / max).roundToInt(),
+            "muted" to audio.isStreamMute(AudioManager.STREAM_MUSIC),
+        )
+    }
+
+    private companion object {
+        const val VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION"
+        const val MUTE_CHANGED = "android.media.STREAM_MUTE_CHANGED_ACTION"
+        const val EXTRA_STREAM = "android.media.EXTRA_VOLUME_STREAM_TYPE"
     }
 
     /** The name the person gave the phone in the system settings (About phone → Device name), or its model when the system has none. */

@@ -5,6 +5,8 @@ import 'dart:typed_data';
 
 import 'noise.dart';
 import 'pairing.dart';
+import 'speaker_volume.dart';
+import 'system_volume.dart';
 import 'time_filter.dart';
 
 /// Microseconds of a monotonic clock, the local time of every Sendspin timestamp.
@@ -123,7 +125,11 @@ class SendspinConfig {
     required this.pairing,
     this.softwareVersion = '',
     this.unpairedAccess = true,
+    this.systemVolume,
   });
+
+  /// The volume of the device, which Music Assistant sets in place of scaling the samples; null where the app cannot set it.
+  final SystemVolume? systemVolume;
 
   final StaticKey identity;
 
@@ -197,8 +203,7 @@ class SendspinSession {
   final _pending = <Object>[];
   Completer<void>? _wake;
   Completer<(int, int, int, int)>? _timeReply;
-  int volume = 100;
-  bool muted = false;
+  late final speakerVolume = SpeakerVolume(output, config.systemVolume);
   bool _available = false;
   bool _closed = false;
   AudioFormat? _format;
@@ -637,6 +642,12 @@ class SendspinSession {
     onActivated?.call(this, activities);
     if (pairing) await _startPairing();
     if (hadPlayer && !playerActive) output.stop();
+    if (!hadPlayer && playerActive) {
+      await speakerVolume.follow(() {
+        if (!_closed) unawaited(_sendState());
+      });
+    }
+    if (hadPlayer && !playerActive) await speakerVolume.unfollow();
     if (activeRoles.isNotEmpty) {
       await _sendState();
       _startClockSync();
@@ -660,13 +671,12 @@ class SendspinSession {
     if (player == null || !playerActive) return;
     switch (player['command']) {
       case 'volume':
-        volume = (player['volume'] as int).clamp(0, 100);
+        await speakerVolume.setVolume(player['volume'] as int);
       case 'mute':
-        muted = player['mute'] as bool;
+        await speakerVolume.setMuted(player['mute'] as bool);
       default:
         return;
     }
-    output.setVolume(volume, muted: muted);
     await _sendState();
   }
 
@@ -674,8 +684,8 @@ class SendspinSession {
     'available': _available,
     if (playerActive)
       'player': {
-        'volume': volume,
-        'muted': muted,
+        'volume': speakerVolume.volume,
+        'muted': speakerVolume.muted,
         'output_delay_ms': 0,
         'required_lead_time_ms': 250 + output.latencyMs,
         'min_buffer_ms': 150,
@@ -752,6 +762,7 @@ class SendspinSession {
     if (_closed && _transport == null) return;
     _closed = true;
     _syncTimer?.cancel();
+    await speakerVolume.unfollow();
     _endPairing();
     _transport = null;
     if (playerActive) output.stop();

@@ -9,6 +9,7 @@ import 'noise.dart';
 import 'pairing.dart';
 import 'pcm_output.dart';
 import 'session.dart';
+import 'system_volume.dart';
 
 /// [PcmDevice] on the native output of the pcm_player plugin.
 class NativePcmDevice implements PcmDevice {
@@ -51,6 +52,7 @@ class SendspinService {
     required this.identity,
     required this.pairing,
     this.onPlaybackStarted,
+    this.systemVolume,
   });
 
   static const port = 8928;
@@ -60,6 +62,9 @@ class SendspinService {
   final StaticKey identity;
   final PairingStore pairing;
   final void Function()? onPlaybackStarted;
+
+  /// The volume of the device, which Music Assistant sets; null where the speaker scales its samples.
+  final SystemVolume? systemVolume;
 
   /// The token the operator pastes into Music Assistant to pair with this speaker.
   String get pairingToken =>
@@ -78,7 +83,12 @@ class SendspinService {
       onPlaybackStarted: onPlaybackStarted,
     );
     _listener = SendspinListener(
-      config: SendspinConfig(identity: identity, name: name, pairing: pairing),
+      config: SendspinConfig(
+        identity: identity,
+        name: name,
+        pairing: pairing,
+        systemVolume: systemVolume,
+      ),
       output: output,
       port: port,
       path: path,

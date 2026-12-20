@@ -7,6 +7,7 @@ import '../core/device_name.dart';
 import '../sendspin/noise.dart';
 import '../sendspin/pairing.dart';
 import '../sendspin/sendspin_service.dart';
+import '../sendspin/system_volume_channel.dart';
 import '../sendspin/session.dart';
 import '../ui/messages.dart';
 import 'providers.dart';
@@ -97,6 +98,7 @@ final sendspinServiceProvider = FutureProvider<SendspinService?>((ref) async {
     name: name,
     identity: identity,
     pairing: await _loadPairing(),
+    systemVolume: platformSystemVolume(),
     // Music Assistant taking over the speaker pauses what plays on the phone itself.
     onPlaybackStarted: () => ref.read(playerHandlerProvider).pause(),
   );
