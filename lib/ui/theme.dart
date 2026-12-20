@@ -73,10 +73,10 @@ extension ThemeShades on BuildContext {
 }
 
 /// [n] with [one], or with its plural (`one` + s) unless [n] is 1: "1 song", "12 songs".
-/// The confirming button of a prompt that removes something: red, with white text that reads on it.
-final destructiveButton = FilledButton.styleFrom(
-  backgroundColor: Colors.red.shade700,
-  foregroundColor: Colors.white,
+/// The confirming button of a prompt that removes something: the error colour of the scheme, with the text that reads on it.
+ButtonStyle destructiveButton(BuildContext context) => FilledButton.styleFrom(
+  backgroundColor: context.colors.error,
+  foregroundColor: context.colors.onError,
 );
 
 String formatDuration(Duration d) {

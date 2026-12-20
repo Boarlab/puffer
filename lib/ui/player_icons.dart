@@ -70,7 +70,9 @@ class PlayerIcon extends StatelessWidget {
     height: size,
     // The artwork paints with currentColor only, so tinting it takes the colour of the icon.
     colorFilter: ColorFilter.mode(
-      color ?? IconTheme.of(context).color ?? Colors.white,
+      color ??
+          IconTheme.of(context).color ??
+          Theme.of(context).colorScheme.onSurface,
       BlendMode.srcIn,
     ),
   );

@@ -109,7 +109,7 @@ class _SignInState extends ConsumerState<MusicAssistantSignIn> {
       if (widget.rejected != null) ...[
         Text(
           l10n.musicAssistantRejectedAccessToken,
-          style: TextStyle(color: Colors.orangeAccent),
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
         ),
         const SizedBox(height: 16),
       ],
@@ -160,7 +160,10 @@ class _SignInState extends ConsumerState<MusicAssistantSignIn> {
       if (_error != null)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: Text(_error!, style: const TextStyle(color: Colors.redAccent)),
+          child: Text(
+            _error!,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
         ),
       FilledButton(
         onPressed: _busy ? null : _submit,
@@ -214,7 +217,7 @@ class _Connected extends ConsumerWidget {
             },
             color: status == MaConnectionStatus.connected
                 ? Theme.of(context).colorScheme.primary
-                : Colors.orangeAccent,
+                : Theme.of(context).colorScheme.error,
           ),
           title: Text(credentials.baseUrl.toString()),
           subtitle: Text(switch (status) {
@@ -285,10 +288,13 @@ class _Connected extends ConsumerWidget {
         ),
         const Divider(height: 32),
         ListTile(
-          leading: const Icon(Icons.logout, color: Colors.redAccent),
+          leading: Icon(
+            Icons.logout,
+            color: Theme.of(context).colorScheme.error,
+          ),
           title: Text(
             l10n.disconnect,
-            style: TextStyle(color: Colors.redAccent),
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
           onTap: () => ref.read(maCredentialsProvider.notifier).signOut(),
         ),

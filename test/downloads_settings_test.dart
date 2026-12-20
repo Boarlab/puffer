@@ -149,7 +149,11 @@ void main() {
       final remove = tester.widget<FilledButton>(
         find.widgetWithText(FilledButton, 'Remove all'),
       );
-      expect(remove.style?.backgroundColor?.resolve({}), Colors.red.shade700);
+      // The removing button takes the error colour of the scheme.
+      expect(
+        remove.style?.backgroundColor?.resolve({}),
+        Theme.of(tester.element(find.text('Remove all'))).colorScheme.error,
+      );
       await tester.tap(find.text('Remove all'));
       await tester.pumpAndSettle();
       verify(manager.removeAll).called(1);

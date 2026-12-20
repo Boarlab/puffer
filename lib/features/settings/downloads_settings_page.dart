@@ -101,7 +101,10 @@ class DownloadsSettingsPage extends ConsumerWidget {
             if (manager != null)
               IconButton(
                 tooltip: l10n.removeAllDownloads2,
-                icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+                icon: Icon(
+                  Icons.delete_outline,
+                  color: Theme.of(context).colorScheme.error,
+                ),
                 onPressed: () => _removeAll(context, ref),
               ),
             const PageOutputButton(),
@@ -118,9 +121,9 @@ class DownloadsSettingsPage extends ConsumerWidget {
             ),
             if (failed > 0)
               ListTile(
-                leading: const Icon(
+                leading: Icon(
                   Icons.error_outline,
-                  color: Colors.orangeAccent,
+                  color: Theme.of(context).colorScheme.error,
                 ),
                 title: Text(l10n.downloadsFailed(failed)),
                 trailing: TextButton(
@@ -248,7 +251,7 @@ Future<void> _removeAll(BuildContext context, WidgetRef ref) async {
           child: Text(l10n.cancel),
         ),
         FilledButton(
-          style: destructiveButton,
+          style: destructiveButton(context),
           onPressed: () => Navigator.pop(context, true),
           child: Text(l10n.removeAll),
         ),

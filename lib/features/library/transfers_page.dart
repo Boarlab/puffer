@@ -76,7 +76,10 @@ class _Summary extends StatelessWidget {
       ),
       if (failed > 0)
         ListTile(
-          leading: const Icon(Icons.error_outline, color: Colors.orangeAccent),
+          leading: Icon(
+            Icons.error_outline,
+            color: Theme.of(context).colorScheme.error,
+          ),
           title: Text(
             failed == 1 ? '1 download failed' : '$failed downloads failed',
           ),
@@ -109,7 +112,9 @@ class _TransferTile extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: failed ? Colors.orangeAccent : context.muted,
+              color: failed
+                  ? Theme.of(context).colorScheme.error
+                  : context.muted,
             ),
           ),
           if (file.status == FileStatus.downloading)

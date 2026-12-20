@@ -539,10 +539,13 @@ class MixesPage extends ConsumerWidget {
                       key: ValueKey(mix.key),
                       direction: DismissDirection.endToStart,
                       background: Container(
-                        color: Colors.redAccent,
+                        color: Theme.of(context).colorScheme.error,
                         alignment: Alignment.centerRight,
                         padding: const EdgeInsets.symmetric(horizontal: 24),
-                        child: const Icon(Icons.delete_outline),
+                        child: Icon(
+                          Icons.delete_outline,
+                          color: Theme.of(context).colorScheme.onError,
+                        ),
                       ),
                       onDismissed: (_) => notifier.remove(mix),
                       child: ListTile(

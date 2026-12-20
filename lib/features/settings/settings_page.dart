@@ -87,10 +87,13 @@ class SettingsPage extends ConsumerWidget {
             ),
             const Divider(),
             ListTile(
-              leading: const Icon(Icons.logout, color: Colors.redAccent),
+              leading: Icon(
+                Icons.logout,
+                color: Theme.of(context).colorScheme.error,
+              ),
               title: Text(
                 l10n.signOut,
-                style: TextStyle(color: Colors.redAccent),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
               subtitle: Text(l10n.removesAllDownloadsDevice),
               onTap: () async {

@@ -540,9 +540,9 @@ class _OutputSheet extends ConsumerWidget {
                         dimension: 24,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Icon(
+                    : Icon(
                         Icons.error_outline,
-                        color: Colors.orangeAccent,
+                        color: Theme.of(context).colorScheme.error,
                       ),
                 title: Text(switch (status) {
                   MaConnectionStatus.unauthorized =>

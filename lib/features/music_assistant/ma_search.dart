@@ -53,7 +53,7 @@ class MaSearchButton extends StatelessWidget {
           width: theme.size ?? 24,
           height: theme.size ?? 24,
           colorFilter: ColorFilter.mode(
-            theme.color ?? Colors.white,
+            theme.color ?? Theme.of(context).colorScheme.onSurface,
             BlendMode.srcIn,
           ),
         );

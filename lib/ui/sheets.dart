@@ -61,7 +61,9 @@ Future<T?> showSheet<T>({
     useRootNavigator: true,
     barrierDismissible: true,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-    barrierColor: anchor == null ? Colors.black38 : Colors.transparent,
+    barrierColor: anchor == null
+        ? Theme.of(context).colorScheme.scrim.withValues(alpha: 0.38)
+        : Colors.transparent,
     transitionDuration: const Duration(milliseconds: 120),
     transitionBuilder: (_, animation, _, child) => FadeTransition(
       opacity: animation,

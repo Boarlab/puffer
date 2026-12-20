@@ -155,7 +155,7 @@ Future<bool> confirmRemoveDownload(BuildContext context) async =>
             child: Text(l10n.cancel),
           ),
           FilledButton(
-            style: destructiveButton,
+            style: destructiveButton(context),
             onPressed: () => Navigator.pop(context, true),
             child: Text(l10n.remove),
           ),

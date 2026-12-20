@@ -235,10 +235,13 @@ class _PlaylistBodyState extends ConsumerState<_PlaylistBody> {
                 direction: DismissDirection.endToStart,
                 onDismissed: (_) => _remove(i),
                 background: Container(
-                  color: Colors.red.shade900,
+                  color: Theme.of(context).colorScheme.error,
                   alignment: Alignment.centerRight,
                   padding: const EdgeInsets.only(right: 16),
-                  child: const Icon(Icons.delete, color: Colors.white),
+                  child: Icon(
+                    Icons.delete,
+                    color: Theme.of(context).colorScheme.onError,
+                  ),
                 ),
                 child: TrackTile(
                   tracks: _entries,
