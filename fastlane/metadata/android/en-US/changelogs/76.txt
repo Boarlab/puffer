@@ -1,0 +1,7 @@
+- Music from Music Assistant plays on this device
+- Signed in to Music Assistant, the Sendspin speaker connects to it, also through a reverse proxy or a VPN
+- The speaker shows whether Music Assistant accepted it, and pairs from the app
+- On Android, Music Assistant sets the media volume, and the volume buttons change it in Music Assistant
+- The speaker plays within seconds on a slow network
+- The speaker settings show why the speaker cannot connect
+- Colours follow the colour scheme
