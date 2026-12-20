@@ -10,6 +10,7 @@ import '../sendspin/sendspin_service.dart';
 import '../sendspin/system_volume_channel.dart';
 import '../sendspin/session.dart';
 import '../ui/messages.dart';
+import 'playback_providers.dart';
 import 'providers.dart';
 import '../l10n/l10n.dart';
 
@@ -99,6 +100,14 @@ final sendspinServiceProvider = FutureProvider<SendspinService?>((ref) async {
     identity: identity,
     pairing: await _loadPairing(),
     systemVolume: platformSystemVolume(),
+    // Signed in to Music Assistant, the speaker connects out through its webserver, the way the app reaches it.
+    webserver: switch (ref.watch(maCredentialsProvider)) {
+      final c? when !ref.watch(manualOfflineProvider) => (
+        baseUrl: c.baseUrl,
+        token: c.token,
+      ),
+      _ => null,
+    },
     // Music Assistant taking over the speaker pauses what plays on the phone itself.
     onPlaybackStarted: () => ref.read(playerHandlerProvider).pause(),
   );

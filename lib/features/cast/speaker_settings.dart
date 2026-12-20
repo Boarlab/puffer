@@ -12,7 +12,7 @@ import '../../sendspin/session.dart';
 import '../../ui/messages.dart';
 import '../../l10n/l10n.dart';
 
-/// The phone as a Sendspin speaker of Music Assistant. It needs no sign-in: Music Assistant finds the phone on the local network, and plays on it once an operator pairs or approves it, which the app does for them when its Music Assistant account may set up players.
+/// The phone as a Sendspin speaker of Music Assistant. Signed in to Music Assistant, the phone connects to it; otherwise Music Assistant finds the phone on the local network. Either way it plays on the phone once an operator pairs or approves it, which the app does for them when its Music Assistant account may set up players.
 class SpeakerSettings extends ConsumerWidget {
   const SpeakerSettings({super.key});
 
@@ -22,7 +22,9 @@ class SpeakerSettings extends ConsumerWidget {
     final name = ref.watch(sendspinNameProvider);
     final status =
         ref.watch(sendspinStatusProvider).value ?? const SendspinStatus();
-    final token = ref.watch(sendspinServiceProvider).value?.pairingToken;
+    final service = ref.watch(sendspinServiceProvider).value;
+    final token = service?.pairingToken;
+    final outbound = service?.webserver;
     // Music Assistant accepts a new speaker only once an operator pairs or approves it.
     final setup = status.connected
         ? ref.watch(ownPlayerNeedingSetupProvider)
@@ -64,7 +66,8 @@ class SpeakerSettings extends ConsumerWidget {
             ),
             subtitle: Text(
               !status.connected
-                  ? l10n.musicAssistantFindsPhoneLocal
+                  // Connecting out, the address it connects to; otherwise Music Assistant has to find the phone.
+                  ? outbound?.baseUrl.host ?? l10n.musicAssistantFindsPhoneLocal
                   : setup != null
                   ? l10n.speakerNeedsSetup
                   : [
