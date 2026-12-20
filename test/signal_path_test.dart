@@ -208,6 +208,45 @@ void main() {
       expect(p.verdict, PathVerdict.adjusted);
     });
 
+    test('an item of another provider starts at that provider, which Music Assistant reads', () {
+      final p = speakerSignalPath(
+        item: MaQueueItem({
+          'queue_item_id': 'q2',
+          'name': 'Song',
+          'streamdetails': {
+            'provider': 'tidal--a1',
+            'audio_format': {
+              'content_type': 'aac',
+              'sample_rate': 44100,
+              'bit_depth': 16,
+              'bit_rate': 320,
+            },
+          },
+        }),
+        player: kitchen,
+        playerId: 'kitchen',
+        viaProvider: true,
+        providerName: 'Tidal',
+      );
+      expect(p.stages.first.kind, StageKind.providerSource);
+      expect(p.stages.first.detail, 'Tidal');
+      expect(p.stages.first.mark, StageMark.lossy);
+      expect(p.stages.any((s) => s.kind == StageKind.musicAssistant), isFalse);
+      expect(p.verdict, PathVerdict.lossy);
+    });
+
+    test('a song of the Subsonic server starts at the server', () {
+      final p = speakerSignalPath(
+        track: _flac,
+        item: _playing,
+        player: kitchen,
+        playerId: 'kitchen',
+        viaProvider: true,
+      );
+      expect(p.stages.first.kind, StageKind.source);
+      expect(p.stages[1].kind, StageKind.musicAssistant);
+    });
+
     test(
       'before Music Assistant has started the song, its stages are unknown',
       () {

@@ -23,6 +23,34 @@ enum StageMark {
   unknown,
 }
 
+/// What a stage is, which picks its icon.
+enum StageKind {
+  /// The file on the Subsonic server.
+  source,
+
+  /// The item at a provider of Music Assistant, for an item the Subsonic server does not have.
+  providerSource,
+
+  /// The file reaches the player from the downloads of this device.
+  downloaded,
+
+  /// The file, or a transcode of it, streams from the server.
+  streamed,
+
+  /// ReplayGain or the loudness normalisation of Music Assistant.
+  loudness,
+  crossfade,
+
+  /// The player that decodes the file on this device.
+  decoder,
+  musicAssistant,
+  sendspin,
+  dsp,
+
+  /// The device the sound leaves through, or the speaker that plays it.
+  output,
+}
+
 /// What the whole path does to the sound, from the marks of its stages.
 enum PathVerdict {
   /// Every stage is known to pass the samples unchanged.
@@ -48,13 +76,19 @@ enum PathVerdict {
 /// One step of the sound on its way from the file on the server to the ear: its [title], what it does ([detail], with a [note] below), the format of the sound at this step as a [badge], and its [mark]. A stage that only says a format has an empty [detail].
 class SignalStage {
   const SignalStage({
+    required this.kind,
     required this.title,
     required this.detail,
     required this.mark,
     this.note,
     this.badge,
+    this.device,
   });
 
+  final StageKind kind;
+
+  /// The kind of device an [StageKind.output] stage of this device leaves through.
+  final OutputKind? device;
   final String title;
   final String detail;
   final String? note;
@@ -146,6 +180,7 @@ int? _depth(Track t) => t.json['bitDepth'] as int?;
 /// The file on the server.
 SignalStage sourceStage(Track track) => SignalStage(
   title: l10n.source,
+  kind: StageKind.source,
   detail: l10n.fileOnServer,
   badge: badgeText(
     track.suffix,
@@ -162,6 +197,7 @@ SignalStage deliveryStage(Track track, Delivery delivery) {
   if (!isTranscoded(track, delivery)) {
     return SignalStage(
       title: l10n.stageDelivery,
+      kind: downloaded ? StageKind.downloaded : StageKind.streamed,
       detail: downloaded ? l10n.downloadedFile : l10n.originalFileStreamed,
       mark: StageMark.intact,
     );
@@ -170,6 +206,7 @@ SignalStage deliveryStage(Track track, Delivery delivery) {
   final lossless = isLosslessCodec(format);
   return SignalStage(
     title: l10n.stageDelivery,
+    kind: downloaded ? StageKind.downloaded : StageKind.streamed,
     detail: l10n.transcodedByTheServer,
     badge: badgeText(format, bitRate: deliveredBitRate(track, delivery)),
     note: downloaded ? l10n.downloadedFile : null,
@@ -183,6 +220,7 @@ SignalStage replayGainStage(Track track, ReplayGainMode mode) {
   if (mode == ReplayGainMode.off) {
     return SignalStage(
       title: title,
+      kind: StageKind.loudness,
       detail: l10n.stageOff,
       mark: StageMark.intact,
     );
@@ -190,6 +228,7 @@ SignalStage replayGainStage(Track track, ReplayGainMode mode) {
   if (track.json['replayGain'] == null) {
     return SignalStage(
       title: title,
+      kind: StageKind.loudness,
       detail: l10n.replayGainNoData,
       mark: StageMark.intact,
     );
@@ -199,12 +238,14 @@ SignalStage replayGainStage(Track track, ReplayGainMode mode) {
   if (db.abs() < 0.05) {
     return SignalStage(
       title: title,
+      kind: StageKind.loudness,
       detail: l10n.replayGainNoChange(mode.label),
       mark: StageMark.intact,
     );
   }
   return SignalStage(
     title: title,
+    kind: StageKind.loudness,
     detail: l10n.replayGainApplied(mode.label, decibels(db)),
     mark: StageMark.adjusted,
   );
@@ -214,11 +255,13 @@ SignalStage replayGainStage(Track track, ReplayGainMode mode) {
 SignalStage crossfadeStage(int seconds) => seconds <= 0
     ? SignalStage(
         title: l10n.crossfade,
+        kind: StageKind.crossfade,
         detail: l10n.stageOff,
         mark: StageMark.intact,
       )
     : SignalStage(
         title: l10n.crossfade,
+        kind: StageKind.crossfade,
         detail: l10n.crossfadeBetweenAlbums(seconds),
         mark: StageMark.adjusted,
       );
@@ -241,6 +284,7 @@ SignalStage outputStage(OutputDevice? device, {int? fromRate, int? fromDepth}) {
   if (device == null) {
     return SignalStage(
       title: title,
+      kind: StageKind.output,
       detail: l10n.outputOther,
       mark: StageMark.unknown,
     );
@@ -267,9 +311,11 @@ SignalStage outputStage(OutputDevice? device, {int? fromRate, int? fromDepth}) {
   ];
   return SignalStage(
     title: title,
+    kind: StageKind.output,
     detail: name ?? kind,
     note: notes.isEmpty ? null : notes.join(' · '),
     badge: format,
+    device: device.kind,
     mark: switch (device.kind) {
       OutputKind.bluetooth => StageMark.lossy,
       _ when conversion.changes => StageMark.adjusted,
@@ -299,6 +345,7 @@ SignalPath localSignalPath({
     crossfadeStage(crossfadeSeconds),
     SignalStage(
       title: l10n.stagePlayer,
+      kind: StageKind.decoder,
       detail: player,
       mark: StageMark.intact,
     ),
@@ -337,37 +384,65 @@ SignalPath speakerSignalPath({
   MaPlayer? player,
   required String playerId,
   required bool viaProvider,
+  String? providerName,
   bool thisPhone = false,
   AudioFormat? sendspin,
   OutputDevice? device,
 }) {
   final details = item?.streamDetails;
   final input = details?.audioFormat;
-  final stages = <SignalStage>[if (track != null) sourceStage(track)];
-
-  // Music Assistant reading the file.
   final inputCodec = input?.contentType;
-  final sourceLossless = track == null || isLosslessCodec(track.suffix);
-  stages.add(
-    SignalStage(
-      title: 'Music Assistant',
-      detail: viaProvider ? l10n.maFetchesProvider : l10n.maFetchesStream,
-      note: details == null ? l10n.maDetailsOnceStarted : null,
-      badge: inputCodec == null
-          ? null
-          : badgeText(
-              inputCodec,
-              sampleRate: input!.sampleRate,
-              bitDepth: input.bitDepth,
-              bitRate: input.bitRate,
-            ),
-      mark: details == null || inputCodec == null
-          ? StageMark.unknown
-          : sourceLossless && !isLosslessCodec(inputCodec)
-          ? StageMark.lossy
-          : StageMark.intact,
-    ),
-  );
+  final stages = <SignalStage>[
+    if (track != null)
+      sourceStage(track)
+    else
+      // An item of another provider is what Music Assistant reads from it.
+      SignalStage(
+        title: l10n.source,
+        kind: StageKind.providerSource,
+        detail: providerName ?? 'Music Assistant',
+        note: details == null ? l10n.maDetailsOnceStarted : null,
+        badge: inputCodec == null
+            ? null
+            : badgeText(
+                inputCodec,
+                sampleRate: input!.sampleRate,
+                bitDepth: input.bitDepth,
+                bitRate: input.bitRate,
+              ),
+        mark: inputCodec == null
+            ? StageMark.unknown
+            : isLosslessCodec(inputCodec)
+            ? StageMark.intact
+            : StageMark.lossy,
+      ),
+  ];
+
+  // Music Assistant reading the file of the Subsonic server; the item of another provider is its own source.
+  if (track != null) {
+    final sourceLossless = isLosslessCodec(track.suffix);
+    stages.add(
+      SignalStage(
+        title: 'Music Assistant',
+        kind: StageKind.musicAssistant,
+        detail: viaProvider ? l10n.maFetchesProvider : l10n.maFetchesStream,
+        note: details == null ? l10n.maDetailsOnceStarted : null,
+        badge: inputCodec == null
+            ? null
+            : badgeText(
+                inputCodec,
+                sampleRate: input!.sampleRate,
+                bitDepth: input.bitDepth,
+                bitRate: input.bitRate,
+              ),
+        mark: details == null || inputCodec == null
+            ? StageMark.unknown
+            : sourceLossless && !isLosslessCodec(inputCodec)
+            ? StageMark.lossy
+            : StageMark.intact,
+      ),
+    );
+  }
 
   if (details != null) {
     final normalisation = _normalisationStage(details);
@@ -379,6 +454,7 @@ SignalPath speakerSignalPath({
     stages.add(
       SignalStage(
         title: l10n.crossfade,
+        kind: StageKind.crossfade,
         detail: fades ? l10n.fadesBetweenSongs : l10n.stageOff,
         mark: fades ? StageMark.adjusted : StageMark.intact,
       ),
@@ -399,6 +475,7 @@ SignalPath speakerSignalPath({
     stages.add(
       SignalStage(
         title: 'Sendspin',
+        kind: StageKind.sendspin,
         detail: format == null ? l10n.outputOther : '',
         badge: format == null
             ? null
@@ -442,6 +519,7 @@ SignalPath speakerSignalPath({
   stages.add(
     SignalStage(
       title: l10n.stageOutput,
+      kind: StageKind.output,
       detail: [player?.name ?? playerId, ?protocol].join(' · '),
       badge: outputCodec == null
           ? null
@@ -479,26 +557,35 @@ SignalStage? _normalisationStage(MaStreamDetails details) {
   return switch (mode) {
     'disabled' => SignalStage(
       title: title,
+      kind: StageKind.loudness,
       detail: l10n.stageOff,
       mark: StageMark.intact,
     ),
     'measurement_only' => SignalStage(
       title: title,
+      kind: StageKind.loudness,
       detail: l10n.normalisationMeasuring,
       mark: StageMark.intact,
     ),
     'dynamic' || 'fallback_dynamic' when target != null => SignalStage(
       title: title,
+      kind: StageKind.loudness,
       detail: l10n.normalisationDynamic(_lufs(target)),
       mark: StageMark.adjusted,
     ),
     _ when loudness != null && target != null => SignalStage(
       title: title,
+      kind: StageKind.loudness,
       detail: decibels(target - loudness),
       note: l10n.loudnessMeasured(_lufs(loudness), _lufs(target)),
       mark: StageMark.adjusted,
     ),
-    _ => SignalStage(title: title, detail: mode, mark: StageMark.adjusted),
+    _ => SignalStage(
+      kind: StageKind.loudness,
+      title: title,
+      detail: mode,
+      mark: StageMark.adjusted,
+    ),
   };
 }
 
@@ -508,6 +595,7 @@ SignalStage _dspStage(MaDspDetails dsp) {
   if (!dsp.enabled) {
     return SignalStage(
       title: title,
+      kind: StageKind.dsp,
       detail: dsp.state == 'disabled_by_unsupported_group'
           ? l10n.dspOffInGroup
           : l10n.stageOff,
@@ -525,9 +613,15 @@ SignalStage _dspStage(MaDspDetails dsp) {
     if (dsp.outputGain.abs() >= 0.05) l10n.dspGain(decibels(dsp.outputGain)),
   ];
   return parts.isEmpty
-      ? SignalStage(title: title, detail: l10n.stageOff, mark: StageMark.intact)
+      ? SignalStage(
+          kind: StageKind.dsp,
+          title: title,
+          detail: l10n.stageOff,
+          mark: StageMark.intact,
+        )
       : SignalStage(
           title: title,
+          kind: StageKind.dsp,
           detail: parts.join(' · '),
           mark: StageMark.adjusted,
         );

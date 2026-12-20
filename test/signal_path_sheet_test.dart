@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puffer/app/providers.dart';
+import 'package:puffer/core/audio_output.dart';
 import 'package:puffer/app/signal_path_providers.dart';
 import 'package:puffer/data/subsonic/models.dart';
 import 'package:puffer/features/now_playing/signal_path_sheet.dart';
@@ -16,12 +17,15 @@ void main() {
       final track = Track({'id': 't1', 'title': 'Song', 'suffix': 'flac'});
       const path = SignalPath([
         SignalStage(
+          kind: StageKind.source,
           title: 'Source',
           detail: 'File on the server',
           badge: 'FLAC 24/96',
           mark: StageMark.intact,
         ),
         SignalStage(
+          kind: StageKind.output,
+          device: OutputKind.bluetooth,
           title: 'Output',
           detail: 'AirPods Pro',
           note: 'Bluetooth',

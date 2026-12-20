@@ -53,12 +53,24 @@ final signalPathProvider = Provider.autoDispose<SignalPath?>((ref) {
   final thisPhone = ref.watch(
     ownPlayerIdsProvider.select((ids) => ids.contains(output)),
   );
+  final item = switch (queue.$1) {
+    final MaJson item => MaQueueItem(item),
+    _ => null,
+  };
+  final instance = item?.streamDetails?.provider;
   return speakerSignalPath(
     track: track,
-    item: switch (queue.$1) {
-      final MaJson item => MaQueueItem(item),
-      _ => null,
-    },
+    item: item,
+    providerName: instance == null
+        ? null
+        : ref.watch(
+            maMusicProvidersProvider.select(
+              (p) => p.value
+                  ?.where((p) => p.instanceId == instance)
+                  .firstOrNull
+                  ?.name,
+            ),
+          ),
     queue: current,
     player: player,
     playerId: output,

@@ -196,13 +196,18 @@ final maQueuesProvider = StreamProvider<Map<String, MaQueue>>((ref) async* {
 });
 
 /// OpenSubsonic providers configured in Music Assistant.
-final maSubsonicProvidersProvider = FutureProvider<List<MaProvider>>((
-  ref,
-) async {
+/// The music providers of Music Assistant, asked once a connection; empty while it is not connected.
+final maMusicProvidersProvider = FutureProvider<List<MaProvider>>((ref) async {
   final client = ref.watch(maClientProvider);
   final status = ref.watch(maStatusProvider).value;
   if (client == null || status != MaConnectionStatus.connected) return const [];
-  final providers = await client.musicProviders();
+  return client.musicProviders();
+});
+
+final maSubsonicProvidersProvider = FutureProvider<List<MaProvider>>((
+  ref,
+) async {
+  final providers = await ref.watch(maMusicProvidersProvider.future);
   return providers.where((p) => p.domain == 'opensubsonic').toList();
 });
 

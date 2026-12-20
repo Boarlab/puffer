@@ -304,6 +304,9 @@ class MaStreamDetails {
 
   final MaJson json;
 
+  /// The instance of the provider Music Assistant reads the item from.
+  String? get provider => json['provider'] as String?;
+
   /// The format Music Assistant reads from the provider.
   MaAudioFormat? get audioFormat => switch (json['audio_format']) {
     final MaJson f => MaAudioFormat(f),

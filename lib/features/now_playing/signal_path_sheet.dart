@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../app/providers.dart';
 import '../../app/signal_path_providers.dart';
+import '../../core/audio_output.dart';
 import '../../data/subsonic/models.dart';
 import '../../l10n/l10n.dart';
 import '../../playback/signal_path.dart';
@@ -13,8 +15,8 @@ import '../../ui/widgets/artwork.dart';
 import '../../ui/widgets/format_badge.dart';
 import 'song_info.dart';
 
-/// Opens the signal path of the song that plays, from the format badges of the player, with the streaming quality and the song info a tap further.
-Future<void> showSignalPath(BuildContext context, Track track) =>
+/// Opens the signal path of what plays, from the format badges of the player, with the streaming quality and the song info of a Subsonic [track] a tap further.
+Future<void> showSignalPath(BuildContext context, Track? track) =>
     showSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -29,6 +31,43 @@ Color markColor(BuildContext context, StageMark mark) => switch (mark) {
   StageMark.unknown => context.faint,
 };
 
+/// The icon of [stage], in [color]: the Music Assistant mark for its stages, else what the stage is, and for the output of this device the kind of device.
+Widget stageIcon(SignalStage stage, Color color, {double size = 22}) =>
+    switch (stage.kind) {
+      StageKind.providerSource || StageKind.musicAssistant => SvgPicture.asset(
+        'assets/icons/music-assistant.svg',
+        width: size,
+        height: size,
+        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+      ),
+      _ => Icon(_stageIconData(stage), size: size, color: color),
+    };
+
+IconData _stageIconData(SignalStage stage) => switch (stage.kind) {
+  // The server icon of the Subsonic server everywhere in the app.
+  StageKind.source => Icons.dns_outlined,
+  StageKind.providerSource || StageKind.musicAssistant => Icons.hub_outlined,
+  StageKind.downloaded => Icons.download_done,
+  StageKind.streamed => Icons.cloud_outlined,
+  StageKind.loudness => Icons.graphic_eq,
+  StageKind.crossfade => Icons.compare_arrows,
+  StageKind.decoder => Icons.memory,
+  StageKind.sendspin => Icons.wifi_tethering,
+  StageKind.dsp => Icons.tune,
+  StageKind.output => switch (stage.device) {
+    OutputKind.speaker => Icons.volume_up_outlined,
+    OutputKind.wired => Icons.headphones,
+    OutputKind.usb => Icons.usb,
+    OutputKind.bluetooth => Icons.bluetooth_audio,
+    OutputKind.airplay => Icons.airplay,
+    OutputKind.hdmi => Icons.tv,
+    OutputKind.car => Icons.directions_car_outlined,
+    OutputKind.systemDefault ||
+    OutputKind.other ||
+    null => Icons.speaker_outlined,
+  },
+};
+
 StageMark _verdictMark(PathVerdict verdict) => switch (verdict) {
   PathVerdict.bitPerfect => StageMark.intact,
   PathVerdict.lossless => StageMark.unknown,
@@ -39,16 +78,17 @@ StageMark _verdictMark(PathVerdict verdict) => switch (verdict) {
 class _SignalPathSheet extends ConsumerWidget {
   const _SignalPathSheet(this.track);
 
-  final Track track;
+  final Track? track;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final track = this.track;
     final path = ref.watch(signalPathProvider);
     final verdict = path?.verdict;
     // The badges take the colour of the artwork of the song, as in the player the sheet opens from.
     final badgeColour = artworkScheme(
       ref,
-      track.coverArt,
+      track?.coverArt,
       Theme.of(context).brightness,
     )?.primary;
     return FormatBadgeColour(
@@ -92,9 +132,9 @@ class _SignalPathSheet extends ConsumerWidget {
                     last: i == path.stages.length - 1,
                     badges: [for (final s in path.stages) ?s.badge],
                   ),
-              const Divider(height: 24),
-              // Offline, nothing streams.
-              if (!ref.watch(isOfflineProvider))
+              if (track != null) const Divider(height: 24),
+              // Offline, nothing streams; an item of Music Assistant alone does not come from the Subsonic server.
+              if (track != null && !ref.watch(isOfflineProvider))
                 ListTile(
                   leading: const Icon(Icons.tune),
                   title: Text(l10n.streamingQuality),
@@ -105,15 +145,16 @@ class _SignalPathSheet extends ConsumerWidget {
                     showQualitySheet(context);
                   },
                 ),
-              ListTile(
-                leading: const Icon(Icons.info_outline),
-                title: Text(l10n.songInfo),
-                trailing: Icon(Icons.chevron_right, color: context.faint),
-                onTap: () {
-                  Navigator.pop(context);
-                  showSongInfo(context, track);
-                },
-              ),
+              if (track != null)
+                ListTile(
+                  leading: const Icon(Icons.info_outline),
+                  title: Text(l10n.songInfo),
+                  trailing: Icon(Icons.chevron_right, color: context.faint),
+                  onTap: () {
+                    Navigator.pop(context);
+                    showSongInfo(context, track);
+                  },
+                ),
               const SizedBox(height: 8),
             ],
           ),
@@ -137,7 +178,7 @@ class _Dot extends StatelessWidget {
   );
 }
 
-/// A stage: its marker on the line that joins the stages, its title, what it does, and a note below.
+/// A stage: its icon, in the colour of its mark, on the line that joins the stages, its title, what it does, and a note below.
 class _StageRow extends StatelessWidget {
   const _StageRow(
     this.stage, {
@@ -166,10 +207,13 @@ class _StageRow extends StatelessWidget {
               children: [
                 Container(
                   width: 2,
-                  height: 14,
+                  height: 8,
                   color: first ? Colors.transparent : line,
                 ),
-                _Dot(markColor(context, stage.mark)),
+                // The screen reader reads the title and detail of the stage; the icon only shows them.
+                ExcludeSemantics(
+                  child: stageIcon(stage, markColor(context, stage.mark)),
+                ),
                 Expanded(
                   child: Container(
                     width: 2,

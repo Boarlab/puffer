@@ -915,7 +915,7 @@ class _FormatBadges extends StatelessWidget {
       label: external ? l10n.songInfoExternalProvider : l10n.songInfo,
       child: InkWell(
         borderRadius: BorderRadius.circular(4),
-        onTap: track == null ? null : () => showSignalPath(context, track),
+        onTap: () => showSignalPath(context, track),
         child: Padding(
           padding: const EdgeInsets.all(4),
           child: FormatBadge(
