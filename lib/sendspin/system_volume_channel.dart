@@ -4,9 +4,14 @@ import 'package:flutter/services.dart';
 
 import 'system_volume.dart';
 
-/// The media volume of Android ([AudioManager.STREAM_MUSIC]), or null on platforms where the app does not set the volume of the device: the speaker scales its samples there.
+/// The volume of the device where the app sets it: the media volume on Android, the default output on macOS (Core Audio), Windows (WASAPI) and Linux (PipeWire or PulseAudio). Null on iOS, which lets an app read the volume but not set it, so the speaker scales its samples there.
 SystemVolume? platformSystemVolume() =>
-    Platform.isAndroid ? const _ChannelSystemVolume() : null;
+    Platform.isAndroid ||
+        Platform.isMacOS ||
+        Platform.isWindows ||
+        Platform.isLinux
+    ? const _ChannelSystemVolume()
+    : null;
 
 class _ChannelSystemVolume implements SystemVolume {
   const _ChannelSystemVolume();

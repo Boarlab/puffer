@@ -114,4 +114,48 @@ void main() {
     await v.setMuted(true);
     expect(output.gain, (40, true));
   });
+
+  test(
+    'a device whose volume cannot be read leaves the volume to the samples',
+    () async {
+      final output = GainOutput();
+      final v = SpeakerVolume(output, BrokenSystemVolume(failRead: true));
+      await v.follow(() {});
+      expect(v.system, isNull);
+      await v.setVolume(30);
+      expect(output.gain, (30, false));
+    },
+  );
+
+  test(
+    'a device that refuses a volume scales the samples from then on',
+    () async {
+      final output = GainOutput();
+      final system = BrokenSystemVolume(failSet: true);
+      final v = SpeakerVolume(output, system);
+      await v.follow(() {});
+      expect(output.gain, (100, false));
+      await v.setVolume(30);
+      expect(v.system, isNull);
+      expect(output.gain, (30, false));
+      expect(system.listened, isFalse);
+    },
+  );
+}
+
+/// A device volume that fails, as on a computer with no sound server or an output with no volume control.
+class BrokenSystemVolume extends FakeSystemVolume {
+  BrokenSystemVolume({this.failRead = false, this.failSet = false});
+
+  final bool failRead;
+  final bool failSet;
+
+  @override
+  Future<VolumeState> read() =>
+      failRead ? Future.error(Exception('no sound server')) : super.read();
+
+  @override
+  Future<void> setVolume(int volume) => failSet
+      ? Future.error(Exception('no volume control'))
+      : super.setVolume(volume);
 }

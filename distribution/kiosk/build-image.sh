@@ -55,9 +55,9 @@ cp --remove-destination /etc/resolv.conf "$root/etc/resolv.conf"
 chroot "$root" /bin/bash -euo pipefail <<'EOF'
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-# cage is the Wayland compositor that shows one app full screen, and wlr-randr turns its screens; PipeWire lets the player and the Sendspin speaker share the sound card.
+# cage is the Wayland compositor that shows one app full screen, and wlr-randr turns its screens; PipeWire lets the player and the Sendspin speaker share the sound card, and libpulse-mainloop-glib0 lets Music Assistant set its volume.
 apt-get install -y --no-install-recommends \
-  cage wlr-randr libgtk-3-0t64 libmpv2 libsecret-1-0 libegl1 libgles2 libgl1-mesa-dri \
+  cage wlr-randr libgtk-3-0t64 libmpv2 libsecret-1-0 libpulse-mainloop-glib0 libegl1 libgles2 libgl1-mesa-dri \
   dbus-user-session pipewire pipewire-alsa pipewire-pulse wireplumber python3
 apt-get clean
 rm -rf /var/lib/apt/lists/*

@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "system_volume.h"
 #include "win32_window.h"
 
 // A window that does nothing but host a Flutter view.
@@ -28,6 +29,9 @@ class FlutterWindow : public Win32Window {
 
   // The Flutter instance hosted by this window.
   std::unique_ptr<flutter::FlutterViewController> flutter_controller_;
+
+  // The volume of the default output, which the Sendspin speaker sets and follows.
+  std::unique_ptr<SystemVolume> system_volume_;
 
   // Whether the window was maximised when it last closed, so it shows maximised.
   bool maximized_ = false;
