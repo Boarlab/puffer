@@ -40,6 +40,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          # Keeps the Gradle downloads between runs, so a build asks Maven Central and the Gradle plugin portal only for what changed; both refuse runners that ask too often (HTTP 429). A release on a tag reads the cache that CI writes on main.
+          cache: gradle
 
       - uses: subosito/flutter-action@v2
         with:
