@@ -52,7 +52,7 @@ jobs:
       - name: Bundle
         run: flatpak build-bundle repo puffer-${{ matrix.arch }}.flatpak io.github.boarlab.puffer
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: puffer-${{ matrix.arch }}.flatpak
           path: distribution/flathub/puffer-${{ matrix.arch }}.flatpak
