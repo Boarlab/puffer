@@ -115,9 +115,10 @@ class WatchBridge {
         Pointer<Uint8> Function(int, Pointer<Int64>)
       >('wb_http_take_body');
   late final _free = _library
-      .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
-        'wb_free',
-      );
+      .lookupFunction<
+        Void Function(Pointer<Void>),
+        void Function(Pointer<Void>)
+      >('wb_free');
 
   String? _takeString(Pointer<Utf8> pointer) {
     if (pointer == nullptr) return null;

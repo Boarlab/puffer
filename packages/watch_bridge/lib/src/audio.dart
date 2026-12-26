@@ -33,6 +33,9 @@ class QueueEntry {
   };
 }
 
+/// A flag of the native snapshot, which Objective-C may write as a boolean or as 0 and 1.
+bool _flag(Object? value) => value == true || (value is num && value != 0);
+
 /// Whether the audio session may play: watchOS asks for headphones the first time, and refuses when the person cancels.
 enum AudioSession { inactive, pending, active, failed }
 
@@ -52,10 +55,10 @@ class AudioSnapshot {
 
   factory AudioSnapshot.fromJson(Map<String, dynamic> json) => AudioSnapshot(
     index: json['index'] as int? ?? 0,
-    playing: json['playing'] as bool? ?? false,
-    buffering: json['buffering'] as bool? ?? false,
-    advancing: json['advancing'] as bool? ?? false,
-    ended: json['ended'] as bool? ?? false,
+    playing: _flag(json['playing']),
+    buffering: _flag(json['buffering']),
+    advancing: _flag(json['advancing']),
+    ended: _flag(json['ended']),
     position: Duration(
       milliseconds: (((json['position'] as num?) ?? 0) * 1000).round(),
     ),

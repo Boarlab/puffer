@@ -50,6 +50,20 @@ void main() {
     );
   });
 
+  test('reads flags written as numbers', () {
+    final snapshot = AudioSnapshot.fromJson({
+      'playing': 1,
+      'buffering': 0,
+      'advancing': true,
+      'ended': false,
+      'at': 0,
+    });
+    expect(snapshot.playing, isTrue);
+    expect(snapshot.buffering, isFalse);
+    expect(snapshot.advancing, isTrue);
+    expect(snapshot.ended, isFalse);
+  });
+
   test('is absent outside a watch build', () {
     expect(WatchBridge.instance, isNull);
   });

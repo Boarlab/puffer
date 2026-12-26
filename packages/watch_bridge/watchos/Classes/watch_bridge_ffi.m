@@ -362,8 +362,9 @@ static void *kWBObserverContext = &kWBObserverContext;
   NSMutableDictionary *snapshot = [@{
     @"index" : @(self.index),
     @"playing" : @(self.wantsPlay),
-    @"buffering" : @(self.wantsPlay && status == AVPlayerTimeControlStatusWaitingToPlayAtSpecifiedRate),
-    @"advancing" : @(status == AVPlayerTimeControlStatusPlaying),
+    // A C comparison is an int, which JSON would write as 0 or 1; the casts make them booleans.
+    @"buffering" : @((BOOL)(self.wantsPlay && status == AVPlayerTimeControlStatusWaitingToPlayAtSpecifiedRate)),
+    @"advancing" : @((BOOL)(status == AVPlayerTimeControlStatusPlaying)),
     @"ended" : @(self.ended),
     @"position" : @(isnan(position) ? 0 : position),
     @"at" : @(wb_now_ms()),
