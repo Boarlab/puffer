@@ -36,7 +36,9 @@ jobs:
           jq -n --arg token "$TOKEN" '{token: $token}' > ~/.flutter-watchos/credentials.json
 
       - name: Align the Flutter version
-        run: sed -i '' -E "s/^  flutter: [0-9.]+$/  flutter: $WATCHOS_FLUTTER/" pubspec.yaml
+        run: |
+          sed -i '' -E "s/^  flutter: [0-9.]+$/  flutter: $WATCHOS_FLUTTER/" pubspec.yaml
+          grep -E '^  (sdk|flutter): ' pubspec.yaml
 
       - run: flutter-watchos precache
       - run: flutter-watchos doctor -v
