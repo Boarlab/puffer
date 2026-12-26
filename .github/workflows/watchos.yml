@@ -1,6 +1,6 @@
 name: watchOS
 
-# Builds the Apple Watch app (lib/main_watch.dart) with flutter-watchos for the Simulator, runs it there and uploads a screenshot. Until watchos/ is committed, the job generates it with `flutter-watchos create` and uploads it with the changes it made to ios/.
+# Builds the Apple Watch app (lib/main_watch.dart) with flutter-watchos for the Simulator, runs it there and uploads a screenshot. watchos/ came from `flutter-watchos create . --platforms=watchos --org io.github.boarlab --project-name puffer`.
 on:
   push:
     branches: [feat/watchos]
@@ -43,22 +43,11 @@ jobs:
       - run: flutter-watchos precache
       - run: flutter-watchos doctor -v
 
-      - name: Generate watchos/
+      # The companion wiring (the embed phase in ios/, WKCompanionAppBundleIdentifier) is committed; `host` repairs it when it drifts, and the job fails so the repair gets committed.
+      - name: Check the companion wiring
         run: |
-          if [ ! -d watchos ]; then
-            flutter-watchos create . --platforms=watchos --org io.github.boarlab --project-name puffer
-          fi
           flutter-watchos host
-          mkdir -p "$RUNNER_TEMP/generated"
-          git status --porcelain > "$RUNNER_TEMP/generated/status.txt"
-          git diff > "$RUNNER_TEMP/generated/changes.diff"
-          cp -R watchos "$RUNNER_TEMP/generated/watchos"
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: watchos-generated
-          path: ${{ runner.temp }}/generated
-          retention-days: 7
+          git diff --exit-code -- ios watchos
 
       - run: flutter-watchos pub get
       - run: flutter-watchos build watchos --simulator -t lib/main_watch.dart
@@ -83,6 +72,11 @@ jobs:
           sleep 20
           mkdir -p "$RUNNER_TEMP/screenshots"
           xcrun simctl io "$udid" screenshot "$RUNNER_TEMP/screenshots/watch.png"
+          # Also in the log, for machines whose proxy refuses the artifact storage.
+          echo "::group::watch.png (base64)"
+          base64 -i "$RUNNER_TEMP/screenshots/watch.png" | tr -d '\n'
+          echo
+          echo "::endgroup::"
 
       - uses: actions/upload-artifact@v4
         if: always()
