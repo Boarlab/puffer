@@ -1,39 +1,30 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+import 'package:watch_bridge/watch_bridge.dart';
 
-import 'ui/theme.dart';
+import 'watch/watch_app.dart';
+import 'watch/watch_providers.dart';
 
-/// The Apple Watch app, built with flutter-watchos (`-t lib/main_watch.dart`). It imports no plugin of the phone app, since a watch build loads only plugins that declare watchOS.
-void main() => runApp(const PufferWatchApp());
-
-class PufferWatchApp extends StatelessWidget {
-  const PufferWatchApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Puffer',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.dark),
-      home: const _Placeholder(),
-    );
-  }
-}
-
-class _Placeholder extends StatelessWidget {
-  const _Placeholder();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Scaffold(
-      body: Center(
-        child: Text(
-          'Puffer',
-          style: theme.textTheme.headlineSmall?.copyWith(
-            color: theme.colorScheme.primary,
-          ),
+/// The Apple Watch app, built with flutter-watchos (`-t lib/main_watch.dart`). It uses no plugin of the phone app, since a watch build loads only plugins that declare watchOS.
+///
+/// With stock Flutter (`flutter run -d linux -t lib/main_watch.dart`) it runs with a plain HTTP client and a silent player, to work on the screens without a Mac.
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // watchOS ends an app above about 300 MB; covers on a watch are small, so 24 MB of decoded images is plenty.
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 24 << 20;
+  final bridge = WatchBridge.instance;
+  runApp(
+    ProviderScope(
+      overrides: [
+        watchHttpClientProvider.overrideWithValue(
+          bridge != null ? UrlSessionClient(bridge) : http.Client(),
         ),
-      ),
-    );
-  }
+        watchAudioProvider.overrideWithValue(
+          bridge != null ? NativeAudio(bridge) : SilentAudio(),
+        ),
+      ],
+      child: const PufferWatchApp(),
+    ),
+  );
 }

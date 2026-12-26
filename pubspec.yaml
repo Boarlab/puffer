@@ -31,6 +31,10 @@ environment:
 dependencies:
   pcm_player:
     path: packages/pcm_player
+  # The Apple Watch app (lib/main_watch.dart): audio and HTTP through URLSession, and the keychain. Both carry native code only for flutter-watchos, which other builds ignore.
+  watch_bridge:
+    path: packages/watch_bridge
+  flutter_secure_storage_watchos: ^0.1.0
   # Material and Cupertino, which the Flutter SDK deprecated in 3.47 for these packages.
   material_ui: ^1.12.0
   cupertino_ui: ^1.1.7

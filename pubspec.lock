@@ -579,6 +579,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.1"
+  flutter_secure_storage_watchos:
+    dependency: "direct main"
+    description:
+      name: flutter_secure_storage_watchos
+      sha256: bdcb4ec91b727a079daff035bc97dbfe91f42ab2d62e4795b7c6b22ac247b9fd
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.0"
   flutter_secure_storage_web:
     dependency: transitive
     description:
@@ -1512,6 +1520,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.7.0"
+  watch_bridge:
+    dependency: "direct main"
+    description:
+      path: "packages/watch_bridge"
+      relative: true
+    source: path
+    version: "0.0.1"
   watcher:
     dependency: transitive
     description:
