@@ -24,6 +24,18 @@ class WatchNowPlaying {
 const watchStreamFormat = 'mp3';
 const watchStreamBitRate = 128;
 
+/// The stream of song [id] for the watch. AVPlayer reads a stream by byte ranges, which a transcoded stream of unknown length cannot answer, so the server estimates the length (`estimateContentLength`, Subsonic API 1.8.0).
+Uri watchStreamUri(SubsonicClient client, String id) {
+  final uri = client.streamUri(
+    id,
+    format: watchStreamFormat,
+    maxBitRate: watchStreamBitRate,
+  );
+  return uri.replace(
+    queryParameters: {...uri.queryParameters, 'estimateContentLength': 'true'},
+  );
+}
+
 /// The edge of the cover Now Playing shows, in pixels.
 const watchNowPlayingArtworkSize = 300;
 
@@ -73,11 +85,7 @@ class WatchPlayer {
     _audio.setQueue([
       for (final t in _queue)
         QueueEntry(
-          url: client.streamUri(
-            t.id,
-            format: watchStreamFormat,
-            maxBitRate: watchStreamBitRate,
-          ),
+          url: watchStreamUri(client, t.id),
           title: t.title,
           artist: t.artist,
           album: t.album,

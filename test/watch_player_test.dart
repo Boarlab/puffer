@@ -57,6 +57,7 @@ void main() {
     expect(url.queryParameters['id'], 'a');
     expect(url.queryParameters['format'], watchStreamFormat);
     expect(url.queryParameters['maxBitRate'], '$watchStreamBitRate');
+    expect(url.queryParameters['estimateContentLength'], 'true');
     expect(audio.queue.first.artwork?.queryParameters['size'], '300');
     expect(jsonEncode(audio.queue.first.toJson()), contains('"duration":200'));
   });

@@ -22,9 +22,7 @@ Future<void> main(List<String> args) async {
         response.headers.contentType = ContentType('image', 'png');
         response.add(cover);
       case 'stream' || 'download':
-        response.headers.contentType = ContentType('audio', 'wav');
-        response.headers.contentLength = silence.length;
-        response.add(silence);
+        _sendRange(request, response, silence, ContentType('audio', 'wav'));
       default:
         final file = File('${here.path}/$endpoint.json');
         if (file.existsSync()) {
@@ -36,6 +34,37 @@ Future<void> main(List<String> args) async {
     }
     await response.close();
   }
+}
+
+/// Sends [bytes] whole, or the part a `Range: bytes=a-b` header asks for, as a server does for a file; AVPlayer reads media that way.
+void _sendRange(
+  HttpRequest request,
+  HttpResponse response,
+  Uint8List bytes,
+  ContentType type,
+) {
+  response.headers.contentType = type;
+  response.headers.set(HttpHeaders.acceptRangesHeader, 'bytes');
+  final range = RegExp(r'^bytes=(\d*)-(\d*)$')
+      .firstMatch(request.headers.value(HttpHeaders.rangeHeader) ?? '');
+  if (range == null) {
+    response.headers.contentLength = bytes.length;
+    if (request.method != 'HEAD') response.add(bytes);
+    return;
+  }
+  final start = int.tryParse(range.group(1)!) ?? 0;
+  final end = (int.tryParse(range.group(2)!) ?? bytes.length - 1).clamp(
+    start,
+    bytes.length - 1,
+  );
+  stdout.writeln('  range $start-$end');
+  response.statusCode = HttpStatus.partialContent;
+  response.headers.set(
+    HttpHeaders.contentRangeHeader,
+    'bytes $start-$end/${bytes.length}',
+  );
+  response.headers.contentLength = end - start + 1;
+  if (request.method != 'HEAD') response.add(bytes.sublist(start, end + 1));
 }
 
 /// [length] of silence as 16-bit mono PCM at 22050 Hz in a WAV file.

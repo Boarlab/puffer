@@ -30,7 +30,9 @@ class CoverImage extends ImageProvider<CoverImage> {
       MultiFrameImageStreamCompleter(codec: _load(decode), scale: 1);
 
   Future<ui.Codec> _load(ImageDecoderCallback decode) async {
-    final response = await httpClient.get(client.coverArtUri(coverId, size: size));
+    final response = await httpClient.get(
+      client.coverArtUri(coverId, size: size),
+    );
     if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
       throw StateError('Cover $coverId: HTTP ${response.statusCode}');
     }

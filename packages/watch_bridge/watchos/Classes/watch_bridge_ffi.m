@@ -278,6 +278,9 @@ static void *kWBObserverContext = &kWBObserverContext;
         }
         [self enqueueNext];
       }
+    } else if ([keyPath isEqualToString:@"timeControlStatus"]) {
+      // A song plays, so an error of an earlier one no longer applies.
+      if (self.player.timeControlStatus == AVPlayerTimeControlStatusPlaying) self.error = nil;
     } else if ([keyPath isEqualToString:@"currentItem.status"]) {
       AVPlayerItem *item = self.player.currentItem;
       if (item.status == AVPlayerItemStatusFailed) {
