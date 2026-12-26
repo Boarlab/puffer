@@ -13,7 +13,8 @@ concurrency:
 jobs:
   build-watchos:
     name: Build watchOS (Simulator)
-    runs-on: xcode-27
+    # flutter-watchos needs Xcode 26 or later on Apple Silicon, which macos-latest has; the xcode-27 runners are often short.
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
 
@@ -102,10 +103,11 @@ jobs:
   # The build the release uploads to TestFlight, with the watch app inside, which App Store Connect validates here without receiving it.
   ipa:
     name: Signed iOS build with the watch app
-    # After the Simulator job: the xcode-27 runners take one job at a time, and a job that waits for one gives up after 15 minutes.
+    # After the Simulator job, so a run takes one macOS runner at a time.
     needs: [version, build-watchos]
     uses: ./.github/workflows/ios.yml
     with:
       version: ${{ needs.version.outputs.version }}
       validate: true
+      runner: macos-latest
     secrets: inherit
