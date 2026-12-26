@@ -87,6 +87,10 @@ jobs:
       - name: Build the watch app
         if: env.WATCH == 'true'
         run: |
+          # On failure, the end of the output also goes into an annotation, which the API serves where the log storage is out of reach.
+          log="$RUNNER_TEMP/watch-build.log"
+          exec > >(tee "$log") 2>&1
+          trap 'echo "::error title=Build the watch app::$(tail -n 60 "$log" | grep -v -E "has a watchOS implementation|pub add" | sed -e "s/%/%25/g" | awk "{printf \"%s%%0A\", \$0}")"' ERR
           flutter-watchos pub get
           fastlane run update_code_signing_settings \
             path:watchos/Runner.xcodeproj \
