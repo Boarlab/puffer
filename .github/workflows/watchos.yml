@@ -102,7 +102,8 @@ jobs:
   # The build the release uploads to TestFlight, with the watch app inside, which App Store Connect validates here without receiving it.
   ipa:
     name: Signed iOS build with the watch app
-    needs: version
+    # After the Simulator job: the xcode-27 runners take one job at a time, and a job that waits for one gives up after 15 minutes.
+    needs: [version, build-watchos]
     uses: ./.github/workflows/ios.yml
     with:
       version: ${{ needs.version.outputs.version }}
