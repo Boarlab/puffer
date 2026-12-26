@@ -1,0 +1,209 @@
+name: iOS
+
+# Builds the iOS app with the Apple Watch app inside it. The release calls it to upload the build to TestFlight; the watchOS workflow calls it to have App Store Connect validate the same build without uploading it.
+#
+# Secrets (the caller passes them with `secrets: inherit`). Without IOS_DIST_CERT_P12 and IOS_PROFILE the IPA is built unsigned, without the watch app; without IOS_WATCH_PROFILE or FLUTTERWATCH_TOKEN it is signed without the watch app; without the three ASC_* secrets it is neither validated nor uploaded.
+#   IOS_DIST_CERT_P12         base64 of the Apple Distribution certificate with its private key, as .p12
+#   IOS_DIST_CERT_PASSWORD    password of the .p12
+#   IOS_PROFILE               base64 of the App Store provisioning profile for io.github.boarlab.puffer
+#   IOS_WATCH_PROFILE         base64 of the App Store provisioning profile for io.github.boarlab.puffer.watchkitapp, made with the same certificate
+#   FLUTTERWATCH_TOKEN        flutterwatch.dev API token, for the watchOS release engine
+#   ASC_KEY_ID                App Store Connect API key (App Manager role): key ID
+#   ASC_ISSUER_ID             issuer ID
+#   ASC_KEY_P8                contents of the AuthKey_<id>.p8 file
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: The version of pubspec.yaml, X.Y.Z, for the file names.
+        type: string
+        required: true
+      upload:
+        description: Upload the signed build to TestFlight.
+        type: boolean
+        default: false
+      validate:
+        description: Have App Store Connect validate the signed build, without uploading it.
+        type: boolean
+        default: false
+
+jobs:
+  ios:
+    # App Store Connect requires the iOS 27 SDK from April 2027 (ITMS-90725); macos-latest has Xcode 26 only.
+    runs-on: xcode-27
+    env:
+      VERSION: ${{ inputs.version }}
+      # Signing starts once its secrets exist, the watch app once its profile and the flutterwatch.dev token exist too, and App Store Connect once its key exists.
+      SIGNED: ${{ secrets.IOS_DIST_CERT_P12 != '' && secrets.IOS_PROFILE != '' }}
+      WATCH: ${{ secrets.IOS_DIST_CERT_P12 != '' && secrets.IOS_PROFILE != '' && secrets.IOS_WATCH_PROFILE != '' && secrets.FLUTTERWATCH_TOKEN != '' }}
+      ASC: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8 != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the distribution certificate and profiles
+        if: env.SIGNED == 'true'
+        env:
+          CERT_P12: ${{ secrets.IOS_DIST_CERT_P12 }}
+          CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+          PROFILE: ${{ secrets.IOS_PROFILE }}
+          WATCH_PROFILE: ${{ secrets.IOS_WATCH_PROFILE }}
+        run: |
+          # A keychain of its own for this run, deleted at the end.
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          keychain_password=$(openssl rand -hex 16)
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          echo "$CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -P "$CERT_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
+          security set-key-partition-list -S apple-tool:,apple: -k "$keychain_password" "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+
+          # Installs a profile and prints its name.
+          install_profile() {
+            local profile="$RUNNER_TEMP/$1.mobileprovision"
+            echo "$2" | base64 --decode > "$profile"
+            security cms -D -i "$profile" > "$RUNNER_TEMP/$1.plist"
+            local uuid
+            uuid=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$RUNNER_TEMP/$1.plist")
+            mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+            cp "$profile" "$HOME/Library/MobileDevice/Provisioning Profiles/$uuid.mobileprovision"
+            /usr/libexec/PlistBuddy -c 'Print Name' "$RUNNER_TEMP/$1.plist"
+          }
+          echo "PROFILE_NAME=$(install_profile ios "$PROFILE")" >> "$GITHUB_ENV"
+          team=$(/usr/libexec/PlistBuddy -c 'Print TeamIdentifier:0' "$RUNNER_TEMP/ios.plist")
+          echo "TEAM_ID=$team" >> "$GITHUB_ENV"
+          if [ -n "$WATCH_PROFILE" ]; then
+            echo "WATCH_PROFILE_NAME=$(install_profile watch "$WATCH_PROFILE")" >> "$GITHUB_ENV"
+          fi
+
+      # The watch app first: the "Embed Prebuilt watchOS App" phase of the iOS app copies it from build/watchos/Release-watchos.
+      - uses: ./.github/actions/flutter-watchos
+        if: env.WATCH == 'true'
+        with:
+          token: ${{ secrets.FLUTTERWATCH_TOKEN }}
+
+      - name: Build the watch app
+        if: env.WATCH == 'true'
+        run: |
+          flutter-watchos pub get
+          fastlane run update_code_signing_settings \
+            path:watchos/Runner.xcodeproj \
+            use_automatic_signing:false \
+            targets:Runner \
+            build_configurations:Release \
+            team_id:"$TEAM_ID" \
+            code_sign_identity:"Apple Distribution" \
+            profile_name:"$WATCH_PROFILE_NAME" \
+            bundle_identifier:io.github.boarlab.puffer.watchkitapp
+          flutter-watchos build watchos --release -t lib/main_watch.dart
+          ls -d build/watchos/Release-watchos/Runner.app
+          # Back to the Flutter version of the phone app for the iOS build.
+          git checkout -- pubspec.yaml pubspec.lock
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Build unsigned IPA
+        if: env.SIGNED != 'true'
+        run: |
+          flutter build ios --release --no-codesign
+          mkdir -p dist Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qr "dist/puffer-$VERSION-unsigned.ipa" Payload
+
+      - name: Sign the app with the distribution profile
+        if: env.SIGNED == 'true'
+        # The project signs automatically for development; the release archive signs by hand with the profile, for the Runner target only.
+        run: |
+          fastlane run update_code_signing_settings \
+            path:ios/Runner.xcodeproj \
+            use_automatic_signing:false \
+            targets:Runner \
+            build_configurations:Release \
+            team_id:"$TEAM_ID" \
+            code_sign_identity:"Apple Distribution" \
+            profile_name:"$PROFILE_NAME" \
+            bundle_identifier:io.github.boarlab.puffer
+
+      - name: Build signed IPA
+        if: env.SIGNED == 'true'
+        run: |
+          watch_profile=""
+          if [ "$WATCH" = true ]; then
+            watch_profile="<key>io.github.boarlab.puffer.watchkitapp</key><string>$WATCH_PROFILE_NAME</string>"
+          fi
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>io.github.boarlab.puffer</key><string>$PROFILE_NAME</string>
+              $watch_profile
+            </dict>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          EOF
+          flutter build ipa --release --export-options-plist="$RUNNER_TEMP/ExportOptions.plist"
+          mkdir -p dist
+          cp build/ios/ipa/*.ipa "dist/puffer-$VERSION.ipa"
+
+      - name: Check that the watch app is inside
+        if: env.WATCH == 'true'
+        run: |
+          unzip -l "dist/puffer-$VERSION.ipa" | grep -E 'Payload/Runner.app/Watch/Runner.app/(Info.plist|Runner)$'
+          unzip -q -o "dist/puffer-$VERSION.ipa" 'Payload/Runner.app/Watch/Runner.app/*' -d "$RUNNER_TEMP/ipa"
+          codesign -dv "$RUNNER_TEMP/ipa/Payload/Runner.app/Watch/Runner.app" 2>&1 | grep -E 'Identifier|TeamIdentifier|Authority=Apple Distribution'
+
+      - name: Prepare the App Store Connect key
+        if: env.SIGNED == 'true' && env.ASC == 'true' && (inputs.upload || inputs.validate)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          # altool looks for the key under this name in this folder.
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          echo "$ASC_KEY_P8" > "$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8"
+
+      - name: Validate with App Store Connect
+        if: env.SIGNED == 'true' && env.ASC == 'true' && inputs.validate
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcrun altool --validate-app --type ios \
+            --file "dist/puffer-$VERSION.ipa" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+
+      - name: Upload to TestFlight
+        if: env.SIGNED == 'true' && env.ASC == 'true' && inputs.upload
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcrun altool --upload-app --type ios \
+            --file "dist/puffer-$VERSION.ipa" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+
+      - name: Remove the signing keychain and key
+        if: always() && env.SIGNED == 'true'
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true
+          rm -rf "$HOME/.appstoreconnect/private_keys"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: dist/*

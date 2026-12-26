@@ -10,11 +10,6 @@ concurrency:
   group: watchos-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # The flutter-watchos release and the Flutter version it pins. The watch build rewrites environment.flutter in pubspec.yaml to this version.
-  WATCHOS_TOOLCHAIN_TAG: v3.50.0-watchos.0.2.0
-  WATCHOS_FLUTTER: 3.50.0
-
 jobs:
   build-watchos:
     name: Build watchOS (Simulator)
@@ -22,26 +17,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install flutter-watchos
-        run: |
-          git clone --depth 1 --branch "$WATCHOS_TOOLCHAIN_TAG" https://github.com/flutterwatch/flutter-watchos.git "$RUNNER_TEMP/flutter-watchos"
-          echo "$RUNNER_TEMP/flutter-watchos/bin" >> "$GITHUB_PATH"
-
-      - name: Sign in to flutterwatch.dev
-        env:
-          TOKEN: ${{ secrets.FLUTTERWATCH_TOKEN }}
-        run: |
-          mkdir -p ~/.flutter-watchos
-          umask 077
-          jq -n --arg token "$TOKEN" '{token: $token}' > ~/.flutter-watchos/credentials.json
-
-      - name: Align the Flutter version
-        run: |
-          sed -i '' -E "s/^  flutter: [0-9.]+$/  flutter: $WATCHOS_FLUTTER/" pubspec.yaml
-          grep -E '^  (sdk|flutter): ' pubspec.yaml
-
-      - run: flutter-watchos precache
-      - run: flutter-watchos doctor -v
+      - uses: ./.github/actions/flutter-watchos
+        with:
+          token: ${{ secrets.FLUTTERWATCH_TOKEN }}
 
       # The companion wiring (the embed phase in ios/, WKCompanionAppBundleIdentifier) is committed; `host` repairs it when it drifts, and the job fails so the repair gets committed.
       - name: Check the companion wiring
@@ -68,7 +46,7 @@ jobs:
       # Recorded Subsonic responses on port 8099, which the Simulator reaches on the loopback of the runner.
       - name: Start the fixture server
         run: |
-          dart="$RUNNER_TEMP/flutter-watchos/flutter/bin/dart"
+          dart="$WATCHOS_DART"
           [ -x "$dart" ] || dart=dart
           nohup "$dart" test/fixtures/watch/fixture_server.dart 8099 > "$RUNNER_TEMP/fixture_server.log" 2>&1 &
           for i in $(seq 1 60); do
@@ -111,3 +89,22 @@ jobs:
           path: ${{ runner.temp }}/screenshots
           if-no-files-found: ignore
           retention-days: 7
+
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: v
+        run: echo "version=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([^+]+).*/\1/')" >> "$GITHUB_OUTPUT"
+
+  # The build the release uploads to TestFlight, with the watch app inside, which App Store Connect validates here without receiving it.
+  ipa:
+    name: Signed iOS build with the watch app
+    needs: version
+    uses: ./.github/workflows/ios.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      validate: true
+    secrets: inherit

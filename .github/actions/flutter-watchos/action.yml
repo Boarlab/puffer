@@ -1,0 +1,33 @@
+name: Set up flutter-watchos
+description: Installs the flutter-watchos toolchain that builds the Apple Watch app, signs it in to flutterwatch.dev, whose engines a release build needs, and points pubspec.yaml at the Flutter version the toolchain pins. Restore pubspec.yaml and pubspec.lock before a stock Flutter build in the same job.
+
+inputs:
+  token:
+    description: The flutterwatch.dev API token (the FLUTTERWATCH_TOKEN secret).
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Install and sign in to flutter-watchos
+      shell: bash
+      env:
+        # The flutter-watchos release and the Flutter version it pins; change both together.
+        TOOLCHAIN_TAG: v3.50.0-watchos.0.2.0
+        WATCHOS_FLUTTER: 3.50.0
+        TOKEN: ${{ inputs.token }}
+      run: |
+        git clone --depth 1 --branch "$TOOLCHAIN_TAG" https://github.com/flutterwatch/flutter-watchos.git "$RUNNER_TEMP/flutter-watchos"
+        echo "$RUNNER_TEMP/flutter-watchos/bin" >> "$GITHUB_PATH"
+        echo "WATCHOS_DART=$RUNNER_TEMP/flutter-watchos/flutter/bin/dart" >> "$GITHUB_ENV"
+        # `flutter-watchos login` writes this file; the CLI reads the token from nowhere else.
+        mkdir -p ~/.flutter-watchos
+        (umask 077 && jq -n --arg token "$TOKEN" '{token: $token}' > ~/.flutter-watchos/credentials.json)
+        sed -i '' -E "s/^  flutter: [0-9.]+$/  flutter: $WATCHOS_FLUTTER/" pubspec.yaml
+        grep -E '^  (sdk|flutter): ' pubspec.yaml
+
+    - name: Download the watchOS engines
+      shell: bash
+      run: |
+        flutter-watchos precache
+        flutter-watchos doctor -v
