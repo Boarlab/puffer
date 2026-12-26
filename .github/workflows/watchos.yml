@@ -1,0 +1,91 @@
+name: watchOS
+
+# Builds the Apple Watch app (lib/main_watch.dart) with flutter-watchos for the Simulator, runs it there and uploads a screenshot. Until watchos/ is committed, the job generates it with `flutter-watchos create` and uploads it with the changes it made to ios/.
+on:
+  push:
+    branches: [feat/watchos]
+  workflow_dispatch:
+
+concurrency:
+  group: watchos-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The flutter-watchos release and the Flutter version it pins. The watch build rewrites environment.flutter in pubspec.yaml to this version.
+  WATCHOS_TOOLCHAIN_TAG: v3.50.0-watchos.0.2.0
+  WATCHOS_FLUTTER: 3.50.0
+
+jobs:
+  build-watchos:
+    name: Build watchOS (Simulator)
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install flutter-watchos
+        run: |
+          git clone --depth 1 --branch "$WATCHOS_TOOLCHAIN_TAG" https://github.com/flutterwatch/flutter-watchos.git "$RUNNER_TEMP/flutter-watchos"
+          echo "$RUNNER_TEMP/flutter-watchos/bin" >> "$GITHUB_PATH"
+
+      - name: Sign in to flutterwatch.dev
+        env:
+          TOKEN: ${{ secrets.FLUTTERWATCH_TOKEN }}
+        run: |
+          mkdir -p ~/.flutter-watchos
+          umask 077
+          jq -n --arg token "$TOKEN" '{token: $token}' > ~/.flutter-watchos/credentials.json
+
+      - name: Align the Flutter version
+        run: sed -i '' -E "s/^  flutter: [0-9.]+$/  flutter: $WATCHOS_FLUTTER/" pubspec.yaml
+
+      - run: flutter-watchos precache
+      - run: flutter-watchos doctor -v
+
+      - name: Generate watchos/
+        run: |
+          if [ ! -d watchos ]; then
+            flutter-watchos create . --platforms=watchos --org io.github.boarlab --project-name puffer
+          fi
+          flutter-watchos host
+          mkdir -p "$RUNNER_TEMP/generated"
+          git status --porcelain > "$RUNNER_TEMP/generated/status.txt"
+          git diff > "$RUNNER_TEMP/generated/changes.diff"
+          cp -R watchos "$RUNNER_TEMP/generated/watchos"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watchos-generated
+          path: ${{ runner.temp }}/generated
+          retention-days: 7
+
+      - run: flutter-watchos pub get
+      - run: flutter-watchos build watchos --simulator -t lib/main_watch.dart
+
+      - name: Run on a watch Simulator and take a screenshot
+        run: |
+          xcrun simctl list runtimes
+          udid=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | test("watchOS")) | .value[]] | first | .udid // empty')
+          if [ -z "$udid" ]; then
+            xcodebuild -downloadPlatform watchOS
+            runtime=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "watchOS" and .isAvailable)] | last | .identifier')
+            type=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[] | select(.productFamily == "Apple Watch")] | last | .identifier')
+            udid=$(xcrun simctl create "Puffer Watch" "$type" "$runtime")
+          fi
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid"
+          app=$(find build -type d -name '*.app' -path '*simulator*' | head -1)
+          echo "App: $app"
+          bundle_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")
+          xcrun simctl install "$udid" "$app"
+          xcrun simctl launch "$udid" "$bundle_id"
+          sleep 20
+          mkdir -p "$RUNNER_TEMP/screenshots"
+          xcrun simctl io "$udid" screenshot "$RUNNER_TEMP/screenshots/watch.png"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: watchos-screenshots
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: ignore
+          retention-days: 7

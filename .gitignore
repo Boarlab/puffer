@@ -62,3 +62,6 @@ lib/l10n/app_localizations*.dart
 
 # Full-size screenshots from `make screenshots`, copied from here into the store listings.
 screenshots/out/
+
+# Local secrets
+.env
