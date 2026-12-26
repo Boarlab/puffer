@@ -1,6 +1,6 @@
 name: watchOS
 
-# Builds the Apple Watch app (lib/main_watch.dart) with flutter-watchos for the Simulator, runs it there and uploads a screenshot. watchos/ came from `flutter-watchos create . --platforms=watchos --org io.github.boarlab --project-name puffer`.
+# Tests the Apple Watch app (lib/main_watch.dart) on a watch Simulator against recorded Subsonic responses, then builds it with flutter-watchos and uploads a screenshot. watchos/ came from `flutter-watchos create . --platforms=watchos --org io.github.boarlab --project-name puffer`.
 on:
   push:
     branches: [feat/watchos]
@@ -50,9 +50,8 @@ jobs:
           git diff --exit-code -- ios watchos
 
       - run: flutter-watchos pub get
-      - run: flutter-watchos build watchos --simulator -t lib/main_watch.dart
 
-      - name: Run on a watch Simulator and take a screenshot
+      - name: Boot a watch Simulator
         run: |
           xcrun simctl list runtimes
           udid=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | test("watchOS")) | .value[]] | first | .udid // empty')
@@ -64,14 +63,41 @@ jobs:
           fi
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid"
+          echo "WATCH_UDID=$udid" >> "$GITHUB_ENV"
+
+      # Recorded Subsonic responses on port 8099, which the Simulator reaches on the loopback of the runner.
+      - name: Start the fixture server
+        run: |
+          dart="$RUNNER_TEMP/flutter-watchos/flutter/bin/dart"
+          [ -x "$dart" ] || dart=dart
+          nohup "$dart" test/fixtures/watch/fixture_server.dart 8099 > "$RUNNER_TEMP/fixture_server.log" 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8099/rest/ping > /dev/null && exit 0
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/fixture_server.log"
+          exit 1
+
+      - name: Test the watch app on the Simulator
+        run: flutter-watchos test integration_test/watch_app_test.dart -d "$WATCH_UDID"
+
+      - name: Requests the fixture server answered
+        if: always()
+        run: cat "$RUNNER_TEMP/fixture_server.log" || true
+
+      - run: flutter-watchos build watchos --simulator -t lib/main_watch.dart
+
+      # The test left the app signed in, so it opens on its home screen.
+      - name: Take a screenshot
+        run: |
           app=$(find build -type d -name '*.app' -path '*simulator*' | head -1)
           echo "App: $app"
           bundle_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")
-          xcrun simctl install "$udid" "$app"
-          xcrun simctl launch "$udid" "$bundle_id"
+          xcrun simctl install "$WATCH_UDID" "$app"
+          xcrun simctl launch "$WATCH_UDID" "$bundle_id"
           sleep 20
           mkdir -p "$RUNNER_TEMP/screenshots"
-          xcrun simctl io "$udid" screenshot "$RUNNER_TEMP/screenshots/watch.png"
+          xcrun simctl io "$WATCH_UDID" screenshot "$RUNNER_TEMP/screenshots/watch.png"
           # Also in the log, for machines whose proxy refuses the artifact storage.
           echo "::group::watch.png (base64)"
           base64 -i "$RUNNER_TEMP/screenshots/watch.png" | tr -d '\n'
