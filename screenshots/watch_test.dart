@@ -262,23 +262,19 @@ void main() {
       ),
     );
 
-    await tester.pumpWidget(app(_Store({})));
-    await shoot('1-sign-in');
-
-    await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(app(store));
-    await shoot('2-home');
+    await shoot('1-home');
 
     await tapRow('Recently added');
-    await shoot('3-albums');
+    await shoot('2-albums');
 
     await tapRow(album['name'] as String);
-    await shoot('4-album');
+    await shoot('3-album');
 
     await tester.tap(find.byIcon(Icons.play_arrow).first);
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    await shoot('5-now-playing');
+    await shoot('4-now-playing');
 
     for (var i = 0; i < 3; i++) {
       await back();
@@ -289,10 +285,10 @@ void main() {
     );
     await tester.pump(const Duration(seconds: 2));
     await tapRow('Speakers');
-    await shoot('6-speakers');
+    await shoot('5-speakers');
 
     await tapRow('Kitchen');
-    await shoot('7-speaker');
+    await shoot('6-speaker');
 
     // Everything on one sheet, to look at them side by side.
     final sheet = img.Image(
