@@ -276,7 +276,13 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await shoot('4-now-playing');
 
-    for (var i = 0; i < 3; i++) {
+    // The artist under the title opens the artist.
+    await tester.tap(find.text(song['artist']! as String).last);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await shoot('5-artist');
+
+    for (var i = 0; i < 4; i++) {
       await back();
     }
     await tester.scrollUntilVisible(
@@ -285,10 +291,10 @@ void main() {
     );
     await tester.pump(const Duration(seconds: 2));
     await tapRow('Speakers');
-    await shoot('5-speakers');
+    await shoot('6-speakers');
 
     await tapRow('Kitchen');
-    await shoot('6-speaker');
+    await shoot('7-speaker');
 
     // Everything on one sheet, to look at them side by side.
     final sheet = img.Image(

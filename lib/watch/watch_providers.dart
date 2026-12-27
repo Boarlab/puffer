@@ -180,10 +180,20 @@ final watchPlaylistsProvider = FutureProvider.autoDispose<List<Playlist>>(
   (ref) => _requireClient(ref).getPlaylists(),
 );
 
+final watchAlbumProvider = FutureProvider.autoDispose.family<Album, String>(
+  (ref, id) => _requireClient(ref).getAlbum(id),
+);
+
+/// The songs of an album, from the same answer as the album.
 final watchAlbumTracksProvider = FutureProvider.autoDispose
     .family<List<Track>, String>(
-      (ref, id) async => (await _requireClient(ref).getAlbum(id)).songs,
+      (ref, id) async => (await ref.watch(watchAlbumProvider(id).future)).songs,
     );
+
+/// An artist and their albums.
+final watchArtistProvider = FutureProvider.autoDispose.family<Artist, String>(
+  (ref, id) => _requireClient(ref).getArtist(id),
+);
 
 final watchPlaylistTracksProvider = FutureProvider.autoDispose
     .family<List<Track>, String>(

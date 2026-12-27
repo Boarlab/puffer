@@ -291,11 +291,65 @@ class WatchTracksScreen extends ConsumerWidget {
               ],
             ),
           ),
+          if (album != null)
+            if (ref.watch(watchAlbumProvider(album!)).value case Album(
+              :final artist?,
+              :final artistId?,
+            ))
+              WatchRow(
+                title: artist,
+                leading: Icon(
+                  Icons.mic_none,
+                  size: 20,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+                onTap: () => _push(
+                  context,
+                  WatchArtistScreen(id: artistId, name: artist),
+                ),
+              ),
           for (final (i, track) in tracks.indexed)
             WatchRow(
               title: track.title,
               subtitle: playlist != null ? track.artist : null,
               onTap: () => play(tracks, start: i),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The albums of an artist, newest first.
+class WatchArtistScreen extends ConsumerWidget {
+  const WatchArtistScreen({super.key, required this.id, required this.name});
+
+  final String id;
+  final String name;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return WatchList(
+      title: name,
+      children: watchAsyncRows(
+        ref
+            .watch(watchArtistProvider(id))
+            .whenData(
+              (artist) =>
+                  [...artist.albums]
+                    ..sort((a, b) => (b.year ?? 0).compareTo(a.year ?? 0)),
+            ),
+        onRetry: () => ref.invalidate(watchArtistProvider(id)),
+        builder: (albums) => [
+          for (final album in albums)
+            WatchRow(
+              title: album.name,
+              subtitle: album.year?.toString(),
+              leading: WatchCover(coverId: album.coverArt),
+              onTap: () => _push(
+                context,
+                WatchTracksScreen(title: album.name, album: album.id),
+              ),
             ),
         ],
       ),
@@ -322,20 +376,47 @@ class WatchNowPlayingScreen extends ConsumerWidget {
         padding: EdgeInsets.fromLTRB(8, padding.top + 4, 8, padding.bottom + 4),
         child: Column(
           children: [
-            WatchCover(coverId: track?.coverArt, extent: 72),
-            const SizedBox(height: 6),
-            Text(
-              track?.title ?? '',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.titleSmall,
+            // The cover and the title open the album, the artist the artist.
+            GestureDetector(
+              onTap: track?.albumId == null
+                  ? null
+                  : () => _push(
+                      context,
+                      WatchTracksScreen(
+                        title: track!.album ?? track.title,
+                        album: track.albumId,
+                      ),
+                    ),
+              child: Column(
+                children: [
+                  WatchCover(coverId: track?.coverArt, extent: 72),
+                  const SizedBox(height: 6),
+                  Text(
+                    track?.title ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleSmall,
+                  ),
+                ],
+              ),
             ),
-            Text(
-              track?.artist ?? '',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: scheme.onSurfaceVariant,
+            GestureDetector(
+              onTap: track?.artistId == null
+                  ? null
+                  : () => _push(
+                      context,
+                      WatchArtistScreen(
+                        id: track!.artistId!,
+                        name: track.artist ?? '',
+                      ),
+                    ),
+              child: Text(
+                track?.artist ?? '',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ),
             if (audio?.error case final error?)
