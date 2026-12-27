@@ -256,7 +256,8 @@ class _VolumeWheel extends StatelessWidget {
         width: 40,
         child: Column(
           children: [
-            Icon(Icons.volume_up, size: 16, color: scheme.onSurfaceVariant),
+            // The clock of watchOS sits above, at the top right.
+            const SizedBox(height: 20),
             Expanded(
               child: ListWheelScrollView.useDelegate(
                 controller: controller,
@@ -278,6 +279,7 @@ class _VolumeWheel extends StatelessWidget {
                 ),
               ),
             ),
+            Icon(Icons.volume_up, size: 16, color: scheme.onSurfaceVariant),
           ],
         ),
       ),

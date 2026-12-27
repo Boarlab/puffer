@@ -234,6 +234,7 @@ class WatchTracksScreen extends ConsumerWidget {
       _push(context, const WatchNowPlayingScreen());
     }
 
+    final speakers = ref.watch(watchMaSessionProvider).value != null;
     return WatchList(
       title: title,
       children: watchAsyncRows(
@@ -245,11 +246,20 @@ class WatchTracksScreen extends ConsumerWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: FilledButton.icon(
-                    onPressed: () => play(tracks),
-                    icon: const Icon(Icons.play_arrow),
-                    label: Text(l10n.play),
-                  ),
+                  // Beside the speaker button, the word would not fit.
+                  child: speakers
+                      ? FilledButton(
+                          onPressed: () => play(tracks),
+                          child: Icon(
+                            Icons.play_arrow,
+                            semanticLabel: l10n.play,
+                          ),
+                        )
+                      : FilledButton.icon(
+                          onPressed: () => play(tracks),
+                          icon: const Icon(Icons.play_arrow),
+                          label: Text(l10n.play),
+                        ),
                 ),
                 const SizedBox(width: 4),
                 IconButton.filledTonal(
@@ -257,7 +267,7 @@ class WatchTracksScreen extends ConsumerWidget {
                   onPressed: () => play(tracks, shuffle: true),
                   icon: const Icon(Icons.shuffle),
                 ),
-                if (ref.watch(watchMaSessionProvider).value != null) ...[
+                if (speakers) ...[
                   const SizedBox(width: 4),
                   IconButton.filledTonal(
                     tooltip: l10n.watchPlayOnSpeaker,
