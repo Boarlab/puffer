@@ -1,0 +1,69 @@
+[
+  {
+    "player_id": "kitchen",
+    "name": "Kitchen",
+    "available": true,
+    "enabled": true,
+    "type": "player",
+    "playback_state": "playing",
+    "volume_level": 30,
+    "volume_muted": false,
+    "group_members": [],
+    "current_media": {
+      "uri": "opensubsonic--a1b2://track/tr-1",
+      "media_type": "track",
+      "title": "Low Water",
+      "artist": "Harbour Choir",
+      "image_url": "imageproxy/cover-1?size=256",
+      "queue_id": "kitchen"
+    }
+  },
+  {
+    "player_id": "living",
+    "name": "Living room",
+    "available": true,
+    "enabled": true,
+    "type": "group",
+    "playback_state": "idle",
+    "volume_level": 40,
+    "group_volume": 45,
+    "group_members": ["living", "kitchen"]
+  },
+  {
+    "player_id": "attic",
+    "name": "attic",
+    "available": true,
+    "enabled": true,
+    "type": "player",
+    "playback_state": "paused",
+    "volume_level": 12,
+    "volume_muted": true,
+    "group_members": []
+  },
+  {
+    "player_id": "hidden",
+    "name": "Hidden",
+    "available": true,
+    "enabled": true,
+    "hide_in_ui": true,
+    "type": "player",
+    "playback_state": "idle"
+  },
+  {
+    "player_id": "phone",
+    "name": "Mobile Application",
+    "available": true,
+    "enabled": true,
+    "private": true,
+    "type": "player",
+    "playback_state": "idle"
+  },
+  {
+    "player_id": "garage",
+    "name": "Garage",
+    "available": false,
+    "enabled": true,
+    "type": "player",
+    "playback_state": "idle"
+  }
+]

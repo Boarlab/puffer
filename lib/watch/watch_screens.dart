@@ -5,6 +5,8 @@ import 'package:watch_bridge/watch_bridge.dart' show AudioSnapshot;
 import '../data/subsonic/models.dart';
 import '../l10n/l10n.dart';
 import 'watch_providers.dart';
+import 'watch_speaker_screens.dart';
+import 'watch_speakers.dart';
 import 'watch_widgets.dart';
 
 void _push(BuildContext context, Widget screen) =>
@@ -134,6 +136,12 @@ class WatchHomeScreen extends ConsumerWidget {
           title: l10n.playlists,
           onTap: () => _push(context, const WatchPlaylistsScreen()),
         ),
+        if (ref.watch(watchMaSessionProvider).value != null)
+          WatchRow(
+            title: l10n.watchSpeakers,
+            leading: const Icon(Icons.speaker),
+            onTap: () => _push(context, const WatchSpeakersScreen()),
+          ),
         WatchRow(
           title: l10n.signOut,
           onTap: () => ref.read(watchSessionProvider.notifier).signOut(),
@@ -249,6 +257,17 @@ class WatchTracksScreen extends ConsumerWidget {
                   onPressed: () => play(tracks, shuffle: true),
                   icon: const Icon(Icons.shuffle),
                 ),
+                if (ref.watch(watchMaSessionProvider).value != null) ...[
+                  const SizedBox(width: 4),
+                  IconButton.filledTonal(
+                    tooltip: l10n.watchPlayOnSpeaker,
+                    onPressed: () => _push(
+                      context,
+                      WatchSpeakersScreen(play: WatchPlayRequest(tracks)),
+                    ),
+                    icon: const Icon(Icons.speaker),
+                  ),
+                ],
               ],
             ),
           ),

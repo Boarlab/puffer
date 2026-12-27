@@ -119,15 +119,26 @@ class WatchRow extends StatelessWidget {
 
 /// The cover [coverId] at [extent] logical pixels, or a note icon without one.
 class WatchCover extends ConsumerWidget {
-  const WatchCover({super.key, required this.coverId, this.extent = 32});
+  const WatchCover({
+    super.key,
+    required this.coverId,
+    this.imageUrl,
+    this.extent = 32,
+  });
 
+  /// A cover of the Subsonic server.
   final String? coverId;
+
+  /// An image from elsewhere, such as the image proxy of Music Assistant, when there is no [coverId].
+  final Uri? imageUrl;
   final double extent;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
     final client = ref.watch(watchClientProvider);
+    final httpClient = ref.watch(watchHttpClientProvider);
+    final size = (extent * MediaQuery.devicePixelRatioOf(context)).round();
     final placeholder = Container(
       width: extent,
       height: extent,
@@ -139,17 +150,28 @@ class WatchCover extends ConsumerWidget {
       ),
     );
     final id = coverId;
+    final url = imageUrl;
+    final WatchImage? image = id != null && client != null
+        ? WatchImage.cover(
+            client: client,
+            httpClient: httpClient,
+            coverId: id,
+            size: size,
+          )
+        : url != null
+        ? WatchImage(
+            httpClient: httpClient,
+            uri: url,
+            cacheKey: '$url',
+            size: size,
+          )
+        : null;
     return ClipRRect(
       borderRadius: BorderRadius.circular(extent / 8),
-      child: id == null || client == null
+      child: image == null
           ? placeholder
           : Image(
-              image: CoverImage(
-                client: client,
-                httpClient: ref.watch(watchHttpClientProvider),
-                coverId: id,
-                size: (extent * MediaQuery.devicePixelRatioOf(context)).round(),
-              ),
+              image: image,
               width: extent,
               height: extent,
               fit: BoxFit.cover,

@@ -11,6 +11,7 @@ import '../data/subsonic/subsonic_client.dart';
 import '../l10n/l10n.dart';
 import 'companion_link.dart';
 import 'watch_player.dart';
+import 'watch_speakers.dart';
 
 // ------------------------------------------------------------ overridden in main_watch.dart
 
@@ -129,9 +130,11 @@ final watchPhoneSyncProvider = Provider<void>((ref) {
   final link = ref.watch(watchCompanionLinkProvider);
   if (link == null) return;
   final session = ref.read(watchSessionProvider.notifier);
+  final musicAssistant = ref.read(watchMaSessionProvider.notifier);
   Future<void> adopt(Map<String, Object?>? context) async {
     try {
       await session.adoptFromPhone(serverFromContext(context));
+      await musicAssistant.adoptFromPhone(musicAssistantFromContext(context));
     } on Object catch (e) {
       // Only the type of the error, whose text could hold the token.
       debugPrint('Could not take the server of the iPhone: ${e.runtimeType}');

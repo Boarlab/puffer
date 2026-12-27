@@ -1,0 +1,35 @@
+{
+  "queue_id": "kitchen",
+  "active": true,
+  "display_name": "Kitchen",
+  "available": true,
+  "items": 3,
+  "shuffle_enabled": false,
+  "repeat_mode": "off",
+  "current_index": 0,
+  "elapsed_time": 1.5,
+  "elapsed_time_last_updated": 1766822400.0,
+  "state": "playing",
+  "current_item": {
+    "queue_id": "kitchen",
+    "queue_item_id": "q-1",
+    "name": "Harbour Choir - Low Water",
+    "duration": 5,
+    "image": {
+      "type": "thumb",
+      "path": "cover-1",
+      "provider": "opensubsonic--a1b2",
+      "remotely_accessible": false,
+      "proxy_id": "abc123"
+    },
+    "media_item": {
+      "item_id": "tr-1",
+      "provider": "opensubsonic--a1b2",
+      "name": "Low Water",
+      "media_type": "track",
+      "uri": "opensubsonic--a1b2://track/tr-1",
+      "artists": [{"item_id": "ar-1", "provider": "opensubsonic--a1b2", "name": "Harbour Choir", "media_type": "artist"}],
+      "album": {"item_id": "al-1", "provider": "opensubsonic--a1b2", "name": "Tidal Lights", "media_type": "album"}
+    }
+  }
+}

@@ -105,6 +105,22 @@
   "@watchSignInOnPhone": {
     "description": "On the sign-in screen of the Apple Watch app: the iPhone app hands its server to the watch."
   },
+  "watchSpeakers": "Speakers",
+  "@watchSpeakers": {
+    "description": "On the Apple Watch: the list of Music Assistant speakers."
+  },
+  "watchPlayOnSpeaker": "Play on a speaker",
+  "@watchPlayOnSpeaker": {
+    "description": "On the Apple Watch: plays an album or playlist on a Music Assistant speaker the person picks."
+  },
+  "watchVolume": "Volume",
+  "@watchVolume": {
+    "description": "On the Apple Watch: the label of the volume wheel of a speaker, which the Digital Crown turns."
+  },
+  "watchNothingPlaying": "Nothing playing",
+  "@watchNothingPlaying": {
+    "description": "On the Apple Watch: a Music Assistant speaker that plays nothing."
+  },
   "serverAddress": "Server address",
   "username": "Username",
   "apiKey": "API key",
