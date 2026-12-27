@@ -10,6 +10,9 @@ import '../ui/theme.dart';
 import 'watch_providers.dart';
 import 'watch_screens.dart';
 
+/// The navigator of the watch app, which the desktop preview pops on Escape.
+final watchNavigatorKey = GlobalKey<NavigatorState>();
+
 /// The Apple Watch app: sign-in, then the library and the player. watchOS has no light mode, so it is always dark.
 class PufferWatchApp extends ConsumerWidget {
   const PufferWatchApp({super.key});
@@ -19,6 +22,7 @@ class PufferWatchApp extends ConsumerWidget {
     ref.watch(watchPhoneSyncProvider);
     final session = ref.watch(watchSessionProvider);
     return MaterialApp(
+      navigatorKey: watchNavigatorKey,
       title: 'Puffer',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.dark),

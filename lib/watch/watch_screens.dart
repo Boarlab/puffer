@@ -115,8 +115,12 @@ class WatchHomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final track = ref.watch(watchNowPlayingProvider).value?.track;
-    Widget list(WatchAlbumList list, String title) => WatchRow(
+    final scheme = Theme.of(context).colorScheme;
+    Widget icon(IconData data) =>
+        Icon(data, size: 20, color: scheme.onSurfaceVariant);
+    Widget list(WatchAlbumList list, String title, IconData data) => WatchRow(
       title: title,
+      leading: icon(data),
       onTap: () => _push(context, WatchAlbumsScreen(list: list, title: title)),
     );
     return WatchList(
@@ -129,17 +133,27 @@ class WatchHomeScreen extends ConsumerWidget {
             leading: WatchCover(coverId: track.coverArt),
             onTap: () => _push(context, const WatchNowPlayingScreen()),
           ),
-        list(WatchAlbumList.recent, l10n.albumSourceRecent),
-        list(WatchAlbumList.newest, l10n.albumSourceNewest),
-        list(WatchAlbumList.starred, l10n.homeShelfStarred),
+        list(WatchAlbumList.recent, l10n.albumSourceRecent, Icons.history),
+        list(
+          WatchAlbumList.newest,
+          l10n.albumSourceNewest,
+          Icons.library_add_outlined,
+        ),
+        list(
+          WatchAlbumList.starred,
+          l10n.homeShelfStarred,
+          Icons.favorite_border,
+        ),
         WatchRow(
           title: l10n.playlists,
+          // As in the library of the phone.
+          leading: icon(Icons.queue_music),
           onTap: () => _push(context, const WatchPlaylistsScreen()),
         ),
         if (ref.watch(watchMaSessionProvider).value != null)
           WatchRow(
             title: l10n.watchSpeakers,
-            leading: const Icon(Icons.speaker),
+            leading: icon(Icons.speaker),
             onTap: () => _push(context, const WatchSpeakersScreen()),
           ),
       ],

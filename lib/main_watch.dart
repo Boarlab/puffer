@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -36,11 +37,37 @@ void main() {
   );
 }
 
-/// The screen of a 46 mm Apple Watch (208×248 points, rounded), in the middle of a desktop window, with the padding watchOS gives the content for its rounded corners and clock.
-class _WatchPreview extends StatelessWidget {
+/// The screen of a 46 mm Apple Watch (208×248 points, rounded), in the middle of a desktop window, with the padding watchOS gives the content for its rounded corners and clock. Escape goes back, as a swipe from the left edge does on the watch.
+class _WatchPreview extends StatefulWidget {
   const _WatchPreview({required this.child});
 
   final Widget child;
+
+  @override
+  State<_WatchPreview> createState() => _WatchPreviewState();
+}
+
+class _WatchPreviewState extends State<_WatchPreview> {
+  @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_onKey);
+  }
+
+  @override
+  void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onKey);
+    super.dispose();
+  }
+
+  bool _onKey(KeyEvent event) {
+    if (event is! KeyDownEvent ||
+        event.logicalKey != LogicalKeyboardKey.escape) {
+      return false;
+    }
+    watchNavigatorKey.currentState?.maybePop();
+    return true;
+  }
 
   @override
   Widget build(BuildContext context) => ColoredBox(
@@ -56,7 +83,7 @@ class _WatchPreview extends StatelessWidget {
               size: const Size(208, 248),
               padding: const EdgeInsets.only(top: 32, bottom: 8),
             ),
-            child: child,
+            child: widget.child,
           ),
         ),
       ),
