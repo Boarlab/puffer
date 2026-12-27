@@ -94,19 +94,19 @@ jobs:
           # On failure, the end of the output also goes into an annotation, which the API serves where the log storage is out of reach.
           log="$RUNNER_TEMP/watch-build.log"
           exec > >(tee "$log") 2>&1
-          # Progress output ends its lines with carriage returns, which also end a workflow command, so they go first, with the colour codes.
-          trap 'echo "::error title=Build the watch app::$(tr "\r" "\n" < "$log" | perl -ne "s/\e\[[0-9;?]*[A-Za-z]//g; print if /\S/" | grep -v -E "has a watchOS implementation|pub add" | tail -n 60 | sed -e "s/%/%25/g" | awk "{printf \"%s%%0A\", \$0}")"' ERR
+          # Progress output ends its lines with carriage returns, which also end a workflow command, so they go first, with the colour codes. Then each newline becomes %0A, the escape of a workflow command.
+          trap 'echo "::error title=Build the watch app::$(tr "\r" "\n" < "$log" | perl -ne "s/\e\[[0-9;?]*[A-Za-z]//g; print if /\S/" | grep -v -E "has a watchOS implementation|pub add" | tail -n 60 | perl -pe "s/%/%25/g; s/\n/%0A/")"' ERR
           flutter-watchos pub get
-          fastlane run update_code_signing_settings \
-            path:watchos/Runner.xcodeproj \
-            use_automatic_signing:false \
-            targets:Runner \
-            build_configurations:Release \
-            team_id:"$TEAM_ID" \
-            code_sign_identity:"Apple Distribution" \
-            profile_name:"$WATCH_PROFILE_NAME" \
-            bundle_identifier:io.github.boarlab.puffer.watchkitapp
-          flutter-watchos build watchos --release -t lib/main_watch.dart
+          # flutter-watchos signs automatically, with CODE_SIGN_STYLE=Automatic on the xcodebuild command line. Settings in the file XCODE_XCCONFIG_FILE names override the command line, so the watch app is signed by hand with the distribution profile.
+          signing="$RUNNER_TEMP/watch-signing.xcconfig"
+          {
+            echo "CODE_SIGN_STYLE = Manual"
+            echo "DEVELOPMENT_TEAM = $TEAM_ID"
+            echo "CODE_SIGN_IDENTITY = Apple Distribution"
+            echo "PROVISIONING_PROFILE_SPECIFIER = $WATCH_PROFILE_NAME"
+            echo "PRODUCT_BUNDLE_IDENTIFIER = io.github.boarlab.puffer.watchkitapp"
+          } > "$signing"
+          XCODE_XCCONFIG_FILE="$signing" flutter-watchos build watchos --release -t lib/main_watch.dart
           ls -d build/watchos/Release-watchos/Runner.app
           # Back to the Flutter version of the phone app for the iOS build.
           git checkout -- pubspec.yaml pubspec.lock
