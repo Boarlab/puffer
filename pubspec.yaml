@@ -35,6 +35,7 @@ dependencies:
   watch_bridge:
     path: packages/watch_bridge
   flutter_secure_storage_watchos: ^0.1.0
+  flutter_watch_link: ^0.1.1
   # Material and Cupertino, which the Flutter SDK deprecated in 3.47 for these packages.
   material_ui: ^1.12.0
   cupertino_ui: ^1.1.7

@@ -15,10 +15,12 @@ import 'app/licences.dart';
 import 'app/playback_providers.dart';
 import 'app/providers.dart';
 import 'app/provisioning.dart';
+import 'app/watch_sync.dart';
 import 'data/db/database.dart';
 import 'playback/car_library.dart';
 import 'playback/player_handler.dart';
 import 'playback/system_media_handler.dart';
+import 'watch/companion_link.dart';
 import 'l10n/l10n.dart';
 
 Future<void> main() async {
@@ -65,13 +67,16 @@ Future<void> main() async {
       databaseProvider.overrideWithValue(AppDatabase()),
       playerHandlerProvider.overrideWithValue(handler),
       systemMediaHandlerProvider.overrideWithValue(system),
+      if (Platform.isIOS)
+        companionLinkProvider.overrideWithValue(WatchConnectivityLink()),
     ],
   );
   // Android Auto can start the app without its screen, when no widget builds; the player and what the car browses are set up here.
   container
     ..listen(playbackProvider, (_, _) {})
     ..listen(queuePersistenceProvider, (_, _) {})
-    ..listen(carSessionProvider, (_, _) {});
+    ..listen(carSessionProvider, (_, _) {})
+    ..listen(watchSyncProvider, (_, _) {});
 
   runApp(UncontrolledProviderScope(container: container, child: const App()));
 }

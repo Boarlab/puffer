@@ -16,6 +16,7 @@ class PufferWatchApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(watchPhoneSyncProvider);
     final session = ref.watch(watchSessionProvider);
     return MaterialApp(
       title: 'Puffer',

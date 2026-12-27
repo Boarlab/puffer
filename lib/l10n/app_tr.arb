@@ -73,6 +73,7 @@
   "subsonicOpensubsonicNavidromeGonic": "Subsonic, OpenSubsonic, Navidrome, Gonic, …",
   "useApiKey": "API anahtarı kullan",
   "connect": "Bağlan",
+  "watchSignInOnPhone": "Ya da iPhone’unuzda oturum açın.",
   "serverAddress": "Sunucu adresi",
   "username": "Kullanıcı adı",
   "apiKey": "API anahtarı",

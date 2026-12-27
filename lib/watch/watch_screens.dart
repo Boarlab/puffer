@@ -91,6 +91,15 @@ class _WatchSignInScreenState extends ConsumerState<WatchSignInScreen> {
           onPressed: _busy ? null : _connect,
           child: Text(_busy ? l10n.connecting : l10n.connect),
         ),
+        // The iPhone app hands its server over (watchPhoneSyncProvider), which this screen then gives way to.
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            l10n.watchSignInOnPhone,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: scheme.onSurfaceVariant),
+          ),
+        ),
       ],
     );
   }

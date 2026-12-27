@@ -73,6 +73,7 @@
   "subsonicOpensubsonicNavidromeGonic": "Subsonic、OpenSubsonic、Navidrome、Gonic……",
   "useApiKey": "使用 API 密钥",
   "connect": "连接",
+  "watchSignInOnPhone": "或在 iPhone 上登录。",
   "serverAddress": "服务器地址",
   "username": "用户名",
   "apiKey": "API 密钥",

@@ -73,6 +73,7 @@
   "subsonicOpensubsonicNavidromeGonic": "Subsonic, OpenSubsonic, Navidrome, Gonic, …",
   "useApiKey": "Bruk en API-nøkkel",
   "connect": "Koble til",
+  "watchSignInOnPhone": "Eller logg på på iPhonen din.",
   "serverAddress": "Serveradresse",
   "username": "Brukernavn",
   "apiKey": "API-nøkkel",

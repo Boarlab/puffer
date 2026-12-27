@@ -73,6 +73,7 @@
   "subsonicOpensubsonicNavidromeGonic": "Subsonic, OpenSubsonic, Navidrome, Gonic, …",
   "useApiKey": "API-kulcs használata",
   "connect": "Csatlakozás",
+  "watchSignInOnPhone": "Vagy jelentkezz be az iPhone-odon.",
   "serverAddress": "Szerver címe",
   "username": "Felhasználónév",
   "apiKey": "API-kulcs",

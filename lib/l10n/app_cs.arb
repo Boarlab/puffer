@@ -73,6 +73,7 @@
   "subsonicOpensubsonicNavidromeGonic": "Subsonic, OpenSubsonic, Navidrome, Gonic, …",
   "useApiKey": "Použít klíč API",
   "connect": "Připojit",
+  "watchSignInOnPhone": "Nebo se přihlaste na iPhonu.",
   "serverAddress": "Adresa serveru",
   "username": "Uživatelské jméno",
   "apiKey": "Klíč API",

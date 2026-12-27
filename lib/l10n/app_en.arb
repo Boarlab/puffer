@@ -101,6 +101,10 @@
   "subsonicOpensubsonicNavidromeGonic": "Subsonic, OpenSubsonic, Navidrome, Gonic, …",
   "useApiKey": "Use an API key",
   "connect": "Connect",
+  "watchSignInOnPhone": "Or sign in on your iPhone.",
+  "@watchSignInOnPhone": {
+    "description": "On the sign-in screen of the Apple Watch app: the iPhone app hands its server to the watch."
+  },
   "serverAddress": "Server address",
   "username": "Username",
   "apiKey": "API key",

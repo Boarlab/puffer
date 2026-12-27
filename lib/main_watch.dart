@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:watch_bridge/watch_bridge.dart';
 
+import 'watch/companion_link.dart';
 import 'watch/watch_app.dart';
 import 'watch/watch_providers.dart';
 
@@ -23,6 +24,9 @@ void main() {
         watchAudioProvider.overrideWithValue(
           bridge != null ? NativeAudio(bridge) : SilentAudio(),
         ),
+        // WatchConnectivity exists only on the watch, where the bridge does.
+        if (bridge != null)
+          watchCompanionLinkProvider.overrideWithValue(WatchConnectivityLink()),
       ],
       child: const PufferWatchApp(),
     ),

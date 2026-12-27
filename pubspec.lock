@@ -621,6 +621,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_watch_link:
+    dependency: "direct main"
+    description:
+      name: flutter_watch_link
+      sha256: "514f969546a52cb73176adf2d6d5488420688e7745a38672573e213e36cdb6aa"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.1"
   flutter_web_plugins:
     dependency: transitive
     description: flutter

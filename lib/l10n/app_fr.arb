@@ -73,6 +73,7 @@
   "subsonicOpensubsonicNavidromeGonic": "Subsonic, OpenSubsonic, Navidrome, Gonic, …",
   "useApiKey": "Utiliser une clé d’API",
   "connect": "Se connecter",
+  "watchSignInOnPhone": "Ou connectez-vous sur votre iPhone.",
   "serverAddress": "Adresse du serveur",
   "username": "Nom d’utilisateur",
   "apiKey": "Clé d’API",

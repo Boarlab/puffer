@@ -73,6 +73,7 @@
   "subsonicOpensubsonicNavidromeGonic": "Subsonic, OpenSubsonic, Navidrome, Gonic, …",
   "useApiKey": "Käytä API-avainta",
   "connect": "Yhdistä",
+  "watchSignInOnPhone": "Tai kirjaudu sisään iPhonessa.",
   "serverAddress": "Palvelimen osoite",
   "username": "Käyttäjätunnus",
   "apiKey": "API-avain",

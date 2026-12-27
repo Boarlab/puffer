@@ -6,12 +6,14 @@
 // The CI job of the watch app runs it; .github/workflows/watchos.yml.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_watch_link/flutter_watch_link.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:puffer/core/secret_store.dart';
 import 'package:puffer/l10n/l10n.dart';
 import 'package:puffer/main_watch.dart' as app;
 import 'package:puffer/watch/watch_app.dart';
+import 'package:puffer/watch/companion_link.dart';
 import 'package:puffer/watch/watch_providers.dart';
 import 'package:watch_bridge/watch_bridge.dart';
 
@@ -50,6 +52,11 @@ void main() {
     );
     expect(container.read(watchHttpClientProvider), isA<UrlSessionClient>());
     expect(container.read(watchAudioProvider), isA<NativeAudio>());
+    // WatchConnectivity binds its native symbols at runtime: a Simulator without a paired iPhone is activated and holds no context from it.
+    final link = container.read(watchCompanionLinkProvider);
+    expect(link, isA<WatchConnectivityLink>());
+    expect(await WatchLink.instance.isSupported(), isTrue);
+    expect(serverFromContext(await link!.received()), isNull);
 
     await tester.enterText(find.byType(TextField).at(0), _server);
     await tester.enterText(find.byType(TextField).at(1), 'demo');
