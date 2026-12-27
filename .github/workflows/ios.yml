@@ -82,6 +82,15 @@ jobs:
             echo "WATCH_PROFILE_NAME=$(install_profile watch "$WATCH_PROFILE")" >> "$GITHUB_ENV"
           fi
 
+      # A validation without upload, on a branch, takes the build number after the one in pubspec.yaml, which the last release has already taken in App Store Connect. A validation uploads nothing, so the next release can still take it.
+      - name: Choose the build number
+        run: |
+          build=$(grep -E '^version:' pubspec.yaml | sed -E 's/.*\+([0-9]+).*/\1/')
+          if [ "${{ inputs.validate }}" = true ] && [ "${{ inputs.upload }}" != true ]; then
+            build=$((build + 1))
+          fi
+          echo "BUILD_NUMBER=$build" >> "$GITHUB_ENV"
+
       # The watch app first: the "Embed Prebuilt watchOS App" phase of the iOS app copies it from build/watchos/Release-watchos.
       - uses: ./.github/actions/flutter-watchos
         if: env.WATCH == 'true'
@@ -105,6 +114,7 @@ jobs:
             echo "CODE_SIGN_IDENTITY = Apple Distribution"
             echo "PROVISIONING_PROFILE_SPECIFIER = $WATCH_PROFILE_NAME"
             echo "PRODUCT_BUNDLE_IDENTIFIER = io.github.boarlab.puffer.watchkitapp"
+            echo "FLUTTER_BUILD_NUMBER = $BUILD_NUMBER"
           } > "$signing"
           XCODE_XCCONFIG_FILE="$signing" flutter-watchos build watchos --release -t lib/main_watch.dart
           ls -d build/watchos/Release-watchos/Runner.app
@@ -165,7 +175,7 @@ jobs:
           </dict>
           </plist>
           EOF
-          flutter build ipa --release --export-options-plist="$RUNNER_TEMP/ExportOptions.plist"
+          flutter build ipa --release --build-number="$BUILD_NUMBER" --export-options-plist="$RUNNER_TEMP/ExportOptions.plist"
           mkdir -p dist
           cp build/ios/ipa/*.ipa "dist/puffer-$VERSION.ipa"
 
@@ -175,6 +185,8 @@ jobs:
           unzip -l "dist/puffer-$VERSION.ipa" | grep -E 'Payload/Runner.app/Watch/Runner.app/(Info.plist|Runner)$'
           unzip -q -o "dist/puffer-$VERSION.ipa" 'Payload/Runner.app/Watch/Runner.app/*' -d "$RUNNER_TEMP/ipa"
           codesign -dv "$RUNNER_TEMP/ipa/Payload/Runner.app/Watch/Runner.app" 2>&1 | grep -E 'Identifier|TeamIdentifier|Authority=Apple Distribution'
+          # App Store Connect refuses a watch app whose build number differs from the iOS app's.
+          /usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$RUNNER_TEMP/ipa/Payload/Runner.app/Watch/Runner.app/Info.plist" | grep -x "$BUILD_NUMBER"
 
       - name: Prepare the App Store Connect key
         if: env.SIGNED == 'true' && env.ASC == 'true' && (inputs.upload || inputs.validate)
