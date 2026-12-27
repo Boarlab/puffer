@@ -4,14 +4,26 @@ import 'dart:convert';
 import 'package:flutter_watch_link/flutter_watch_link.dart';
 
 import '../data/subsonic/subsonic_client.dart';
+import 'watch_ma.dart';
 
 /// The key of the Subsonic server in the application context the iPhone shares with the watch.
 const companionServerKey = 'server';
 
-/// The application context that hands [server] to the watch: its address, user name, and token and salt or API key, never a password. A null server clears what the watch was given.
-Map<String, Object?> companionContext(ServerCredentials? server) => {
+/// The key of the Music Assistant server in the same context.
+const companionMusicAssistantKey = 'musicAssistant';
+
+/// The application context that hands [server] and [musicAssistant] to the watch: their addresses, the user name, and tokens, never a password. A null clears what the watch was given.
+Map<String, Object?> companionContext(
+  ServerCredentials? server, {
+  WatchMaCredentials? musicAssistant,
+}) => {
   companionServerKey: server?.toJson(),
+  companionMusicAssistantKey: musicAssistant?.toJson(),
 };
+
+/// The Music Assistant server in [context], or null.
+WatchMaCredentials? musicAssistantFromContext(Map<String, Object?>? context) =>
+    WatchMaCredentials.fromJson(context?[companionMusicAssistantKey]);
 
 /// The server in [context], or null when it holds none or one this version cannot read.
 ServerCredentials? serverFromContext(Map<String, Object?>? context) {
@@ -50,7 +62,7 @@ class WatchConnectivityLink implements CompanionLink {
   final WatchLink _link;
   Future<bool>? _ready;
 
-  /// Activates the session once. Sends fail until the session reports itself activated, so this waits for that state, for at most ten seconds.
+  /// Activates the session once. Sends fail until the session reports itself activated, so this waits for that state, for at most ten seconds; a session that does not get there counts as no paired device.
   Future<bool> _activate() => _ready ??= () async {
     if (!await _link.isSupported()) return false;
     // Subscribed before activating: activation is itself a change of state.
@@ -60,8 +72,12 @@ class WatchConnectivityLink implements CompanionLink {
       activated.ignore();
       return true;
     }
-    await activated.timeout(const Duration(seconds: 10));
-    return true;
+    try {
+      await activated.timeout(const Duration(seconds: 10));
+      return true;
+    } on TimeoutException {
+      return false;
+    }
   }();
 
   @override

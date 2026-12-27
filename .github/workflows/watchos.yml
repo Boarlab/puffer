@@ -58,7 +58,12 @@ jobs:
           exit 1
 
       - name: Test the watch app on the Simulator
-        run: flutter-watchos test integration_test/watch_app_test.dart -d "$WATCH_UDID"
+        run: |
+          # On failure, the end of the output also goes into an annotation, which the API serves where the log storage is out of reach.
+          log="$RUNNER_TEMP/watch-test.log"
+          exec > >(tee "$log") 2>&1
+          trap 'echo "::error title=Test the watch app::$(tr "\r" "\n" < "$log" | perl -ne "s/\e\[[0-9;?]*[A-Za-z]//g; print if /\S/" | grep -v -E "has a watchOS implementation|pub add|^  - " | tail -n 60 | perl -pe "s/%/%25/g; s/\n/%0A/")"' ERR
+          flutter-watchos test integration_test/watch_app_test.dart -d "$WATCH_UDID"
 
       - name: Requests the fixture server answered
         if: always()
