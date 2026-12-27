@@ -29,6 +29,9 @@ jobs:
       - run: flutter gen-l10n
       - run: flutter analyze --fatal-infos
       - run: flutter test
+      # The FFI bridge of the Apple Watch app, whose Dart side runs on any platform.
+      - run: flutter test
+        working-directory: packages/watch_bridge
 
   build-android:
     name: Build Android (debug)

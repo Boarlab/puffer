@@ -3,7 +3,18 @@ name: watchOS
 # Tests the Apple Watch app (lib/main_watch.dart) on a watch Simulator against recorded Subsonic responses, then builds it with flutter-watchos and uploads a screenshot. watchos/ came from `flutter-watchos create . --platforms=watchos --org io.github.boarlab --project-name puffer`.
 on:
   push:
-    branches: [feat/watchos]
+    branches: [main]
+    paths:
+      - lib/main_watch.dart
+      - lib/watch/**
+      - lib/app/watch_sync.dart
+      - packages/watch_bridge/**
+      - watchos/**
+      - integration_test/watch_app_test.dart
+      - pubspec.yaml
+      - .github/actions/flutter-watchos/**
+      - .github/workflows/watchos.yml
+      - .github/workflows/ios.yml
   workflow_dispatch:
     inputs:
       testflight:

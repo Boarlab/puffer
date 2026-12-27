@@ -36,8 +36,10 @@ test: l10n ## Runs the tests; TEST=test/car_library_test.dart runs one file
 check: format-check analyze test ## Runs what CI checks
 
 screenshots: l10n ## Renders the screenshots of the README and the store listings from a made-up library
-	rm -rf screenshots/out docs/screenshots/*.jpg
+	rm -rf screenshots/out docs/screenshots/*.jpg docs/screenshots/watch-*.png
 	flutter test screenshots/store_test.dart
+	flutter test screenshots/watch_test.dart
+	for f in home album now-playing speaker; do cp screenshots/out/watch/*-$$f.png docs/screenshots/watch-$$f.png; done
 	rm -f fastlane/metadata/android/en-US/images/phoneScreenshots/*.png fastlane/metadata/android/en-US/images/phoneScreenshots/*.jpg fastlane/screenshots/en-US/*.png fastlane/screenshots/en-US/*.jpg
 	mkdir -p fastlane/screenshots/en-US
 	cp screenshots/out/phone-dark/*.jpg fastlane/metadata/android/en-US/images/phoneScreenshots/

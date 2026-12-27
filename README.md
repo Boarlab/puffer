@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-Puffer is a music player for Subsonic and OpenSubsonic servers, such as Navidrome, Gonic and Airsonic-Advanced. It runs on Android, iOS, macOS, Windows and Linux. For multi-room playback, Puffer uses [Music Assistant](https://music-assistant.io).
+Puffer is a music player for Subsonic and OpenSubsonic servers, such as Navidrome, Gonic and Airsonic-Advanced. It runs on Android, iOS, macOS, Windows and Linux, and on the Apple Watch. For multi-room playback, Puffer uses [Music Assistant](https://music-assistant.io).
 
 Puffer is in early development.
 
@@ -17,6 +17,10 @@ Puffer is in early development.
 On the desktop, the navigation and the playlists sit in a sidebar, and the player bar shows the waveform of the song.
 
 <img src="docs/screenshots/desktop-dark-home.jpg" width="49%" alt="Home on the desktop, dark theme"> <img src="docs/screenshots/desktop-light-album.jpg" width="49%" alt="An album on the desktop, light theme">
+
+On the Apple Watch, Puffer plays without the iPhone and controls the Music Assistant speakers.
+
+<img src="docs/screenshots/watch-home.png" width="140" alt="Home on the Apple Watch"> <img src="docs/screenshots/watch-album.png" width="140" alt="An album on the Apple Watch"> <img src="docs/screenshots/watch-now-playing.png" width="140" alt="Now playing on the Apple Watch"> <img src="docs/screenshots/watch-speaker.png" width="140" alt="A Music Assistant speaker on the Apple Watch">
 
 The screenshots show an invented library. `make screenshots` renders them again.
 
@@ -78,6 +82,14 @@ The screenshots show an invented library. `make screenshots` renders them again.
 - With "Play as a speaker" on, the phone joins Music Assistant as a Sendspin player. The phone then plays in sync with the other speakers.
 - The phone pairs with Music Assistant through the pairing token in the Music Assistant settings. Puffer encrypts the connection.
 
+### Apple Watch
+
+- The watch app comes with the iOS app. It signs in to the server of the iPhone and to its Music Assistant server. The iPhone sends a token, not the password.
+- The watch plays music from the server without the iPhone, also over Bluetooth headphones in the background.
+- Users browse recently played, recently added, favourites and playlists, open albums and artists, and play or shuffle them.
+- The player has the queue, endless radio, shuffle, repeat, instant mix and the heart, as on the phone. Puffer sends each play to the server.
+- Users play music on a Music Assistant speaker, pause it, skip songs and set its volume with the Digital Crown.
+
 ### Desktop, car and kiosk
 
 - In a wide window, Puffer has a sidebar, a player bar and a queue panel. It also has menus on the right mouse button and keyboard shortcuts.
@@ -98,7 +110,7 @@ Puffer connects only to the servers that users configure. It has no advertising,
 ## Install
 
 - Android: APKs are on [GitHub Releases](https://github.com/Boarlab/puffer/releases) and in the F-Droid repository at [boarlab.github.io/puffer/fdroid/repo](https://boarlab.github.io/puffer/fdroid/repo?fingerprint=BEF73814AF9AAA087C0D1E1585B92777674363B35CBE50D125C04846593D8ECF). The key that signs them has the fingerprint `BEF73814AF9AAA087C0D1E1585B92777674363B35CBE50D125C04846593D8ECF`.
-- iOS: not published yet.
+- iOS and Apple Watch: not published yet. The watch app comes with the iOS app.
 - macOS: a zipped app on [GitHub Releases](https://github.com/Boarlab/puffer/releases). The app has no Apple Developer ID signature. Thus, the first start needs System Settings → Privacy & Security → Open Anyway.
 - Windows: a zipped folder on [GitHub Releases](https://github.com/Boarlab/puffer/releases). Unzip it and run `puffer.exe`. The build has no signature, so Windows SmartScreen may show a warning at the first start.
 - Linux: bundles for x64 and arm64 on [GitHub Releases](https://github.com/Boarlab/puffer/releases). Unpack one bundle and run `puffer`. Puffer needs libmpv and libsecret.
