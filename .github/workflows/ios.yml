@@ -26,6 +26,10 @@ on:
         description: Have App Store Connect validate the signed build, without uploading it.
         type: boolean
         default: false
+      next_build:
+        description: Build as the version after the one in pubspec.yaml (X.Y.Z+1, build N+1), whose number the last release has already taken in App Store Connect. For builds from a branch.
+        type: boolean
+        default: false
       runner:
         description: The runner image. The release needs Xcode 27; a validation can take another image when the xcode-27 runners are short.
         type: string
@@ -82,13 +86,16 @@ jobs:
             echo "WATCH_PROFILE_NAME=$(install_profile watch "$WATCH_PROFILE")" >> "$GITHUB_ENV"
           fi
 
-      # A validation without upload, on a branch, takes the build number after the one in pubspec.yaml, which the last release has already taken in App Store Connect. A validation uploads nothing, so the next release can still take it.
-      - name: Choose the build number
+      # A build from a branch takes the version after the last release, which App Store Connect has already taken; after an upload from a branch, the next release skips that version.
+      - name: Choose the version and build number
         run: |
+          name=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([^+]+).*/\1/')
           build=$(grep -E '^version:' pubspec.yaml | sed -E 's/.*\+([0-9]+).*/\1/')
-          if [ "${{ inputs.validate }}" = true ] && [ "${{ inputs.upload }}" != true ]; then
+          if [ "${{ inputs.next_build }}" = true ]; then
+            name="${name%.*}.$((${name##*.} + 1))"
             build=$((build + 1))
           fi
+          echo "BUILD_NAME=$name" >> "$GITHUB_ENV"
           echo "BUILD_NUMBER=$build" >> "$GITHUB_ENV"
 
       # The watch app first: the "Embed Prebuilt watchOS App" phase of the iOS app copies it from build/watchos/Release-watchos.
@@ -114,6 +121,7 @@ jobs:
             echo "CODE_SIGN_IDENTITY = Apple Distribution"
             echo "PROVISIONING_PROFILE_SPECIFIER = $WATCH_PROFILE_NAME"
             echo "PRODUCT_BUNDLE_IDENTIFIER = io.github.boarlab.puffer.watchkitapp"
+            echo "FLUTTER_BUILD_NAME = $BUILD_NAME"
             echo "FLUTTER_BUILD_NUMBER = $BUILD_NUMBER"
           } > "$signing"
           XCODE_XCCONFIG_FILE="$signing" flutter-watchos build watchos --release -t lib/main_watch.dart
@@ -175,7 +183,7 @@ jobs:
           </dict>
           </plist>
           EOF
-          flutter build ipa --release --build-number="$BUILD_NUMBER" --export-options-plist="$RUNNER_TEMP/ExportOptions.plist"
+          flutter build ipa --release --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER" --export-options-plist="$RUNNER_TEMP/ExportOptions.plist"
           mkdir -p dist
           cp build/ios/ipa/*.ipa "dist/puffer-$VERSION.ipa"
 

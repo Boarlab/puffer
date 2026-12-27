@@ -5,6 +5,11 @@ on:
   push:
     branches: [feat/watchos]
   workflow_dispatch:
+    inputs:
+      testflight:
+        description: Upload the signed build to TestFlight instead of only validating it. It takes the version after the last release, so the next release skips that version.
+        type: boolean
+        default: false
 
 concurrency:
   group: watchos-${{ github.ref }}
@@ -113,6 +118,8 @@ jobs:
     uses: ./.github/workflows/ios.yml
     with:
       version: ${{ needs.version.outputs.version }}
-      validate: true
+      validate: ${{ inputs.testflight != true }}
+      upload: ${{ inputs.testflight == true }}
+      next_build: true
       runner: macos-latest
     secrets: inherit
