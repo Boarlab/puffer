@@ -192,6 +192,10 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
+          # On failure, the answer of App Store Connect also goes into an annotation, as in the watch build.
+          log="$RUNNER_TEMP/altool-validate.log"
+          exec > >(tee "$log") 2>&1
+          trap 'echo "::error title=App Store Connect::$(tr "\r" "\n" < "$log" | perl -ne "print if /\S/" | tail -n 40 | perl -pe "s/%/%25/g; s/\n/%0A/")"' ERR
           xcrun altool --validate-app --type ios \
             --file "dist/puffer-$VERSION.ipa" \
             --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
@@ -202,6 +206,10 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
+          # On failure, the answer of App Store Connect also goes into an annotation, as in the watch build.
+          log="$RUNNER_TEMP/altool-upload.log"
+          exec > >(tee "$log") 2>&1
+          trap 'echo "::error title=App Store Connect::$(tr "\r" "\n" < "$log" | perl -ne "print if /\S/" | tail -n 40 | perl -pe "s/%/%25/g; s/\n/%0A/")"' ERR
           xcrun altool --upload-app --type ios \
             --file "dist/puffer-$VERSION.ipa" \
             --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
