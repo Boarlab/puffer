@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:watch_bridge/watch_bridge.dart' show AudioSnapshot;
+import 'package:watch_bridge/watch_bridge.dart' show AudioRepeat, AudioSnapshot;
 
 import '../data/subsonic/models.dart';
 import '../l10n/l10n.dart';
@@ -371,9 +371,36 @@ class WatchNowPlayingScreen extends ConsumerWidget {
     final audio = nowPlaying?.audio;
     final player = ref.read(watchPlayerProvider);
     final padding = MediaQuery.paddingOf(context);
+    final faint = scheme.onSurfaceVariant.withValues(alpha: 0.7);
+    final repeat = nowPlaying?.repeat ?? AudioRepeat.off;
+    final radioBlocked = repeat != AudioRepeat.off;
+    final radioOn = nowPlaying?.radio ?? false;
+    final shuffle = nowPlaying?.shuffle ?? false;
+    final starred = track != null && nowPlaying!.isStarred(track);
+
+    // The toolbar of the big player of the phone, in its order: queue, endless radio, shuffle, repeat, instant mix, and the heart of the song.
+    Widget tool({
+      required String tooltip,
+      required IconData icon,
+      required bool on,
+      VoidCallback? onPressed,
+    }) => IconButton(
+      tooltip: tooltip,
+      iconSize: 18,
+      style: IconButton.styleFrom(
+        fixedSize: const Size.square(30),
+        minimumSize: const Size.square(30),
+        padding: EdgeInsets.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      color: on ? scheme.primary : faint,
+      onPressed: onPressed,
+      icon: Icon(icon),
+    );
+
     return Scaffold(
       body: Padding(
-        padding: EdgeInsets.fromLTRB(8, padding.top + 4, 8, padding.bottom + 4),
+        padding: EdgeInsets.fromLTRB(6, padding.top, 6, padding.bottom),
         child: Column(
           children: [
             // The cover and the title open the album, the artist the artist.
@@ -389,8 +416,8 @@ class WatchNowPlayingScreen extends ConsumerWidget {
                     ),
               child: Column(
                 children: [
-                  WatchCover(coverId: track?.coverArt, extent: 72),
-                  const SizedBox(height: 6),
+                  WatchCover(coverId: track?.coverArt, extent: 56),
+                  const SizedBox(height: 4),
                   Text(
                     track?.title ?? '',
                     maxLines: 1,
@@ -422,7 +449,7 @@ class WatchNowPlayingScreen extends ConsumerWidget {
             if (audio?.error case final error?)
               Text(
                 error,
-                maxLines: 2,
+                maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodySmall?.copyWith(color: scheme.error),
               ),
@@ -433,19 +460,128 @@ class WatchNowPlayingScreen extends ConsumerWidget {
                 IconButton(
                   tooltip: l10n.previous,
                   onPressed: track == null ? null : player.previous,
-                  icon: const Icon(Icons.skip_previous),
+                  icon: const Icon(Icons.skip_previous_rounded),
                 ),
                 _PlayButton(audio: audio, onPressed: player.togglePlay),
                 IconButton(
                   tooltip: l10n.next,
                   onPressed: nowPlaying?.hasNext ?? false ? player.next : null,
-                  icon: const Icon(Icons.skip_next),
+                  icon: const Icon(Icons.skip_next_rounded),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                tool(
+                  tooltip: l10n.queue,
+                  icon: Icons.queue_music_rounded,
+                  on: false,
+                  onPressed: track == null
+                      ? null
+                      : () => _push(context, const WatchQueueScreen()),
+                ),
+                // Greyed out while repeat is on: a queue that repeats never runs out, so there is nothing to extend.
+                tool(
+                  tooltip: radioBlocked
+                      ? l10n.endlessRadioOffWhileRepeat
+                      : radioOn
+                      ? l10n.endlessRadio2
+                      : l10n.endlessRadioOff,
+                  icon: Icons.all_inclusive,
+                  on: radioOn && !radioBlocked,
+                  onPressed: track == null || radioBlocked
+                      ? null
+                      : () => player.setRadio(!radioOn),
+                ),
+                tool(
+                  tooltip: l10n.shuffle,
+                  icon: Icons.shuffle,
+                  on: shuffle,
+                  onPressed: track == null
+                      ? null
+                      : () => player.setShuffle(!shuffle),
+                ),
+                tool(
+                  tooltip: l10n.repeat,
+                  icon: repeat == AudioRepeat.one
+                      ? Icons.repeat_one
+                      : Icons.repeat,
+                  on: repeat != AudioRepeat.off,
+                  onPressed: track == null
+                      ? null
+                      : () => player.setRepeat(switch (repeat) {
+                          AudioRepeat.off => AudioRepeat.all,
+                          AudioRepeat.all => AudioRepeat.one,
+                          AudioRepeat.one => AudioRepeat.off,
+                        }),
+                ),
+                tool(
+                  tooltip: l10n.instantMix,
+                  icon: Icons.radio,
+                  on: false,
+                  // The song plays on, and the mix follows it.
+                  onPressed: track == null
+                      ? null
+                      : () async {
+                          final messenger = ScaffoldMessenger.of(context);
+                          if (!await player.instantMix()) {
+                            messenger.showSnackBar(
+                              SnackBar(
+                                content: Text(l10n.serverFoundNoSimilarSongs),
+                              ),
+                            );
+                          }
+                        },
+                ),
+                tool(
+                  tooltip: starred ? l10n.removeLibrary : l10n.addLibrary,
+                  icon: starred ? Icons.favorite : Icons.favorite_border,
+                  on: starred,
+                  onPressed: track == null
+                      ? null
+                      : () => player.toggleStar(track),
                 ),
               ],
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The queue: the song that plays is marked, and a tap plays another.
+class WatchQueueScreen extends ConsumerWidget {
+  const WatchQueueScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scheme = Theme.of(context).colorScheme;
+    final nowPlaying = ref.watch(watchNowPlayingProvider).value;
+    final queue = nowPlaying?.queue ?? const <Track>[];
+    final index = nowPlaying?.audio.index ?? -1;
+    final player = ref.read(watchPlayerProvider);
+    return WatchList(
+      title: l10n.queue,
+      children: [
+        for (final (i, track) in queue.indexed)
+          WatchRow(
+            title: track.title,
+            subtitle: track.artist,
+            leading: i == index
+                ? SizedBox.square(
+                    dimension: 32,
+                    child: Icon(
+                      Icons.graphic_eq,
+                      size: 20,
+                      color: scheme.primary,
+                    ),
+                  )
+                : WatchCover(coverId: track.coverArt),
+            onTap: () => player.skipTo(i),
+          ),
+      ],
     );
   }
 }
@@ -471,7 +607,9 @@ class _PlayButton extends StatelessWidget {
           IconButton.filled(
             tooltip: playing ? l10n.pause : l10n.play,
             onPressed: onPressed,
-            icon: Icon(playing ? Icons.pause : Icons.play_arrow),
+            icon: Icon(
+              playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+            ),
           ),
         ],
       ),

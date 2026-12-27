@@ -39,6 +39,9 @@ bool _flag(Object? value) => value == true || (value is num && value != 0);
 /// Whether the audio session may play: watchOS asks for headphones the first time, and refuses when the person cancels.
 enum AudioSession { inactive, pending, active, failed }
 
+/// What plays after the last song, or after each song: nothing more, the queue again, or the same song.
+enum AudioRepeat { off, all, one }
+
 /// The state of the player at one moment. [positionAt] extrapolates the position from it, so nothing has to tick while a song plays.
 class AudioSnapshot {
   const AudioSnapshot({
@@ -47,6 +50,7 @@ class AudioSnapshot {
     this.buffering = false,
     this.advancing = false,
     this.ended = false,
+    this.serial = 0,
     this.position = Duration.zero,
     required this.at,
     this.session = AudioSession.inactive,
@@ -59,6 +63,7 @@ class AudioSnapshot {
     buffering: _flag(json['buffering']),
     advancing: _flag(json['advancing']),
     ended: _flag(json['ended']),
+    serial: json['serial'] as int? ?? 0,
     position: Duration(
       milliseconds: (((json['position'] as num?) ?? 0) * 1000).round(),
     ),
@@ -84,6 +89,9 @@ class AudioSnapshot {
   /// Whether the queue played to its end.
   final bool ended;
 
+  /// Goes up with each song that starts, so a song that repeats counts again though its [index] stays.
+  final int serial;
+
   final Duration position;
 
   /// When [position] was read.
@@ -108,6 +116,11 @@ abstract interface class AudioBackend {
   void pause();
   void skipTo(int index);
   void stop();
+
+  /// Replaces the queue while the song plays on, as song [currentIndex] of [entries]; the song loaded after it changes to the one [entries] puts next.
+  void updateQueue(List<QueueEntry> entries, int currentIndex);
+
+  void setRepeat(AudioRepeat repeat);
 }
 
 /// The AVQueuePlayer of the watch, through [WatchBridge].
@@ -147,6 +160,16 @@ class NativeAudio implements AudioBackend {
 
   @override
   void stop() => _bridge.stop();
+
+  @override
+  void updateQueue(List<QueueEntry> entries, int currentIndex) =>
+      _bridge.updateQueue(
+        jsonEncode([for (final e in entries) e.toJson()]),
+        currentIndex,
+      );
+
+  @override
+  void setRepeat(AudioRepeat repeat) => _bridge.setRepeat(repeat.index);
 }
 
 /// A player that plays nothing but keeps the state a real one would, for the app on Linux during development and for tests. Songs never end by themselves.
@@ -160,8 +183,13 @@ class SilentAudio implements AudioBackend {
   late AudioSnapshot _current;
   int _length = 0;
 
-  /// What [setQueue] received last.
+  /// What [setQueue] or [updateQueue] received last.
   List<QueueEntry> queue = const [];
+
+  /// What [setRepeat] received last.
+  AudioRepeat repeat = AudioRepeat.off;
+
+  int _serial = 0;
 
   @override
   AudioSnapshot get current => _current;
@@ -174,14 +202,17 @@ class SilentAudio implements AudioBackend {
     bool? playing,
     Duration position = Duration.zero,
     bool ended = false,
+    bool started = false,
   }) {
     final now = _clock();
+    if (started) _serial++;
     final isPlaying = playing ?? _current.playing;
     _current = AudioSnapshot(
       index: index ?? _current.index,
       playing: isPlaying,
       advancing: isPlaying,
       ended: ended,
+      serial: _serial,
       position: position,
       at: now,
       session: _length > 0 ? AudioSession.active : AudioSession.inactive,
@@ -193,7 +224,7 @@ class SilentAudio implements AudioBackend {
   void setQueue(List<QueueEntry> entries, int startIndex) {
     queue = List.unmodifiable(entries);
     _length = entries.length;
-    _emit(index: startIndex, playing: true);
+    _emit(index: startIndex, playing: true, started: true);
   }
 
   @override
@@ -209,7 +240,7 @@ class SilentAudio implements AudioBackend {
   @override
   void skipTo(int index) {
     if (index < 0 || index >= _length) return;
-    _emit(index: index, playing: true);
+    _emit(index: index, playing: true, started: true);
   }
 
   @override
@@ -217,5 +248,31 @@ class SilentAudio implements AudioBackend {
     queue = const [];
     _length = 0;
     _emit(index: 0, playing: false);
+  }
+
+  @override
+  void updateQueue(List<QueueEntry> entries, int currentIndex) {
+    queue = List.unmodifiable(entries);
+    _length = entries.length;
+    _emit(index: currentIndex, position: _current.positionAt(_clock()));
+  }
+
+  @override
+  void setRepeat(AudioRepeat repeat) => this.repeat = repeat;
+
+  /// Ends the song that plays, as the real player does when it reaches its end: the next one by the repeat mode starts, or the queue ends.
+  void finishSong() {
+    final i = _current.index;
+    final next = switch (repeat) {
+      AudioRepeat.one => i,
+      _ when i + 1 < _length => i + 1,
+      AudioRepeat.all => 0,
+      AudioRepeat.off => -1,
+    };
+    if (next < 0) {
+      _emit(playing: false, ended: true);
+    } else {
+      _emit(index: next, playing: true, started: true);
+    }
   }
 }

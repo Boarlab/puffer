@@ -73,6 +73,15 @@ class WatchBridge {
       .lookupFunction<Void Function(Int32), void Function(int)>(
         'wb_audio_skip_to',
       );
+  late final _audioUpdateQueue = _library
+      .lookupFunction<
+        Void Function(Pointer<Utf8>, Int32),
+        void Function(Pointer<Utf8>, int)
+      >('wb_audio_update_queue');
+  late final _audioSetRepeat = _library
+      .lookupFunction<Void Function(Int32), void Function(int)>(
+        'wb_audio_set_repeat',
+      );
   late final _audioStop = _library
       .lookupFunction<Void Function(), void Function()>('wb_audio_stop');
   late final _audioState = _library
@@ -143,6 +152,16 @@ class WatchBridge {
   void pause() => _audioPause();
   void skipTo(int index) => _audioSkipTo(index);
   void stop() => _audioStop();
+
+  /// Replaces the queue while the song plays on, as song [currentIndex] of the new one.
+  void updateQueue(String queueJson, int currentIndex) {
+    using((arena) {
+      _audioUpdateQueue(queueJson.toNativeUtf8(allocator: arena), currentIndex);
+    });
+  }
+
+  /// 0 off, 1 all, 2 one, as [AudioRepeat].
+  void setRepeat(int mode) => _audioSetRepeat(mode);
 
   /// The player's state as JSON (see AudioSnapshot.fromJson).
   String audioState() => _takeString(_audioState()) ?? '{}';

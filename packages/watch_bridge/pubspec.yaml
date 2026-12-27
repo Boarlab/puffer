@@ -32,6 +32,8 @@ flutter:
           - wb_audio_play
           - wb_audio_pause
           - wb_audio_skip_to
+          - wb_audio_update_queue
+          - wb_audio_set_repeat
           - wb_audio_stop
           - wb_audio_state
           - wb_http_start

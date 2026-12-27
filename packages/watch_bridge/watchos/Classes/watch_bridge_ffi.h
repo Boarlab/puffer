@@ -18,6 +18,10 @@ WB_EXPORT void wb_audio_set_queue(const char *queue_json, int32_t start_index);
 WB_EXPORT void wb_audio_play(void);
 WB_EXPORT void wb_audio_pause(void);
 WB_EXPORT void wb_audio_skip_to(int32_t index);
+// Replaces the queue while the song plays on, as song current_index of the new queue.
+WB_EXPORT void wb_audio_update_queue(const char *queue_json, int32_t current_index);
+// 0 off, 1 all, 2 one.
+WB_EXPORT void wb_audio_set_repeat(int32_t mode);
 WB_EXPORT void wb_audio_stop(void);
 // A JSON snapshot of the player; free it with wb_free.
 WB_EXPORT char *wb_audio_state(void);

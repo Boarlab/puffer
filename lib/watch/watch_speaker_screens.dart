@@ -198,7 +198,7 @@ class _WatchSpeakerScreenState extends ConsumerState<WatchSpeakerScreen> {
                         onPressed: speaker?.queue == null
                             ? null
                             : _speaker.previous,
-                        icon: const Icon(Icons.skip_previous),
+                        icon: const Icon(Icons.skip_previous_rounded),
                       ),
                       IconButton.filled(
                         tooltip: speaker?.playing ?? false
@@ -207,8 +207,8 @@ class _WatchSpeakerScreenState extends ConsumerState<WatchSpeakerScreen> {
                         onPressed: speaker == null ? null : _speaker.playPause,
                         icon: Icon(
                           speaker?.playing ?? false
-                              ? Icons.pause
-                              : Icons.play_arrow,
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
                         ),
                       ),
                       IconButton(
@@ -216,7 +216,7 @@ class _WatchSpeakerScreenState extends ConsumerState<WatchSpeakerScreen> {
                         onPressed: speaker?.queue == null
                             ? null
                             : _speaker.next,
-                        icon: const Icon(Icons.skip_next),
+                        icon: const Icon(Icons.skip_next_rounded),
                       ),
                     ],
                   ),

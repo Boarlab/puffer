@@ -56,6 +56,8 @@ static void *kWBObserverContext = &kWBObserverContext;
 @property(nonatomic) NSInteger index;
 @property(nonatomic) BOOL wantsPlay;
 @property(nonatomic) BOOL ended;
+@property(nonatomic) NSInteger repeatMode;  // 0 off, 1 all, 2 one
+@property(nonatomic) NSInteger serial;      // goes up with each song that starts, a repeat of the same one included
 @property(nonatomic, copy) NSString *session;  // inactive, pending, active, failed
 @property(nonatomic, copy) NSString *error;
 @property(nonatomic, strong) NSURLSessionDataTask *artworkTask;
@@ -197,11 +199,23 @@ static void *kWBObserverContext = &kWBObserverContext;
   [self publish];
 }
 
+// The song that follows the current one: the same one with repeat one, the first after the last with repeat all, none after the last otherwise.
+- (NSInteger)nextIndex {
+  NSInteger count = (NSInteger)self.queue.count;
+  if (count == 0) return -1;
+  if (self.repeatMode == 2) return self.index;
+  NSInteger next = self.index + 1;
+  if (next < count) return next;
+  return self.repeatMode == 1 ? 0 : -1;
+}
+
 // Keeps the song after the current one in the player, so it loads before the current one ends.
 - (void)enqueueNext {
-  NSInteger next = self.index + 1;
-  if (next >= (NSInteger)self.queue.count) return;
+  NSInteger next = [self nextIndex];
+  if (next < 0) return;
+  AVPlayerItem *current = self.player.currentItem;
   for (AVPlayerItem *queued in self.player.items) {
+    if (queued == current) continue;
     NSNumber *queuedIndex = objc_getAssociatedObject(queued, kWBIndexKey);
     if (queuedIndex.integerValue == next) return;
   }
@@ -209,6 +223,34 @@ static void *kWBObserverContext = &kWBObserverContext;
   if (item != nil && [self.player canInsertItem:item afterItem:self.player.items.lastObject]) {
     [self.player insertItem:item afterItem:self.player.items.lastObject];
   }
+}
+
+// Drops the song loaded after the current one, which the queue or the repeat mode no longer puts next, and loads the one it does.
+- (void)requeueNext {
+  AVPlayerItem *current = self.player.currentItem;
+  for (AVPlayerItem *queued in [self.player.items copy]) {
+    if (queued != current) [self.player removeItem:queued];
+  }
+  if (current != nil) [self enqueueNext];
+}
+
+// Replaces the queue while the song plays on: it becomes song [index] of the new queue.
+- (void)updateQueue:(NSArray<NSDictionary *> *)queue currentAt:(NSInteger)index {
+  if (index < 0 || index >= (NSInteger)queue.count) return;
+  self.queue = queue;
+  self.index = index;
+  AVPlayerItem *current = self.player.currentItem;
+  if (current != nil) {
+    objc_setAssociatedObject(current, kWBIndexKey, @(index), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+  }
+  [self requeueNext];
+  [self publish];
+}
+
+- (void)setRepeat:(NSInteger)mode {
+  self.repeatMode = mode;
+  [self requeueNext];
+  [self publish];
 }
 
 - (void)play {
@@ -271,6 +313,7 @@ static void *kWBObserverContext = &kWBObserverContext;
           self.wantsPlay = NO;
         }
       } else {
+        self.serial += 1;
         NSNumber *itemIndex = objc_getAssociatedObject(item, kWBIndexKey);
         if (itemIndex != nil && itemIndex.integerValue != self.index) {
           self.index = itemIndex.integerValue;
@@ -369,6 +412,7 @@ static void *kWBObserverContext = &kWBObserverContext;
     @"buffering" : @((BOOL)(self.wantsPlay && status == AVPlayerTimeControlStatusWaitingToPlayAtSpecifiedRate)),
     @"advancing" : @((BOOL)(status == AVPlayerTimeControlStatusPlaying)),
     @"ended" : @(self.ended),
+    @"serial" : @(self.serial),
     @"position" : @(isnan(position) ? 0 : position),
     @"at" : @(wb_now_ms()),
     @"session" : self.session,
@@ -457,6 +501,20 @@ void wb_audio_play(void) {
 void wb_audio_pause(void) {
   dispatch_async(dispatch_get_main_queue(), ^{
     [[WBAudio shared] pause];
+  });
+}
+
+void wb_audio_update_queue(const char *queue_json, int32_t current_index) {
+  id parsed = wb_parse_json(queue_json);
+  NSArray *queue = [parsed isKindOfClass:[NSArray class]] ? parsed : @[];
+  dispatch_async(dispatch_get_main_queue(), ^{
+    [[WBAudio shared] updateQueue:queue currentAt:current_index];
+  });
+}
+
+void wb_audio_set_repeat(int32_t mode) {
+  dispatch_async(dispatch_get_main_queue(), ^{
+    [[WBAudio shared] setRepeat:mode];
   });
 }
 
