@@ -36,9 +36,6 @@ final watchCompanionLinkProvider = Provider<CompanionLink?>((ref) => null);
 
 const watchCredentialsKey = 'credentials';
 
-/// Marks stored credentials the iPhone handed over, which the iPhone may replace.
-const _fromPhoneKey = 'fromPhone';
-
 /// The server the watch is signed in to, null before sign-in.
 final watchSessionProvider =
     AsyncNotifierProvider<WatchSessionNotifier, ServerCredentials?>(
@@ -46,9 +43,6 @@ final watchSessionProvider =
     );
 
 class WatchSessionNotifier extends AsyncNotifier<ServerCredentials?> {
-  /// Whether the server came from the iPhone rather than from the sign-in screen of the watch.
-  bool _fromPhone = false;
-
   @override
   Future<ServerCredentials?> build() async {
     final raw = await ref
@@ -56,39 +50,31 @@ class WatchSessionNotifier extends AsyncNotifier<ServerCredentials?> {
         .read(key: watchCredentialsKey);
     if (raw == null) return null;
     try {
-      final json = jsonDecode(raw) as Map<String, dynamic>;
-      _fromPhone = json[_fromPhoneKey] == true;
-      return ServerCredentials.fromJson(json);
+      return ServerCredentials.fromJson(
+        jsonDecode(raw) as Map<String, dynamic>,
+      );
     } on Object {
       return null;
     }
   }
 
-  Future<void> _store(
-    ServerCredentials credentials, {
-    required bool fromPhone,
-  }) async {
+  Future<void> _store(ServerCredentials credentials) async {
     await ref
         .read(watchSecretStoreProvider)
         .write(
           key: watchCredentialsKey,
-          value: jsonEncode({
-            ...credentials.toJson(),
-            if (fromPhone) _fromPhoneKey: true,
-          }),
+          value: jsonEncode(credentials.toJson()),
         );
-    _fromPhone = fromPhone;
     state = AsyncData(credentials);
   }
 
-  /// Takes the server the iPhone handed over, when the watch is signed out or its server came from the iPhone too. A server someone signed in to on the watch stays until they sign out. The iPhone signed in already, so the watch does not ask the server first.
+  /// Takes the server the iPhone hands over, in place of any the watch has; the watch has no sign-out, so the iPhone is how a person changes servers. The iPhone signed in already, so the watch does not ask the server first. A null, from an iPhone that signed out, leaves the watch signed in, since it plays on its own.
   Future<void> adoptFromPhone(ServerCredentials? phone) async {
     if (phone == null) return;
     final current = await future;
-    if (current != null && !_fromPhone) return;
     if (sameServer(current, phone)) return;
     if (current != null) ref.read(watchPlayerProvider).stop();
-    await _store(phone, fromPhone: true);
+    await _store(phone);
   }
 
   /// Signs in after the server answered with these credentials. Returns why it failed, or null.
@@ -113,14 +99,13 @@ class WatchSessionNotifier extends AsyncNotifier<ServerCredentials?> {
     } on Object catch (e) {
       return l10n.cannotReachServer('$e');
     }
-    await _store(credentials, fromPhone: false);
+    await _store(credentials);
     return null;
   }
 
   Future<void> signOut() async {
     ref.read(watchPlayerProvider).stop();
     await ref.read(watchSecretStoreProvider).delete(key: watchCredentialsKey);
-    _fromPhone = false;
     state = const AsyncData(null);
   }
 }

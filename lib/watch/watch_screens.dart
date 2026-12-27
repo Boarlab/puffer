@@ -142,10 +142,6 @@ class WatchHomeScreen extends ConsumerWidget {
             leading: const Icon(Icons.speaker),
             onTap: () => _push(context, const WatchSpeakersScreen()),
           ),
-        WatchRow(
-          title: l10n.signOut,
-          onTap: () => ref.read(watchSessionProvider.notifier).signOut(),
-        ),
       ],
     );
   }

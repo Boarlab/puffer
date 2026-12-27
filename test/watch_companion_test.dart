@@ -216,10 +216,10 @@ void main() {
           container.read(watchSessionProvider).value!.toJson(),
           _phoneServer.toJson(),
         );
-        expect(jsonDecode(store.values[watchCredentialsKey]!), {
-          ..._phoneServer.toJson(),
-          'fromPhone': true,
-        });
+        expect(
+          jsonDecode(store.values[watchCredentialsKey]!),
+          _phoneServer.toJson(),
+        );
       },
     );
 
@@ -239,7 +239,7 @@ void main() {
       expect(container.read(watchSessionProvider).value!.apiKey, 'key');
     });
 
-    test('keeps a server someone signed in to on the watch', () async {
+    test('replaces a server someone signed in to on the watch', () async {
       final store = _MemoryStore();
       final link = _FakeLink();
       final container = _watch(store, link);
@@ -256,7 +256,7 @@ void main() {
 
       expect(
         container.read(watchSessionProvider).value!.baseUrl,
-        'https://own.example',
+        'https://music.example',
       );
     });
 
