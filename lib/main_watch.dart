@@ -28,7 +28,38 @@ void main() {
         if (bridge != null)
           watchCompanionLinkProvider.overrideWithValue(WatchConnectivityLink()),
       ],
-      child: const PufferWatchApp(),
+      // On a desktop, the app shows at the size of a 46 mm watch, to see it as the watch shows it.
+      child: bridge != null
+          ? const PufferWatchApp()
+          : const _WatchPreview(child: PufferWatchApp()),
+    ),
+  );
+}
+
+/// The screen of a 46 mm Apple Watch (208×248 points, rounded), in the middle of a desktop window, with the padding watchOS gives the content for its rounded corners and clock.
+class _WatchPreview extends StatelessWidget {
+  const _WatchPreview({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: const Color(0xFF282828),
+    child: Center(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(40),
+        child: SizedBox(
+          width: 208,
+          height: 248,
+          child: MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              size: const Size(208, 248),
+              padding: const EdgeInsets.only(top: 32, bottom: 8),
+            ),
+            child: child,
+          ),
+        ),
+      ),
     ),
   );
 }
