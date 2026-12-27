@@ -143,7 +143,7 @@ jobs:
           flutter build ios --release --no-codesign
           mkdir -p dist Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qr "dist/puffer-$VERSION-unsigned.ipa" Payload
+          zip -qr "dist/puffer-$BUILD_NAME-unsigned.ipa" Payload
 
       - name: Sign the app with the distribution profile
         if: env.SIGNED == 'true'
@@ -185,13 +185,13 @@ jobs:
           EOF
           flutter build ipa --release --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER" --export-options-plist="$RUNNER_TEMP/ExportOptions.plist"
           mkdir -p dist
-          cp build/ios/ipa/*.ipa "dist/puffer-$VERSION.ipa"
+          cp build/ios/ipa/*.ipa "dist/puffer-$BUILD_NAME.ipa"
 
       - name: Check that the watch app is inside
         if: env.WATCH == 'true'
         run: |
-          unzip -l "dist/puffer-$VERSION.ipa" | grep -E 'Payload/Runner.app/Watch/Runner.app/(Info.plist|Runner)$'
-          unzip -q -o "dist/puffer-$VERSION.ipa" 'Payload/Runner.app/Watch/Runner.app/*' -d "$RUNNER_TEMP/ipa"
+          unzip -l "dist/puffer-$BUILD_NAME.ipa" | grep -E 'Payload/Runner.app/Watch/Runner.app/(Info.plist|Runner)$'
+          unzip -q -o "dist/puffer-$BUILD_NAME.ipa" 'Payload/Runner.app/Watch/Runner.app/*' -d "$RUNNER_TEMP/ipa"
           codesign -dv "$RUNNER_TEMP/ipa/Payload/Runner.app/Watch/Runner.app" 2>&1 | grep -E 'Identifier|TeamIdentifier|Authority=Apple Distribution'
           # App Store Connect refuses a watch app whose build number differs from the iOS app's.
           /usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$RUNNER_TEMP/ipa/Payload/Runner.app/Watch/Runner.app/Info.plist" | grep -x "$BUILD_NUMBER"
@@ -217,7 +217,7 @@ jobs:
           exec > >(tee "$log") 2>&1
           trap 'echo "::error title=App Store Connect::$(tr "\r" "\n" < "$log" | perl -ne "print if /\S/" | tail -n 40 | perl -pe "s/%/%25/g; s/\n/%0A/")"' ERR
           xcrun altool --validate-app --type ios \
-            --file "dist/puffer-$VERSION.ipa" \
+            --file "dist/puffer-$BUILD_NAME.ipa" \
             --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
 
       - name: Upload to TestFlight
@@ -231,7 +231,7 @@ jobs:
           exec > >(tee "$log") 2>&1
           trap 'echo "::error title=App Store Connect::$(tr "\r" "\n" < "$log" | perl -ne "print if /\S/" | tail -n 40 | perl -pe "s/%/%25/g; s/\n/%0A/")"' ERR
           xcrun altool --upload-app --type ios \
-            --file "dist/puffer-$VERSION.ipa" \
+            --file "dist/puffer-$BUILD_NAME.ipa" \
             --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
 
       - name: Remove the signing keychain and key
