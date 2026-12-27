@@ -1,0 +1,3 @@
+- Puffer has an Apple Watch app. It signs in with the server of your iPhone and plays without the phone, also in the background
+- On the watch: recently played, recently added, favourites, playlists, albums and artists, with the queue, shuffle, repeat, endless radio, instant mix and the heart
+- The watch controls your Music Assistant speakers, with the volume on the Digital Crown
